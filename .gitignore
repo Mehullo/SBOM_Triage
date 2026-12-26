@@ -1,0 +1,32 @@
+# Secrets & Environment
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Heavy ML Models & Caches (never commit to GitHub)
+.cache/
+*.gguf
+*.bin
+*.safetensors
+
+# Offline Vulnerability Databases & Raw Dumps (>50MB)
+data/vuln_db/*.db
+data/vuln_db/*.sqlite*
+data/vuln_db/*.zip
+data/vuln_db/*.gz
+data/vuln_db/*.csv
+data/vuln_db/raw/
+
+# Runtime Logs & Binaries
+logs/
+bin/
+*.log
+
+# OS / Editor Artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

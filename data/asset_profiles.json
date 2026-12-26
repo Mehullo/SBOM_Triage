@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "description": "Shop-floor industrial edge asset profiles and physical criticality weights (C_phys) for EdgeSBOM-Triage v1.0.",
+  "scoring_hyperparameters": {
+    "cvss_weight": 0.40,
+    "epss_weight": 0.35,
+    "kev_weight": 0.25,
+    "hop_decay_gamma": 0.85,
+    "centrality_alpha": 0.15
+  },
+  "assets": [
+    {
+      "asset_id": "plc-gateway",
+      "role": "PLC / OT Protocol Gateway",
+      "image": "nodered/node-red:3.1.9",
+      "sbom_filename": "plc-gateway.cdx.json",
+      "c_phys": 1.00,
+      "criticality_tier": "Safety / Line-Stop",
+      "operational_disruption_rationale": "Direct Modbus/OPC-UA bridge to shop-floor PLCs; compromise halts assembly line."
+    },
+    {
+      "asset_id": "ros2-edge-node",
+      "role": "Robotics / ROS2 Edge Node",
+      "image": "ros:humble-ros-base",
+      "sbom_filename": "ros2-edge-node.cdx.json",
+      "c_phys": 0.95,
+      "criticality_tier": "Physical Actuation",
+      "operational_disruption_rationale": "Controls robotic arm kinematics and pick-and-place coordination."
+    },
+    {
+      "asset_id": "mqtt-broker",
+      "role": "Edge MQTT Telemetry Broker",
+      "image": "eclipse-mosquitto:2.0.18",
+      "sbom_filename": "mqtt-broker.cdx.json",
+      "c_phys": 0.90,
+      "criticality_tier": "Critical Control",
+      "operational_disruption_rationale": "Central pub/sub bus for sensor & actuator telemetry across workcells."
+    },
+    {
+      "asset_id": "vision-defect-ai",
+      "role": "Vision Defect Inference",
+      "image": "ultralytics/ultralytics:8.1.0-cpu",
+      "sbom_filename": "vision-defect-ai.cdx.json",
+      "c_phys": 0.80,
+      "criticality_tier": "Quality Gate",
+      "operational_disruption_rationale": "Runs real-time edge CV defect detection; outage stops automated QA inspection."
+    },
+    {
+      "asset_id": "onnx-inference",
+      "role": "Edge Inference Runtime",
+      "image": "mcr.microsoft.com/onnxruntime/server:latest",
+      "sbom_filename": "onnx-inference.cdx.json",
+      "c_phys": 0.75,
+      "criticality_tier": "ML Serving",
+      "operational_disruption_rationale": "Serves quantised anomaly-detection models on local edge workstations."
+    },
+    {
+      "asset_id": "embedded-linux-base",
+      "role": "Embedded Linux Base",
+      "image": "alpine:3.18.4",
+      "sbom_filename": "embedded-linux-base.cdx.json",
+      "c_phys": 0.70,
+      "criticality_tier": "Host OS Layer",
+      "operational_disruption_rationale": "Representative lightweight embedded Linux rootfs for custom edge firmware."
+    },
+    {
+      "asset_id": "ts-historian",
+      "role": "Time-Series Historian",
+      "image": "influxdb:2.7.5-alpine",
+      "sbom_filename": "ts-historian.cdx.json",
+      "c_phys": 0.65,
+      "criticality_tier": "Process Logging",
+      "operational_disruption_rationale": "Stores high-frequency vibration and thermal telemetry for predictive maintenance."
+    },
+    {
+      "asset_id": "shopfloor-hmi",
+      "role": "Local Shop-Floor HMI",
+      "image": "grafana/grafana:10.2.3",
+      "sbom_filename": "shopfloor-hmi.cdx.json",
+      "c_phys": 0.40,
+      "criticality_tier": "Monitoring Only",
+      "operational_disruption_rationale": "Read-only operator dashboard; compromise degrades visibility but does not halt PLCs."
+    }
+  ]
+}
