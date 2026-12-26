@@ -1,85 +1,72 @@
 {
-  "schema_version": "1.0",
-  "description": "Shop-floor industrial edge asset profiles and physical criticality weights (C_phys) for EdgeSBOM-Triage v1.0.",
+  "schema_version": "1.1",
+  "description": "Shop-floor industrial edge asset profiles for EdgeSBOM-Triage v1.0.",
+  "c_phys_methodology": "Baseline asset criticality weights (C_phys) are mapped ordinally from ANSI/ISA-95 (IEC 62264) functional hierarchy levels and illustrative ISA/IEC 62443 Target Security Levels (SL-T), rather than fitted empirically; calibrating continuous weights with SME manufacturing engineers remains an open task for the 10-week Warwick study.",
   "scoring_hyperparameters": {
-    "cvss_weight": 0.40,
-    "epss_weight": 0.35,
-    "kev_weight": 0.25,
     "hop_decay_gamma": 0.85,
-    "centrality_alpha": 0.15
+    "centrality_alpha": 0.15,
+    "vcs_lambda": 0.70
   },
   "assets": [
     {
       "asset_id": "plc-gateway",
-      "role": "PLC / OT Protocol Gateway",
+      "role": "PLC Gateway / Control Bridge",
       "image": "nodered/node-red:3.1.9",
       "sbom_filename": "plc-gateway.cdx.json",
+      "vuln_filename": "plc-gateway.grype.json",
+      "isa95_level": "Level 2 (Control & Supervision)",
+      "iec62443_sl_target": "SL 3",
       "c_phys": 1.00,
-      "criticality_tier": "Safety / Line-Stop",
-      "operational_disruption_rationale": "Direct Modbus/OPC-UA bridge to shop-floor PLCs; compromise halts assembly line."
-    },
-    {
-      "asset_id": "ros2-edge-node",
-      "role": "Robotics / ROS2 Edge Node",
-      "image": "ros:humble-ros-base",
-      "sbom_filename": "ros2-edge-node.cdx.json",
-      "c_phys": 0.95,
-      "criticality_tier": "Physical Actuation",
-      "operational_disruption_rationale": "Controls robotic arm kinematics and pick-and-place coordination."
+      "criticality_tier": "Control & Supervision",
+      "operational_disruption_rationale": "Direct Modbus/OPC-UA bridge to shop-floor PLCs; compromise halts assembly line or creates safety risk."
     },
     {
       "asset_id": "mqtt-broker",
-      "role": "Edge MQTT Telemetry Broker",
+      "role": "MQTT Telemetry Broker",
       "image": "eclipse-mosquitto:2.0.18",
       "sbom_filename": "mqtt-broker.cdx.json",
-      "c_phys": 0.90,
-      "criticality_tier": "Critical Control",
-      "operational_disruption_rationale": "Central pub/sub bus for sensor & actuator telemetry across workcells."
+      "vuln_filename": "mqtt-broker.grype.json",
+      "isa95_level": "Level 2-3 Boundary (Data Conduit)",
+      "iec62443_sl_target": "SL 2-SL 3",
+      "c_phys": 0.75,
+      "criticality_tier": "Data Conduit",
+      "operational_disruption_rationale": "Central pub/sub bus carrying live sensor and actuator telemetry across workcells."
     },
     {
       "asset_id": "vision-defect-ai",
-      "role": "Vision Defect Inference",
+      "role": "In-Line Vision QA Inference",
       "image": "ultralytics/ultralytics:8.1.0-cpu",
       "sbom_filename": "vision-defect-ai.cdx.json",
-      "c_phys": 0.80,
-      "criticality_tier": "Quality Gate",
-      "operational_disruption_rationale": "Runs real-time edge CV defect detection; outage stops automated QA inspection."
-    },
-    {
-      "asset_id": "onnx-inference",
-      "role": "Edge Inference Runtime",
-      "image": "mcr.microsoft.com/onnxruntime/server:latest",
-      "sbom_filename": "onnx-inference.cdx.json",
-      "c_phys": 0.75,
-      "criticality_tier": "ML Serving",
-      "operational_disruption_rationale": "Serves quantised anomaly-detection models on local edge workstations."
-    },
-    {
-      "asset_id": "embedded-linux-base",
-      "role": "Embedded Linux Base",
-      "image": "alpine:3.18.4",
-      "sbom_filename": "embedded-linux-base.cdx.json",
-      "c_phys": 0.70,
-      "criticality_tier": "Host OS Layer",
-      "operational_disruption_rationale": "Representative lightweight embedded Linux rootfs for custom edge firmware."
+      "vuln_filename": "vision-defect-ai.grype.json",
+      "isa95_level": "Level 3 (Quality Operations)",
+      "iec62443_sl_target": "SL 2",
+      "c_phys": 0.50,
+      "criticality_tier": "Operations (Level 3)",
+      "operational_disruption_rationale": "Runs in-line edge CV defect detection; outage degrades quality control yield."
     },
     {
       "asset_id": "ts-historian",
-      "role": "Time-Series Historian",
+      "role": "Process / Sensor Historian",
       "image": "influxdb:2.7.5-alpine",
       "sbom_filename": "ts-historian.cdx.json",
-      "c_phys": 0.65,
-      "criticality_tier": "Process Logging",
-      "operational_disruption_rationale": "Stores high-frequency vibration and thermal telemetry for predictive maintenance."
+      "vuln_filename": "ts-historian.grype.json",
+      "isa95_level": "Level 3 (Historian / Operations Mgmt)",
+      "iec62443_sl_target": "SL 2",
+      "c_phys": 0.50,
+      "criticality_tier": "Operations (Level 3)",
+      "operational_disruption_rationale": "Stores high-frequency vibration and thermal telemetry; passive logging lets the line run briefly without it."
     },
     {
       "asset_id": "shopfloor-hmi",
-      "role": "Local Shop-Floor HMI",
+      "role": "Read-Only HMI / Operations Dashboard",
       "image": "grafana/grafana:10.2.3",
       "sbom_filename": "shopfloor-hmi.cdx.json",
-      "c_phys": 0.40,
-      "criticality_tier": "Monitoring Only",
-      "operational_disruption_rationale": "Read-only operator dashboard; compromise degrades visibility but does not halt PLCs."
+      "vuln_filename": "shopfloor-hmi.grype.json",
+      "isa95_level": "Level 2/3 Read-Only Presentation",
+      "iec62443_sl_target": "SL 1",
+      "c_phys": 0.25,
+      "criticality_tier": "Read-Only Visualisation",
+      "operational_disruption_rationale": "Read-only operator dashboard; compromise degrades visibility but rarely halts physical machinery."
     }
   ]
 }

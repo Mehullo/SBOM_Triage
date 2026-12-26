@@ -1,0 +1,78 @@
+{
+  "model_key": "smollm3_3b",
+  "model_name": "SmolLM3-3B-Q4_K_M",
+  "n_threads": 16,
+  "count": 15,
+  "wall_clock_seconds": 185.01,
+  "finish_reasons": {
+    "stop": 15
+  },
+  "schema_valid_count": 15,
+  "schema_validity_pct": 100.0,
+  "exact_grounding": {
+    "cve_id": "15/15",
+    "package": "15/15",
+    "installed_version": "15/15",
+    "fixed_version": "15/15",
+    "affected_assets": "15/15",
+    "all_5_exact": 15
+  },
+  "fix_available_in_steps": "8/8",
+  "nofix_honest": "1/7",
+  "nofix_contradictions": 0,
+  "nofix_contradiction_ranks": [],
+  "online_command_violations": 0,
+  "airgap_cues": {
+    "staging": "15/15",
+    "checksum_signed": "15/15",
+    "ot_vlan_fw": "14/15"
+  },
+  "speculative_exploit_rows": 1,
+  "speculative_exploit_counts": {
+    "arbitrary code": 1
+  },
+  "gbnf_leak_rows": 0,
+  "gbnf_leak_total": 0,
+  "us_spelling_slips": 4,
+  "us_spelling_counts": {
+    "unauthorized": 4
+  },
+  "jaccard_boilerplate": {
+    "impact": 0.34,
+    "steps": 0.688,
+    "mitigations": 0.808
+  },
+  "context_tokens": {
+    "min": 225,
+    "median": 315,
+    "max": 430
+  },
+  "completion_tokens": {
+    "min": 178,
+    "median": 199,
+    "max": 229
+  },
+  "ttft_seconds": {
+    "min": 1.63,
+    "p50": 1.92,
+    "mean": 2.03,
+    "max": 4.63
+  },
+  "latency_seconds": {
+    "min": 10.52,
+    "p50": 11.95,
+    "mean": 12.11,
+    "p95": 13.72,
+    "max": 15.43,
+    "sum_seconds": 181.7
+  },
+  "gen_tokens_per_second": {
+    "min": 19.6,
+    "median": 19.94,
+    "mean": 20.02,
+    "max": 20.65
+  },
+  "peak_rss_gb": 3.485,
+  "jsonl_path": "outputs/checklists_graphrag_smollm3_3b.jsonl",
+  "numa_node": 1
+}

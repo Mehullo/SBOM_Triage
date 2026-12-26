@@ -1,0 +1,302 @@
+[
+  {
+    "cve_id": "CVE-2026-40200",
+    "package": "musl",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "NO_FIX_AVAILABLE",
+    "affected_assets": [
+      "INVENTORY_REQUIRED"
+    ],
+    "operational_impact": "A flaw in the core C standard library could crash or compromise lightweight edge gateways running Linux containers. Unexpected gateway restarts may interrupt telemetry collection and supervisory control polling across the shop floor. This increases the risk of unplanned downtime on dependent production cells.",
+    "offline_upgrade_steps": [
+      "Rebuild affected container images with the vendor-patched musl library on an isolated staging build host.",
+      "Verify SHA-256 checksums and digital signatures before transferring the signed image offline via encrypted media.",
+      "Deploy the verified image to shop-floor gateways during a scheduled maintenance window and confirm service stability."
+    ],
+    "airgapped_mitigation": [
+      "Restrict gateway ingress and egress strictly to authorised OT protocols using local firewall rules.",
+      "Run edge services with minimal privileges and read-only root filesystems to limit exploitation impact.",
+      "Monitor gateway crash loops and memory anomalies via the local air-gapped logging collector."
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-85091",
+    "package": "zlib",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "NO_FIX_AVAILABLE",
+    "affected_assets": [
+      "INVENTORY_REQUIRED"
+    ],
+    "operational_impact": "A vulnerability in the compression library could allow malformed archive or telemetry streams to crash edge processes. On resource-constrained factory gateways, this may cause data-logging gaps or temporary loss of HMI visibility. Repeated crashes could disrupt batch traceability records.",
+    "offline_upgrade_steps": [
+      "Compile or package the patched zlib library into the base OS image on an isolated staging build host.",
+      "Validate cryptographic checksums and signatures of the rebuilt artefact before offline media transfer.",
+      "Stage and deploy the signed image to affected gateways offline during planned line downtime."
+    ],
+    "airgapped_mitigation": [
+      "Reject compressed payloads from untrusted or unverified local sources at the OT gateway boundary.",
+      "Enforce strict payload size limits in local ingestion services to prevent memory exhaustion.",
+      "Increase local syslog alerting for unexpected compression-related segmentation faults."
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-10536",
+    "package": "curl",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "NO_FIX_AVAILABLE",
+    "affected_assets": [
+      "INVENTORY_REQUIRED"
+    ],
+    "operational_impact": "Vulnerabilities in the command-line data transfer utility could be leveraged if internal scripts fetch configuration files or diagnostics over local HTTP endpoints. Exploitation on an edge gateway could expose local credentials or trigger erratic service behaviour. Physical risk is elevated if compromised scripts alter machine parameters.",
+    "offline_upgrade_steps": [
+      "Rebuild gateway images with a patched curl binary on an isolated staging build host.",
+      "Verify SHA-256 checksums and sign the updated image before moving it offline to the plant.",
+      "Replace the running image on target gateways during a planned shutdown and audit dependent scripts."
+    ],
+    "airgapped_mitigation": [
+      "Disable or remove unnecessary curl usage in automated shop-floor scripts where feasible.",
+      "Enforce mutual TLS or strict static allowlists for any required local HTTP communication.",
+      "Alert on unexpected outbound connection attempts at the internal OT zone firewall."
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-111497",
+    "package": "brotli-libs",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "NO_FIX_AVAILABLE",
+    "affected_assets": [
+      "INVENTORY_REQUIRED"
+    ],
+    "operational_impact": "A defect in the Brotli decompression library could cause denial-of-service or memory corruption when processing crafted HTTP responses or assets. If local web-based HMIs or edge APIs are affected, operator screens could freeze or disconnect. Delayed operator response increases safety and scrap risks on active lines.",
+    "offline_upgrade_steps": [
+      "Update brotli-libs within the base container or OS image on an isolated staging build host.",
+      "Confirm cryptographic checksums and signatures prior to transferring the signed image offline.",
+      "Roll out the updated image offline during a scheduled maintenance window and test local HMI rendering."
+    ],
+    "airgapped_mitigation": [
+      "Disable Brotli content encoding on internal OT reverse proxies and edge web servers.",
+      "Restrict access to local web-based HMIs solely to authorised engineering workstations.",
+      "Monitor edge memory utilisation for spikes associated with web asset decompression."
+    ]
+  },
+  {
+    "cve_id": "CVE-2024-2398",
+    "package": "libcurl",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "NO_FIX_AVAILABLE",
+    "affected_assets": [
+      "INVENTORY_REQUIRED"
+    ],
+    "operational_impact": "A memory leak in HTTP/2 push header handling inside libcurl can gradually exhaust RAM on long-running edge daemons. In a plant running continuous shifts, slow memory exhaustion may cause sudden gateway reboots mid-cycle. This risks interrupting historian feeds and alarm forwarding.",
+    "offline_upgrade_steps": [
+      "Rebuild affected images with a patched libcurl version on an isolated staging build host.",
+      "Verify cryptographic checksums and sign the resulting image before offline transfer via approved media.",
+      "Deploy the signed image offline to gateways during planned downtime and verify HTTP/2 stability."
+    ],
+    "airgapped_mitigation": [
+      "Disable HTTP/2 server push handling in local OT client configurations where possible.",
+      "Configure local watchdogs to alert on steady memory growth across edge daemons.",
+      "Segment gateway traffic so only trusted internal servers can communicate over HTTP/2."
+    ]
+  },
+  {
+    "cve_id": "CVE-2024-4741",
+    "package": "libcrypto3",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "NO_FIX_AVAILABLE",
+    "affected_assets": [
+      "INVENTORY_REQUIRED"
+    ],
+    "operational_impact": "A use-after-free flaw in OpenSSL cryptographic buffer handling could crash TLS-enabled edge services or corrupt memory. Because plant gateways rely on TLS for secure internal telemetry, sudden crashes can sever monitoring links. Unplanned disconnections may leave operators blind to transient process faults.",
+    "offline_upgrade_steps": [
+      "Rebuild OS and container images with the patched libcrypto3 library on an isolated staging build host.",
+      "Check SHA-256 checksums and digital signatures before transferring the signed image offline.",
+      "Deploy the verified image during a maintenance window and confirm all TLS tunnels reconnect."
+    ],
+    "airgapped_mitigation": [
+      "Restrict TLS endpoints on factory gateways strictly to authorised internal OT hosts.",
+      "Limit concurrent TLS session renegotiations via local firewall or proxy rate limits.",
+      "Monitor edge services for unexpected crashes or cryptographic error spikes."
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-11824",
+    "package": "sqlite-libs",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "NO_FIX_AVAILABLE",
+    "affected_assets": [
+      "INVENTORY_REQUIRED"
+    ],
+    "operational_impact": "A flaw in the embedded SQLite library could corrupt local edge databases or crash applications querying buffered production data. In an air-gapped plant, corrupted local buffers can cause permanent loss of shift quality and traceability logs. Recovery may require halting affected workstations for manual restoration.",
+    "offline_upgrade_steps": [
+      "Rebuild affected images with patched sqlite-libs on an isolated staging build host.",
+      "Verify cryptographic checksums and signatures before transporting the signed image offline.",
+      "Back up local SQLite databases, deploy the signed image offline, and verify database integrity."
+    ],
+    "airgapped_mitigation": [
+      "Set strict filesystem permissions so only dedicated service accounts can read or write SQLite files.",
+      "Disable untrusted or ad-hoc SQL queries against local edge databases.",
+      "Schedule frequent offline backups of local store-and-forward database files."
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-27135",
+    "package": "nghttp2-libs",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "NO_FIX_AVAILABLE",
+    "affected_assets": [
+      "INVENTORY_REQUIRED"
+    ],
+    "operational_impact": "A vulnerability in the HTTP/2 framing library could let malformed frames exhaust CPU or crash edge API gateways. Loss of responsiveness in edge APIs can stall automated recipe downloads or sensor aggregation. Extended outages may force manual production workarounds.",
+    "offline_upgrade_steps": [
+      "Patch nghttp2-libs inside the container or OS image on an isolated staging build host.",
+      "Verify SHA-256 checksums and digital signatures before moving the signed image offline.",
+      "Deploy the signed image offline during scheduled maintenance and validate HTTP/2 endpoints."
+    ],
+    "airgapped_mitigation": [
+      "Force HTTP/1.1 fallback on internal OT proxies where HTTP/2 is not strictly required.",
+      "Apply connection rate limiting on local firewall rules protecting edge APIs.",
+      "Monitor CPU utilisation and dropped-frame errors on factory gateway interfaces."
+    ]
+  },
+  {
+    "cve_id": "CVE-2024-4741",
+    "package": "libssl3",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "NO_FIX_AVAILABLE",
+    "affected_assets": [
+      "INVENTORY_REQUIRED"
+    ],
+    "operational_impact": "A use-after-free defect in OpenSSL's SSL_free_buffers handling can crash edge services managing encrypted shop-floor sessions. If an affected service handles OPC UA or MQTT over TLS, telemetry and alarm streams could drop abruptly. Operators may lose real-time visibility during critical manufacturing phases.",
+    "offline_upgrade_steps": [
+      "Rebuild gateway images with the patched libssl3 library on an isolated staging build host.",
+      "Validate cryptographic checksums and image signatures prior to offline transfer.",
+      "Install the signed image during a planned maintenance window and verify TLS handshakes."
+    ],
+    "airgapped_mitigation": [
+      "Allow encrypted connections only from pre-approved internal OT IP addresses and certificates.",
+      "Disable unnecessary TLS features and enforce session limits on edge listeners.",
+      "Audit local logs continuously for abrupt TLS resets or segmentation faults."
+    ]
+  },
+  {
+    "cve_id": "CVE-2024-45491",
+    "package": "libexpat",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "NO_FIX_AVAILABLE",
+    "affected_assets": [
+      "INVENTORY_REQUIRED"
+    ],
+    "operational_impact": "An integer overflow in libexpat XML parsing can trigger crashes or arbitrary code execution when reading crafted XML files. Many industrial configs, device descriptors, and SCADA exports rely on XML parsing. Compromising an edge parser could disrupt automated configuration loading on production lines.",
+    "offline_upgrade_steps": [
+      "Rebuild base images containing the patched libexpat package on an isolated staging build host.",
+      "Verify SHA-256 checksums and digital signatures before transferring the signed image offline.",
+      "Deploy the signed image offline during scheduled downtime and test XML configuration ingestion."
+    ],
+    "airgapped_mitigation": [
+      "Restrict XML file imports strictly to cryptographically verified, pre-validated engineering files.",
+      "Enforce strict file size and nesting depth limits prior to local XML parsing.",
+      "Isolate parsing utilities inside low-privilege containers with no direct PLC write access."
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-40200",
+    "package": "musl-utils",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "NO_FIX_AVAILABLE",
+    "affected_assets": [
+      "INVENTORY_REQUIRED"
+    ],
+    "operational_impact": "Vulnerabilities in musl-utils companion binaries could be exploited during maintenance scripting or locale/linker operations on edge hosts. If abused by a local attacker or rogue diagnostic tool, gateway stability could be degraded. This raises the risk of unauthorised tampering during shift handovers.",
+    "offline_upgrade_steps": [
+      "Rebuild edge OS or container images with patched musl-utils on an isolated staging build host.",
+      "Confirm cryptographic checksums and digital signatures before offline transfer via approved media.",
+      "Roll out the signed image offline during planned maintenance and verify system utilities."
+    ],
+    "airgapped_mitigation": [
+      "Remove unnecessary interactive shell access and utility execution rights from standard operator accounts.",
+      "Lock down USB ports physically and logically to prevent unauthorised local tool execution.",
+      "Monitor system audit logs for unexpected executions of core linker or utility binaries."
+    ]
+  },
+  {
+    "cve_id": "CVE-2024-4741",
+    "package": "openssl",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "NO_FIX_AVAILABLE",
+    "affected_assets": [
+      "INVENTORY_REQUIRED"
+    ],
+    "operational_impact": "The OpenSSL toolkit vulnerability can disrupt certificate operations or crash services invoking SSL buffer management. On factory gateways managing device authentication, unexpected failures could block PLC or sensor re-authentication. This risks halting automated production workflows pending manual reset.",
+    "offline_upgrade_steps": [
+      "Update the OpenSSL package inside the image build on an isolated staging build host.",
+      "Verify SHA-256 checksums and digital signatures prior to transferring the signed image offline.",
+      "Deploy the verified image offline during a scheduled outage and confirm certificate operations."
+    ],
+    "airgapped_mitigation": [
+      "Restrict local certificate and OpenSSL CLI operations exclusively to authorised OT administrators.",
+      "Keep pre-generated offline fallback certificates safely stored in an air-gapped vault.",
+      "Enforce local firewall allowlists to limit TLS exposure strictly to trusted shop-floor peers."
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-111497",
+    "package": "node",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "NO_FIX_AVAILABLE",
+    "affected_assets": [
+      "INVENTORY_REQUIRED"
+    ],
+    "operational_impact": "A vulnerability affecting the Node.js runtime can allow denial-of-service or memory corruption in JavaScript-based edge dashboards and APIs. Unplanned runtime crashes could disable local SCADA dashboards or order-dispatch interfaces. Operators would lose digital job visibility until services are restarted.",
+    "offline_upgrade_steps": [
+      "Rebuild the Node.js application container with a patched runtime on an isolated staging build host.",
+      "Verify cryptographic checksums and sign the container image before offline transfer to the site.",
+      "Deploy the signed image offline during planned downtime and verify local dashboard availability."
+    ],
+    "airgapped_mitigation": [
+      "Run Node.js edge services under a non-root user with strict memory and CPU quotas.",
+      "Disable unused compression modules or HTTP endpoints exposed on internal interfaces.",
+      "Monitor process restart counts and alert immediately on repeated Node.js worker crashes."
+    ]
+  },
+  {
+    "cve_id": "CVE-2025-4517",
+    "package": "python3",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "NO_FIX_AVAILABLE",
+    "affected_assets": [
+      "INVENTORY_REQUIRED"
+    ],
+    "operational_impact": "A flaw in Python's tarfile extraction handling can permit path traversal when extracting crafted archives. If shop-floor automation scripts unpack offline data bundles or firmware packs, critical system files could be overwritten. This could corrupt edge logic or cause unsafe downtime.",
+    "offline_upgrade_steps": [
+      "Rebuild affected images with a patched python3 runtime on an isolated staging build host.",
+      "Verify SHA-256 checksums and digital signatures prior to transferring the signed image offline.",
+      "Deploy the updated image offline during a maintenance window and validate Python automation scripts."
+    ],
+    "airgapped_mitigation": [
+      "Prohibit automatic extraction of unverified tar archives on factory gateways.",
+      "Enforce strict signature checks and explicit extraction filters in any Python deployment scripts.",
+      "Use read-only root filesystems on edge devices to block unauthorised file overwrites."
+    ]
+  },
+  {
+    "cve_id": "GHSA-fjxv-7rqg-78g4",
+    "package": "form-data",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "NO_FIX_AVAILABLE",
+    "affected_assets": [
+      "INVENTORY_REQUIRED"
+    ],
+    "operational_impact": "An insufficient randomness flaw in form-data multipart boundary generation weakens request integrity on Node.js services. Within an internal OT network, predictable boundaries could facilitate request tampering or malformed payload injection into local APIs. This could disrupt automated quality-inspection uploads or job tickets.",
+    "offline_upgrade_steps": [
+      "Update form-data in the application dependency lockfile and rebuild on an isolated staging build host.",
+      "Verify cryptographic checksums and digital signatures before transferring the signed image offline.",
+      "Deploy the rebuilt image offline during planned downtime and test multipart form submissions."
+    ],
+    "airgapped_mitigation": [
+      "Require authenticated, mutually encrypted TLS connections for all internal multipart API endpoints.",
+      "Validate and sanitise all incoming form payloads strictly before forwarding to OT systems.",
+      "Restrict API access solely to authorised shop-floor HMI and workstation subnets."
+    ]
+  }
+]

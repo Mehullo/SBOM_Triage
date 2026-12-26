@@ -1,0 +1,82 @@
+{
+  "model_key": "granite4_micro",
+  "model_name": "IBM-Granite-4.0-Micro-Q4_K_M",
+  "n_threads": 16,
+  "count": 15,
+  "wall_clock_seconds": 280.02,
+  "finish_reasons": {
+    "stop": 15
+  },
+  "schema_valid_count": 15,
+  "schema_validity_pct": 100.0,
+  "exact_grounding": {
+    "cve_id": "15/15",
+    "package": "15/15",
+    "installed_version": "15/15",
+    "fixed_version": "15/15",
+    "affected_assets": "15/15",
+    "all_5_exact": 15
+  },
+  "fix_available_in_steps": "8/8",
+  "nofix_honest": "1/7",
+  "nofix_contradictions": 1,
+  "nofix_contradiction_ranks": [
+    "Rank #1 (musl)"
+  ],
+  "online_command_violations": 0,
+  "airgap_cues": {
+    "staging": "13/15",
+    "checksum_signed": "15/15",
+    "ot_vlan_fw": "15/15"
+  },
+  "speculative_exploit_rows": 8,
+  "speculative_exploit_counts": {
+    "arbitrary code": 6,
+    "buffer overflow": 1,
+    "remote code execution": 2
+  },
+  "gbnf_leak_rows": 0,
+  "gbnf_leak_total": 0,
+  "us_spelling_slips": 7,
+  "us_spelling_counts": {
+    "unauthorized": 7
+  },
+  "jaccard_boilerplate": {
+    "impact": 0.289,
+    "steps": 0.312,
+    "mitigations": 0.287
+  },
+  "context_tokens": {
+    "min": 225,
+    "median": 315,
+    "max": 430
+  },
+  "completion_tokens": {
+    "min": 231,
+    "median": 267,
+    "max": 475
+  },
+  "ttft_seconds": {
+    "min": 2.9,
+    "p50": 3.22,
+    "mean": 3.49,
+    "max": 7.79
+  },
+  "latency_seconds": {
+    "min": 15.0,
+    "p50": 17.39,
+    "mean": 18.3,
+    "p95": 23.94,
+    "max": 29.21,
+    "sum_seconds": 274.47
+  },
+  "gen_tokens_per_second": {
+    "min": 18.47,
+    "median": 19.06,
+    "mean": 19.09,
+    "max": 19.63
+  },
+  "peak_rss_gb": 3.804,
+  "jsonl_path": "outputs/checklists_graphrag_granite4_micro.jsonl",
+  "numa_node": 1
+}

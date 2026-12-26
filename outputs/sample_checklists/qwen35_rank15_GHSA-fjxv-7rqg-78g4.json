@@ -1,0 +1,49 @@
+{
+  "rank": 15,
+  "cve_id_expected": "GHSA-fjxv-7rqg-78g4",
+  "package_expected": "form-data",
+  "installed_version_expected": "4.0.0",
+  "fixed_version_expected": "4.0.4",
+  "affected_assets_expected": [
+    "plc-gateway"
+  ],
+  "context_tokens": 246,
+  "system_tokens": 565,
+  "completion_tokens": 229,
+  "finish_reason": "stop",
+  "schema_valid": true,
+  "schema_error": null,
+  "online_command_violations": [],
+  "ttft_seconds": 17.9338,
+  "total_latency_seconds": 39.8533,
+  "gen_tokens_per_second": 10.45,
+  "overall_tokens_per_second": 5.75,
+  "current_rss_gb": 4.3,
+  "peak_rss_gb": 4.3306,
+  "checklist": {
+    "cve_id": "GHSA-fjxv-7rqg-78g4",
+    "package": "form-data",
+    "installed_version": "4.0.0",
+    "fixed_version": "4.0.4",
+    "affected_assets": [
+      "plc-gateway"
+    ],
+    "operational_impact": "The form-data vulnerability in the PLC gateway allows remote attackers to execute arbitrary code via crafted multipart requests. This could compromise the control bridge, disrupting automated machinery and safety interlocks.",
+    "offline_upgrade_steps": [
+      "Pin form-data to version 4.0.4 in the isolated staging build host's package manifest.",
+      "Rebuild the PLC gateway container image on the air-gapped build server and verify the SHA-256 checksum.",
+      "Transfer the signed image archive to the PLC gateway and restart the service during a scheduled maintenance window.",
+      "airgapped_mitigation["
+    ],
+    "airgapped_mitigation": [
+      "Restrict the PLC gateway to its dedicated OT VLAN and allowlist only essential controller ports.",
+      "Enable strict input validation and rate limiting on the gateway's HTTP endpoints to prevent exploitation.",
+      "Monitor gateway logs for unexpected restarts or anomalous request patterns indicative of an attack."
+    ]
+  },
+  "raw_output": "{\"cve_id\":\"GHSA-fjxv-7rqg-78g4\",\"package\":\"form-data\",\"installed_version\":\"4.0.0\",\"fixed_version\":\"4.0.4\",\"affected_assets\":[\"plc-gateway\"],\"operational_impact\":\"The form-data vulnerability in the PLC gateway allows remote attackers to execute arbitrary code via crafted multipart requests. This could compromise the control bridge, disrupting automated machinery and safety interlocks.\",\"offline_upgrade_steps\":[\"Pin form-data to version 4.0.4 in the isolated staging build host's package manifest.\",\"Rebuild the PLC gateway container image on the air-gapped build server and verify the SHA-256 checksum.\",\"Transfer the signed image archive to the PLC gateway and restart the service during a scheduled maintenance window.\",\"airgapped_mitigation[\"] ,\"airgapped_mitigation\":[\"Restrict the PLC gateway to its dedicated OT VLAN and allowlist only essential controller ports.\",\"Enable strict input validation and rate limiting on the gateway's HTTP endpoints to prevent exploitation.\",\"Monitor gateway logs for unexpected restarts or anomalous request patterns indicative of an attack.\"] }",
+  "context_block": "ALERT RANK: #15 | SSVC: Act\nCVE_ID: GHSA-fjxv-7rqg-78g4 (Severity: Critical, CVSS: 9.4)\nPACKAGE: form-data | INSTALLED_VERSION: 4.0.0 | ECOSYSTEM: npm\nFIXED_VERSION: 4.0.4\nPROPAGATED_RISK_SCORE: 0.8821 | DIRECT_DEPENDENTS (in_degree): 1\nAFFECTED_ASSETS (exact IDs): plc-gateway\nASSET PROFILES:\n- plc-gateway: PLC Gateway / Control Bridge (C_phys=1.00, Level 2 (Control & Supervision))\n2-HOP DEPENDENCY PATHS (top criticality):\n- plc-gateway (C_phys=1.00) -> form-data@4.0.0\nGRAPH_CONFIDENCE: LOW_SPARSE_SBOM (Incomplete SBOM dependency links in plc-gateway (orphan ratio > 0.50); treated conservatively as directly reachable (d_eff=1).)\nGenerate the RemediationChecklist JSON for this exact alert.",
+  "model_key": "qwen35",
+  "model_name": "Qwen3.5-4B-Q4_K_M (text-only)",
+  "load_time_seconds": 1.575
+}

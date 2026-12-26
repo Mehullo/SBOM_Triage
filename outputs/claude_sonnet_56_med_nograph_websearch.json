@@ -1,0 +1,257 @@
+[
+  {
+    "cve_id": "CVE-2026-40200",
+    "package": "musl",
+    "installed_version": "NOT_PROVIDED",
+    "fixed_version": "Alpine: 3.19 1.2.4_git20230717-r6; 3.20 1.2.5-r3; 3.21 1.2.5-r11; 3.22 1.2.5-r12; 3.23 1.2.5-r23",
+    "affected_assets": [],
+    "operational_impact": "Sorting an extremely large data set could corrupt memory and crash edge software, interrupting monitoring or control. Triggering this needs millions of items on 32-bit systems and is impractical on 64-bit. Assets were not supplied, so an empty list does not mean unaffected.",
+    "offline_upgrade_steps": [
+      "Record installed versions, Alpine branch, architecture and asset IDs from the gateway inventory.",
+      "Rebuild images on the isolated staging host with patched musl packages, then verify checksums and signatures.",
+      "Test on a spare gateway, transfer the signed image offline and keep the previous image for rollback."
+    ],
+    "airgapped_mitigation": [
+      "Limit the size of data sets accepted from operators, devices and imported files.",
+      "Prioritise 32-bit gateways and alert on unexpected process crashes or restarts."
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-85091",
+    "package": "zlib",
+    "installed_version": "NOT_PROVIDED",
+    "fixed_version": "1.4 (upstream); a distribution backport may use a different version",
+    "affected_assets": [],
+    "operational_impact": "A fault during compressed data writing could corrupt memory and crash logging or telemetry services. This may cause gaps in production records or loss of line visibility. Assets were not supplied, so an empty list does not mean unaffected.",
+    "offline_upgrade_steps": [
+      "Record installed versions and find software using non-blocking gzip writes, including statically linked copies.",
+      "Rebuild with zlib 1.4 or a verified backport on staging, then verify checksums and signatures.",
+      "Test logging under full-disk conditions, then transfer the signed image offline with a rollback copy."
+    ],
+    "airgapped_mitigation": [
+      "Disable non-blocking gzip writing where the application allows it.",
+      "Keep log volumes from filling and alert on write errors or service crashes."
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-10536",
+    "package": "curl",
+    "installed_version": "NOT_PROVIDED",
+    "fixed_version": "8.21.0 (upstream; Alpine 8.21.0-r0 where available for your branch)",
+    "affected_assets": [],
+    "operational_impact": "Software using HTTP/2 stream dependencies in libcurl could crash or corrupt memory, interrupting data exchange with plant systems. The curl command-line tool itself is not affected. Assets were not supplied, so an empty list does not mean unaffected.",
+    "offline_upgrade_steps": [
+      "Record versions and identify applications setting CURLOPT_STREAM_DEPENDS or CURLOPT_STREAM_DEPENDS_E.",
+      "Rebuild curl and libcurl together on staging, then verify checksums and image signatures.",
+      "Test plant data transfers, then move the signed image offline and retain a rollback image."
+    ],
+    "airgapped_mitigation": [
+      "Remove HTTP/2 stream dependency settings, or force HTTP/1.1 where applications support it.",
+      "Restrict gateway connections to approved internal servers using firewall allow-lists."
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-111497",
+    "package": "brotli-libs",
+    "installed_version": "NOT_PROVIDED",
+    "fixed_version": "1.2.1 (upstream); confirm the patched Alpine package revision",
+    "affected_assets": [],
+    "operational_impact": "URGENT: this flaw is listed as actively exploited, and crafted compressed data could run code or crash a gateway. An attacker could disrupt production data or move towards control equipment. Assets were not supplied, so an empty list does not mean unaffected.",
+    "offline_upgrade_steps": [
+      "Inventory system, bundled and statically linked Brotli copies, recording versions and asset IDs.",
+      "Rebuild on staging with a confirmed fixed release or backport, then verify checksums and signatures.",
+      "Test on a spare gateway, deploy the signed image offline urgently and keep a rollback image."
+    ],
+    "airgapped_mitigation": [
+      "Disable Brotli decompression and reject 'Content-Encoding: br' from untrusted sources.",
+      "Isolate exposed gateways, allow only approved peers and investigate unexplained crashes or new processes."
+    ]
+  },
+  {
+    "cve_id": "CVE-2024-2398",
+    "package": "libcurl",
+    "installed_version": "NOT_PROVIDED",
+    "fixed_version": "8.7.0 (upstream); a distribution backport may use a different version",
+    "affected_assets": [],
+    "operational_impact": "A server abusing HTTP/2 server push could steadily exhaust gateway memory. Telemetry or data collection could then stall, reducing operator visibility. Assets were not supplied, so an empty list does not mean unaffected.",
+    "offline_upgrade_steps": [
+      "Record installed versions and identify applications that enable HTTP/2 server push.",
+      "Rebuild with patched libcurl on staging, then verify checksums and image signatures.",
+      "Soak-test memory use, transfer the signed image offline and retain the previous image."
+    ],
+    "airgapped_mitigation": [
+      "Disable HTTP/2 server push or use HTTP/1.1 for affected connections.",
+      "Set service memory limits and alert on steady memory growth."
+    ]
+  },
+  {
+    "cve_id": "CVE-2024-4741",
+    "package": "libcrypto3",
+    "installed_version": "NOT_PROVIDED",
+    "fixed_version": "Upstream 3.0.14, 3.1.6, 3.2.2 or 3.3.1; Alpine backports include 3.1.6-r0 and 3.3.0-r3",
+    "affected_assets": [],
+    "operational_impact": "Applications calling a rarely used TLS buffer function could crash or corrupt memory. This could interrupt encrypted links carrying plant data. Assets were not supplied, so an empty list does not mean unaffected.",
+    "offline_upgrade_steps": [
+      "Record versions and branch, then check applications for calls to SSL_free_buffers.",
+      "Rebuild libcrypto3, libssl3 and openssl together on staging, then verify checksums and signatures.",
+      "Test TLS connections, transfer the signed image offline and retain a rollback image."
+    ],
+    "airgapped_mitigation": [
+      "Disable any application option that calls SSL_free_buffers.",
+      "Restrict TLS peers to approved plant hosts and alert on service crashes."
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-11824",
+    "package": "sqlite-libs",
+    "installed_version": "NOT_PROVIDED",
+    "fixed_version": "3.53.2 (upstream); a distribution backport may use a different version",
+    "affected_assets": [],
+    "operational_impact": "A crafted database using full-text search could crash software or run code on a gateway. This could corrupt local production records or interrupt data collection. Assets were not supplied, so an empty list does not mean unaffected.",
+    "offline_upgrade_steps": [
+      "Record versions, check whether FTS5 is enabled and back up application databases.",
+      "Rebuild with patched SQLite on staging, then verify checksums and image signatures.",
+      "Test database integrity and queries, then transfer the signed image offline with a rollback copy."
+    ],
+    "airgapped_mitigation": [
+      "Block untrusted database files, including those arriving on removable media.",
+      "Disable FTS5 where unused and restrict write access to database directories."
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-27135",
+    "package": "nghttp2-libs",
+    "installed_version": "NOT_PROVIDED",
+    "fixed_version": "1.68.1 (upstream); a distribution backport may use a different version",
+    "affected_assets": [],
+    "operational_impact": "Malformed HTTP/2 traffic could crash services using this library. Dashboards, data collection or internal interfaces could become unavailable. Assets were not supplied, so an empty list does not mean unaffected.",
+    "offline_upgrade_steps": [
+      "Record installed versions, asset IDs and every service using HTTP/2.",
+      "Rebuild with a fixed release or backport on staging, then verify checksums and signatures.",
+      "Test HTTP/2 services, transfer the signed image offline and keep a rollback image."
+    ],
+    "airgapped_mitigation": [
+      "Disable HTTP/2 and use HTTP/1.1 where services support it.",
+      "Allow connections only from approved hosts and alert on repeated service restarts."
+    ]
+  },
+  {
+    "cve_id": "CVE-2024-4741",
+    "package": "libssl3",
+    "installed_version": "NOT_PROVIDED",
+    "fixed_version": "Upstream 3.0.14, 3.1.6, 3.2.2 or 3.3.1; Alpine backports include 3.1.6-r0 and 3.3.0-r3",
+    "affected_assets": [],
+    "operational_impact": "Software that calls SSL_free_buffers could access freed memory and crash. Secure connections between gateways and supervisory systems could drop. Assets were not supplied, so an empty list does not mean unaffected.",
+    "offline_upgrade_steps": [
+      "Record libssl3 versions and applications using it on each gateway.",
+      "Rebuild with matching patched OpenSSL packages on staging, then verify checksums and signatures.",
+      "Test secure connections, deploy the signed image offline and retain a rollback image."
+    ],
+    "airgapped_mitigation": [
+      "Disable any buffer-release option that invokes SSL_free_buffers.",
+      "Limit TLS access to approved hosts and monitor for dropped links or crashes."
+    ]
+  },
+  {
+    "cve_id": "CVE-2024-45491",
+    "package": "libexpat",
+    "installed_version": "NOT_PROVIDED",
+    "fixed_version": "2.6.3 (upstream); a distribution backport may use a different version",
+    "affected_assets": [],
+    "operational_impact": "On 32-bit gateways, crafted XML could crash software or potentially run code. This could disrupt recipe, configuration or machine data processing. Assets were not supplied, so an empty list does not mean unaffected.",
+    "offline_upgrade_steps": [
+      "Record versions and architecture, prioritising 32-bit gateways that parse XML.",
+      "Rebuild with patched libexpat on staging, then verify checksums and image signatures.",
+      "Test XML imports, transfer the signed image offline and retain a rollback image."
+    ],
+    "airgapped_mitigation": [
+      "Accept XML only from approved sources and reject files containing document type definitions.",
+      "Scan removable media and apply strict XML file size limits."
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-40200",
+    "package": "musl-utils",
+    "installed_version": "NOT_PROVIDED",
+    "fixed_version": "Alpine: 3.19 1.2.4_git20230717-r6; 3.20 1.2.5-r3; 3.21 1.2.5-r11; 3.22 1.2.5-r12; 3.23 1.2.5-r23",
+    "affected_assets": [],
+    "operational_impact": "This package is updated alongside the musl library, where extremely large sorts could corrupt memory. A crash could interrupt edge monitoring, although triggering the flaw is difficult. Assets were not supplied, so an empty list does not mean unaffected.",
+    "offline_upgrade_steps": [
+      "Record musl and musl-utils versions, Alpine branch and architecture.",
+      "Upgrade both together in a staging rebuild, then verify checksums and image signatures.",
+      "Test gateway scripts, transfer the signed image offline and keep a rollback image."
+    ],
+    "airgapped_mitigation": [
+      "Limit untrusted input sizes, particularly on 32-bit gateways.",
+      "Restrict shell access and file imports to authorised maintenance staff."
+    ]
+  },
+  {
+    "cve_id": "CVE-2024-4741",
+    "package": "openssl",
+    "installed_version": "NOT_PROVIDED",
+    "fixed_version": "Upstream 3.0.14, 3.1.6, 3.2.2 or 3.3.1; Alpine backports include 3.1.6-r0 and 3.3.0-r3",
+    "affected_assets": [],
+    "operational_impact": "The flaw affects applications calling SSL_free_buffers, where it could cause crashes or memory corruption. Secure plant data links could be interrupted. Assets were not supplied, so an empty list does not mean unaffected.",
+    "offline_upgrade_steps": [
+      "Record openssl, libssl3 and libcrypto3 versions, including statically linked copies.",
+      "Rebuild all affected components on staging, then verify checksums and image signatures.",
+      "Test certificates and TLS links, transfer the signed image offline and retain rollback media."
+    ],
+    "airgapped_mitigation": [
+      "Disable application features that call SSL_free_buffers.",
+      "Segment gateways and permit TLS traffic only between approved systems."
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-111497",
+    "package": "node",
+    "installed_version": "NOT_PROVIDED",
+    "fixed_version": "22.23.4, 24.22.1 or 26.12.1, according to release line",
+    "affected_assets": [],
+    "operational_impact": "URGENT: this actively exploited flaw could let crafted Brotli data run code or crash Node.js services. Compromised gateways could disrupt dashboards, data flows or connected equipment. Assets were not supplied, so an empty list does not mean unaffected.",
+    "offline_upgrade_steps": [
+      "Inventory all Node.js runtimes, including those bundled inside vendor applications and containers.",
+      "Rebuild on staging with a fixed release for that line, then verify checksums and signatures.",
+      "Test applications, deploy the signed image offline urgently and retain a rollback image."
+    ],
+    "airgapped_mitigation": [
+      "Stop applications decompressing untrusted Brotli data and reject 'Content-Encoding: br' requests and responses.",
+      "Isolate affected services and check for unexplained crashes, processes or outbound connections."
+    ]
+  },
+  {
+    "cve_id": "CVE-2025-4517",
+    "package": "python3",
+    "installed_version": "NOT_PROVIDED",
+    "fixed_version": "3.9.23, 3.10.18, 3.11.13, 3.12.11 or 3.13.4, according to release line",
+    "affected_assets": [],
+    "operational_impact": "A crafted tar archive could write files outside its intended folder during Python extraction. This could overwrite gateway software or configuration and disrupt production. Assets were not supplied, so an empty list does not mean unaffected.",
+    "offline_upgrade_steps": [
+      "Record Python versions and find scripts using tarfile to extract updates, recipes or logs.",
+      "Rebuild with a fixed version or backport on staging, then verify checksums and signatures.",
+      "Test extraction workflows, transfer the signed image offline and keep a rollback image."
+    ],
+    "airgapped_mitigation": [
+      "Stop extracting untrusted tar archives, even where filter=\"data\" is used.",
+      "Run extraction services without administrator rights and restrict writable directories."
+    ]
+  },
+  {
+    "cve_id": "GHSA-fjxv-7rqg-78g4",
+    "package": "form-data",
+    "installed_version": "NOT_PROVIDED",
+    "fixed_version": "2.5.4, 3.0.4 or 4.0.4 minimum; check later advisory GHSA-hmw2-7cc7-3qxx before selecting",
+    "affected_assets": [],
+    "operational_impact": "Predictable request boundaries could let an attacker inject extra fields into internal requests. This could alter data or commands sent to plant services, depending on the application. Assets were not supplied, so an empty list does not mean unaffected.",
+    "offline_upgrade_steps": [
+      "Search lock files and images for direct and nested form-data copies, recording versions.",
+      "On staging, update to a release fixing both advisories, rebuild and verify checksums and signatures.",
+      "Test uploads and API calls, transfer the signed image offline and retain rollback media."
+    ],
+    "airgapped_mitigation": [
+      "Restrict user-controlled values in multipart requests, especially those reaching control interfaces.",
+      "Limit service destinations and log unexpected or duplicate request fields."
+    ]
+  }
+]

@@ -1,0 +1,2246 @@
+{
+  "hyperparameters": {
+    "gamma": 0.85,
+    "alpha": 0.15,
+    "vcs_lambda": 0.7
+  },
+  "sparse_assets_applied": [
+    "plc-gateway"
+  ],
+  "orphan_ratio_checks": {
+    "plc-gateway": {
+      "num_nodes": 527,
+      "num_edges": 183,
+      "orphan_nodes": 448,
+      "orphan_ratio": 0.8501,
+      "sparse_warning": true,
+      "trust_status": "sparse_unknown",
+      "fallback_edges_added": 448
+    },
+    "mqtt-broker": {
+      "num_nodes": 21,
+      "num_edges": 32,
+      "orphan_nodes": 1,
+      "orphan_ratio": 0.0476,
+      "sparse_warning": false,
+      "trust_status": "ok_for_reachability",
+      "fallback_edges_added": 1
+    },
+    "vision-defect-ai": {
+      "num_nodes": 381,
+      "num_edges": 1069,
+      "orphan_nodes": 10,
+      "orphan_ratio": 0.0262,
+      "sparse_warning": false,
+      "trust_status": "ok_for_reachability",
+      "fallback_edges_added": 10
+    },
+    "ts-historian": {
+      "num_nodes": 276,
+      "num_edges": 391,
+      "orphan_nodes": 2,
+      "orphan_ratio": 0.0072,
+      "sparse_warning": false,
+      "trust_status": "ok_for_reachability",
+      "fallback_edges_added": 2
+    },
+    "shopfloor-hmi": {
+      "num_nodes": 396,
+      "num_edges": 415,
+      "orphan_nodes": 4,
+      "orphan_ratio": 0.0101,
+      "sparse_warning": false,
+      "trust_status": "ok_for_reachability",
+      "fallback_edges_added": 4
+    }
+  },
+  "vuln_attachment_audit": {
+    "raw_grype_matches": 2707,
+    "unique_pkg_cve_pairs": 2021,
+    "attached_has_vuln_edges": 2021,
+    "counts_match": true,
+    "missing_fix_examples": [
+      {
+        "asset_id": "plc-gateway",
+        "package": "brotli-libs",
+        "version": "1.0.9-r14",
+        "cve_id": "CVE-2026-111497",
+        "severity": "Critical",
+        "cvss": 9.8,
+        "fixed_version": "NO_FIX_AVAILABLE"
+      },
+      {
+        "asset_id": "plc-gateway",
+        "package": "git",
+        "version": "2.40.1-r0",
+        "cve_id": "CVE-2025-48384",
+        "severity": "High",
+        "cvss": 8.0,
+        "fixed_version": "NO_FIX_AVAILABLE"
+      },
+      {
+        "asset_id": "plc-gateway",
+        "package": "nghttp2-libs",
+        "version": "1.57.0-r0",
+        "cve_id": "CVE-2024-28182",
+        "severity": "Medium",
+        "cvss": 5.3,
+        "fixed_version": "NO_FIX_AVAILABLE"
+      },
+      {
+        "asset_id": "plc-gateway",
+        "package": "ip",
+        "version": "2.0.0",
+        "cve_id": "GHSA-2p57-rm9w-gvfp",
+        "severity": "High",
+        "cvss": 8.1,
+        "fixed_version": "NO_FIX_AVAILABLE"
+      },
+      {
+        "asset_id": "plc-gateway",
+        "package": "python3",
+        "version": "3.11.8-r0",
+        "cve_id": "CVE-2025-4517",
+        "severity": "Critical",
+        "cvss": 9.4,
+        "fixed_version": "NO_FIX_AVAILABLE"
+      }
+    ]
+  },
+  "gamma_ablation_top10": {
+    "gammas": [
+      0.5,
+      0.7,
+      0.85
+    ],
+    "reference_gamma": 0.85,
+    "top_k": 10,
+    "results": {
+      "0.50": {
+        "top_k_overlap_vs_ref": 8,
+        "spearman_vs_ref": 0.9467,
+        "rank_shifts_in_ref_top_k": [
+          {
+            "package": "zlib",
+            "purl": "pkg:apk/alpine/zlib@1.2.13-r1",
+            "ref_rank": 2,
+            "new_rank": 3,
+            "delta": 1
+          },
+          {
+            "package": "curl",
+            "purl": "pkg:apk/alpine/curl@8.5.0-r0",
+            "ref_rank": 3,
+            "new_rank": 2,
+            "delta": -1
+          },
+          {
+            "package": "brotli-libs",
+            "purl": "pkg:apk/alpine/brotli-libs@1.0.9-r14",
+            "ref_rank": 4,
+            "new_rank": 6,
+            "delta": 2
+          },
+          {
+            "package": "libcurl",
+            "purl": "pkg:apk/alpine/libcurl@8.5.0-r0",
+            "ref_rank": 5,
+            "new_rank": 4,
+            "delta": -1
+          },
+          {
+            "package": "libcrypto3",
+            "purl": "pkg:apk/alpine/libcrypto3@3.1.4-r6",
+            "ref_rank": 6,
+            "new_rank": 5,
+            "delta": -1
+          },
+          {
+            "package": "sqlite-libs",
+            "purl": "pkg:apk/alpine/sqlite-libs@3.41.2-r3",
+            "ref_rank": 7,
+            "new_rank": 11,
+            "delta": 4
+          },
+          {
+            "package": "nghttp2-libs",
+            "purl": "pkg:apk/alpine/nghttp2-libs@1.57.0-r0",
+            "ref_rank": 8,
+            "new_rank": 19,
+            "delta": 11
+          },
+          {
+            "package": "libssl3",
+            "purl": "pkg:apk/alpine/libssl3@3.1.4-r6",
+            "ref_rank": 9,
+            "new_rank": 7,
+            "delta": -2
+          },
+          {
+            "package": "libexpat",
+            "purl": "pkg:apk/alpine/libexpat@2.6.2-r0",
+            "ref_rank": 10,
+            "new_rank": 8,
+            "delta": -2
+          }
+        ],
+        "top_k_packages": [
+          {
+            "rank": 1,
+            "package": "musl",
+            "cve_id": "CVE-2026-40200",
+            "score": 1.2035
+          },
+          {
+            "rank": 2,
+            "package": "curl",
+            "cve_id": "CVE-2026-10536",
+            "score": 1.0358
+          },
+          {
+            "rank": 3,
+            "package": "zlib",
+            "cve_id": "CVE-2026-85091",
+            "score": 0.9227
+          },
+          {
+            "rank": 4,
+            "package": "libcurl",
+            "cve_id": "CVE-2024-2398",
+            "score": 0.6887
+          },
+          {
+            "rank": 5,
+            "package": "libcrypto3",
+            "cve_id": "CVE-2024-4741",
+            "score": 0.6726
+          },
+          {
+            "rank": 6,
+            "package": "brotli-libs",
+            "cve_id": "CVE-2026-111497",
+            "score": 0.6424
+          },
+          {
+            "rank": 7,
+            "package": "libssl3",
+            "cve_id": "CVE-2024-4741",
+            "score": 0.6217
+          },
+          {
+            "rank": 8,
+            "package": "libexpat",
+            "cve_id": "CVE-2024-45491",
+            "score": 0.5707
+          },
+          {
+            "rank": 9,
+            "package": "openssl",
+            "cve_id": "CVE-2024-4741",
+            "score": 0.5409
+          },
+          {
+            "rank": 10,
+            "package": "node",
+            "cve_id": "CVE-2026-111497",
+            "score": 0.5409
+          }
+        ]
+      },
+      "0.70": {
+        "top_k_overlap_vs_ref": 10,
+        "spearman_vs_ref": 0.9856,
+        "rank_shifts_in_ref_top_k": [
+          {
+            "package": "brotli-libs",
+            "purl": "pkg:apk/alpine/brotli-libs@1.0.9-r14",
+            "ref_rank": 4,
+            "new_rank": 5,
+            "delta": 1
+          },
+          {
+            "package": "libcurl",
+            "purl": "pkg:apk/alpine/libcurl@8.5.0-r0",
+            "ref_rank": 5,
+            "new_rank": 4,
+            "delta": -1
+          },
+          {
+            "package": "sqlite-libs",
+            "purl": "pkg:apk/alpine/sqlite-libs@3.41.2-r3",
+            "ref_rank": 7,
+            "new_rank": 8,
+            "delta": 1
+          },
+          {
+            "package": "nghttp2-libs",
+            "purl": "pkg:apk/alpine/nghttp2-libs@1.57.0-r0",
+            "ref_rank": 8,
+            "new_rank": 10,
+            "delta": 2
+          },
+          {
+            "package": "libssl3",
+            "purl": "pkg:apk/alpine/libssl3@3.1.4-r6",
+            "ref_rank": 9,
+            "new_rank": 7,
+            "delta": -2
+          },
+          {
+            "package": "libexpat",
+            "purl": "pkg:apk/alpine/libexpat@2.6.2-r0",
+            "ref_rank": 10,
+            "new_rank": 9,
+            "delta": -1
+          }
+        ],
+        "top_k_packages": [
+          {
+            "rank": 1,
+            "package": "musl",
+            "cve_id": "CVE-2026-40200",
+            "score": 1.9738
+          },
+          {
+            "rank": 2,
+            "package": "zlib",
+            "cve_id": "CVE-2026-85091",
+            "score": 1.5132
+          },
+          {
+            "rank": 3,
+            "package": "curl",
+            "cve_id": "CVE-2026-10536",
+            "score": 1.4501
+          },
+          {
+            "rank": 4,
+            "package": "libcurl",
+            "cve_id": "CVE-2024-2398",
+            "score": 1.0693
+          },
+          {
+            "rank": 5,
+            "package": "brotli-libs",
+            "cve_id": "CVE-2026-111497",
+            "score": 1.0356
+          },
+          {
+            "rank": 6,
+            "package": "libcrypto3",
+            "cve_id": "CVE-2024-4741",
+            "score": 0.9417
+          },
+          {
+            "rank": 7,
+            "package": "libssl3",
+            "cve_id": "CVE-2024-4741",
+            "score": 0.8704
+          },
+          {
+            "rank": 8,
+            "package": "sqlite-libs",
+            "cve_id": "CVE-2026-11824",
+            "score": 0.8211
+          },
+          {
+            "rank": 9,
+            "package": "libexpat",
+            "cve_id": "CVE-2024-45491",
+            "score": 0.799
+          },
+          {
+            "rank": 10,
+            "package": "nghttp2-libs",
+            "cve_id": "CVE-2026-27135",
+            "score": 0.7926
+          }
+        ]
+      },
+      "0.85": {
+        "top_k_overlap_vs_ref": 10,
+        "spearman_vs_ref": 1.0,
+        "rank_shifts_in_ref_top_k": [],
+        "top_k_packages": [
+          {
+            "rank": 1,
+            "package": "musl",
+            "cve_id": "CVE-2026-40200",
+            "score": 2.6598
+          },
+          {
+            "rank": 2,
+            "package": "zlib",
+            "cve_id": "CVE-2026-85091",
+            "score": 2.0391
+          },
+          {
+            "rank": 3,
+            "package": "curl",
+            "cve_id": "CVE-2026-10536",
+            "score": 1.7609
+          },
+          {
+            "rank": 4,
+            "package": "brotli-libs",
+            "cve_id": "CVE-2026-111497",
+            "score": 1.4179
+          },
+          {
+            "rank": 5,
+            "package": "libcurl",
+            "cve_id": "CVE-2024-2398",
+            "score": 1.3943
+          },
+          {
+            "rank": 6,
+            "package": "libcrypto3",
+            "cve_id": "CVE-2024-4741",
+            "score": 1.1435
+          },
+          {
+            "rank": 7,
+            "package": "sqlite-libs",
+            "cve_id": "CVE-2026-11824",
+            "score": 1.0902
+          },
+          {
+            "rank": 8,
+            "package": "nghttp2-libs",
+            "cve_id": "CVE-2026-27135",
+            "score": 1.0851
+          },
+          {
+            "rank": 9,
+            "package": "libssl3",
+            "cve_id": "CVE-2024-4741",
+            "score": 1.0569
+          },
+          {
+            "rank": 10,
+            "package": "libexpat",
+            "cve_id": "CVE-2024-45491",
+            "score": 0.9703
+          }
+        ]
+      }
+    }
+  },
+  "graph_stats": {
+    "num_nodes": 2877,
+    "num_edges": 4580,
+    "node_counts_by_type": {
+      "Asset": 5,
+      "Package": 1502,
+      "Vulnerability": 1370
+    },
+    "edge_counts_by_type": {
+      "RUNS": 542,
+      "HAS_VULN": 2021,
+      "DEPENDS_ON": 2017
+    },
+    "edge_counts_by_source": {
+      "fallback_container_membership": 465,
+      "declared_root": 77,
+      "unspecified": 2021,
+      "sbom_dependency": 2017
+    },
+    "weakly_connected_components": 1,
+    "top_in_degree_hubs": [
+      {
+        "package": "libc6",
+        "purl": "pkg:deb/ubuntu/libc6@2.38-1ubuntu6",
+        "in_degree": 188
+      },
+      {
+        "package": "musl",
+        "purl": "pkg:apk/alpine/musl@1.2.4-r2",
+        "in_degree": 104
+      },
+      {
+        "package": "numpy",
+        "purl": "pkg:pypi/numpy@1.26.3",
+        "in_degree": 33
+      },
+      {
+        "package": "zlib1g",
+        "purl": "pkg:deb/ubuntu/zlib1g@1%3A1.2.13.dfsg-1ubuntu5",
+        "in_degree": 30
+      },
+      {
+        "package": "gcc-13-base",
+        "purl": "pkg:deb/ubuntu/gcc-13-base@13.2.0-4ubuntu3",
+        "in_degree": 17
+      }
+    ]
+  },
+  "baseline_comparison": {
+    "top_k": 15,
+    "total_vulnerable_packages": 274,
+    "total_crit_high_packages": 142,
+    "low_criticality_crit_high_packages": 92,
+    "deprioritised_low_crit_high_count": 92,
+    "alert_fatigue_reduction_pct": 64.79,
+    "top_k_low_criticality_rprop": 0,
+    "top_k_low_criticality_vcs": 2,
+    "top_k_low_criticality_cvss_only": 9,
+    "top_k_mean_c_phys_rprop": 1.0,
+    "top_k_mean_c_phys_vcs": 0.917,
+    "top_k_mean_c_phys_cvss_only": 0.633,
+    "top_k_overlap_rprop_vs_vcs": 9,
+    "top_k_overlap_rprop_vs_cvss": 5,
+    "top_k_overlap_vcs_vs_cvss": 6,
+    "spearman_rprop_vs_vcs": 0.8468,
+    "spearman_rprop_vs_cvss": 0.6523,
+    "spearman_vcs_vs_cvss": 0.7561,
+    "ssvc_bucket_counts": {
+      "Attend": 131,
+      "Act": 37,
+      "Track": 106
+    },
+    "top_k_tier_breakdown_rprop": {
+      "control_conduit (>=0.75)": 15
+    },
+    "top_k_tier_breakdown_vcs": {
+      "operations_l3 (0.50)": 1,
+      "control_conduit (>=0.75)": 13,
+      "readonly_hmi (<=0.25)": 1
+    },
+    "top_k_tier_breakdown_cvss_only": {
+      "operations_l3 (0.50)": 6,
+      "control_conduit (>=0.75)": 6,
+      "readonly_hmi (<=0.25)": 3
+    }
+  },
+  "top_15_risks": [
+    {
+      "purl": "pkg:apk/alpine/musl@1.2.4-r2",
+      "package": "musl",
+      "installed_version": "1.2.4-r2",
+      "ecosystem": "apk",
+      "cve_id": "CVE-2026-40200",
+      "severity": "High",
+      "cvss_max": 8.1,
+      "fixed_version": "NO_FIX_AVAILABLE",
+      "total_cves_on_package": 3,
+      "all_cve_ids": [
+        "CVE-2026-40200",
+        "CVE-2025-26519",
+        "CVE-2026-6042"
+      ],
+      "affected_assets": [
+        "mqtt-broker",
+        "plc-gateway",
+        "shopfloor-hmi",
+        "ts-historian"
+      ],
+      "sparse_assets": [
+        "plc-gateway"
+      ],
+      "reachability_confidence": "LOW_SPARSE_SBOM",
+      "operator_warning": "Incomplete SBOM dependency links in plc-gateway (orphan ratio > 0.50); treated conservatively as directly reachable (d_eff=1).",
+      "max_physical_criticality": 1.0,
+      "min_hop_distance": 2,
+      "effective_min_hop": 1,
+      "in_degree": 104,
+      "reach_impact": 1.9337,
+      "centrality_multiplier": 1.6981,
+      "propagated_risk_score": 2.6598,
+      "vcs_score": 0.5102,
+      "vcs_diffused_norm": 0.7288,
+      "betweenness_norm": 0.0,
+      "ssvc_bucket": "Attend",
+      "dependency_paths": [
+        "plc-gateway (C_phys=1.00) -> nano@7.2-r1 -> musl@1.2.4-r2",
+        "mqtt-broker (C_phys=0.75) -> libressl@3.7.3-r0 -> musl@1.2.4-r2",
+        "ts-historian (C_phys=0.50) -> bash@5.2.15-r5 -> musl@1.2.4-r2",
+        "shopfloor-hmi (C_phys=0.25) -> ssl_client@1.36.1-r2 -> musl@1.2.4-r2"
+      ],
+      "cvss_rank": 74,
+      "vcs_rank": 99,
+      "rank": 1
+    },
+    {
+      "purl": "pkg:apk/alpine/zlib@1.2.13-r1",
+      "package": "zlib",
+      "installed_version": "1.2.13-r1",
+      "ecosystem": "apk",
+      "cve_id": "CVE-2026-85091",
+      "severity": "High",
+      "cvss_max": 7.4,
+      "fixed_version": "NO_FIX_AVAILABLE",
+      "total_cves_on_package": 2,
+      "all_cve_ids": [
+        "CVE-2026-85091",
+        "CVE-2026-27171"
+      ],
+      "affected_assets": [
+        "mqtt-broker",
+        "plc-gateway",
+        "shopfloor-hmi",
+        "ts-historian"
+      ],
+      "sparse_assets": [
+        "plc-gateway"
+      ],
+      "reachability_confidence": "LOW_SPARSE_SBOM",
+      "operator_warning": "Incomplete SBOM dependency links in plc-gateway (orphan ratio > 0.50); treated conservatively as directly reachable (d_eff=1).",
+      "max_physical_criticality": 1.0,
+      "min_hop_distance": 2,
+      "effective_min_hop": 1,
+      "in_degree": 16,
+      "reach_impact": 1.9337,
+      "centrality_multiplier": 1.425,
+      "propagated_risk_score": 2.0391,
+      "vcs_score": 0.5113,
+      "vcs_diffused_norm": 0.7305,
+      "betweenness_norm": 0.0,
+      "ssvc_bucket": "Attend",
+      "dependency_paths": [
+        "plc-gateway (C_phys=1.00) -> git@2.40.1-r0 -> zlib@1.2.13-r1",
+        "mqtt-broker (C_phys=0.75) -> apk-tools@2.14.4-r0 -> zlib@1.2.13-r1",
+        "ts-historian (C_phys=0.50) -> curl@8.5.0-r0 -> zlib@1.2.13-r1",
+        "shopfloor-hmi (C_phys=0.25) -> curl@8.5.0-r0 -> zlib@1.2.13-r1"
+      ],
+      "cvss_rank": 137,
+      "vcs_rank": 98,
+      "rank": 2
+    },
+    {
+      "purl": "pkg:apk/alpine/curl@8.5.0-r0",
+      "package": "curl",
+      "installed_version": "8.5.0-r0",
+      "ecosystem": "apk",
+      "cve_id": "CVE-2026-10536",
+      "severity": "Critical",
+      "cvss_max": 9.8,
+      "fixed_version": "NO_FIX_AVAILABLE",
+      "total_cves_on_package": 65,
+      "all_cve_ids": [
+        "CVE-2026-10536",
+        "CVE-2026-11856",
+        "CVE-2026-19931",
+        "CVE-2026-18924",
+        "CVE-2026-86414"
+      ],
+      "affected_assets": [
+        "plc-gateway",
+        "shopfloor-hmi",
+        "ts-historian"
+      ],
+      "sparse_assets": [
+        "plc-gateway"
+      ],
+      "reachability_confidence": "LOW_SPARSE_SBOM",
+      "operator_warning": "Incomplete SBOM dependency links in plc-gateway (orphan ratio > 0.50); treated conservatively as directly reachable (d_eff=1).",
+      "max_physical_criticality": 1.0,
+      "min_hop_distance": 1,
+      "effective_min_hop": 1,
+      "in_degree": 3,
+      "reach_impact": 1.4875,
+      "centrality_multiplier": 1.2079,
+      "propagated_risk_score": 1.7609,
+      "vcs_score": 0.6556,
+      "vcs_diffused_norm": 0.9125,
+      "betweenness_norm": 0.0562,
+      "ssvc_bucket": "Act",
+      "dependency_paths": [
+        "plc-gateway (C_phys=1.00) -> curl@8.5.0-r0",
+        "ts-historian (C_phys=0.50) -> curl@8.5.0-r0",
+        "shopfloor-hmi (C_phys=0.25) -> curl@8.5.0-r0"
+      ],
+      "cvss_rank": 7,
+      "vcs_rank": 12,
+      "rank": 3
+    },
+    {
+      "purl": "pkg:apk/alpine/brotli-libs@1.0.9-r14",
+      "package": "brotli-libs",
+      "installed_version": "1.0.9-r14",
+      "ecosystem": "apk",
+      "cve_id": "CVE-2026-111497",
+      "severity": "Critical",
+      "cvss_max": 9.8,
+      "fixed_version": "11.0.0",
+      "total_cves_on_package": 1,
+      "all_cve_ids": [
+        "CVE-2026-111497"
+      ],
+      "affected_assets": [
+        "plc-gateway",
+        "shopfloor-hmi",
+        "ts-historian"
+      ],
+      "sparse_assets": [
+        "plc-gateway"
+      ],
+      "reachability_confidence": "LOW_SPARSE_SBOM",
+      "operator_warning": "Incomplete SBOM dependency links in plc-gateway (orphan ratio > 0.50); treated conservatively as directly reachable (d_eff=1).",
+      "max_physical_criticality": 1.0,
+      "min_hop_distance": 3,
+      "effective_min_hop": 1,
+      "in_degree": 1,
+      "reach_impact": 1.3106,
+      "centrality_multiplier": 1.104,
+      "propagated_risk_score": 1.4179,
+      "vcs_score": 0.6803,
+      "vcs_diffused_norm": 0.9719,
+      "betweenness_norm": 0.0,
+      "ssvc_bucket": "Act",
+      "dependency_paths": [
+        "plc-gateway (C_phys=1.00) -> git@2.40.1-r0 -> libcurl@8.5.0-r0 -> brotli-libs@1.0.9-r14",
+        "ts-historian (C_phys=0.50) -> curl@8.5.0-r0 -> libcurl@8.5.0-r0 -> brotli-libs@1.0.9-r14",
+        "shopfloor-hmi (C_phys=0.25) -> curl@8.5.0-r0 -> libcurl@8.5.0-r0 -> brotli-libs@1.0.9-r14"
+      ],
+      "cvss_rank": 5,
+      "vcs_rank": 5,
+      "rank": 4
+    },
+    {
+      "purl": "pkg:apk/alpine/libcurl@8.5.0-r0",
+      "package": "libcurl",
+      "installed_version": "8.5.0-r0",
+      "ecosystem": "apk",
+      "cve_id": "CVE-2024-2398",
+      "severity": "High",
+      "cvss_max": 8.6,
+      "fixed_version": "8.7.1-r0",
+      "total_cves_on_package": 14,
+      "all_cve_ids": [
+        "CVE-2024-2398",
+        "CVE-2024-6197",
+        "CVE-2025-0725",
+        "CVE-2025-0665",
+        "CVE-2024-2466"
+      ],
+      "affected_assets": [
+        "plc-gateway",
+        "shopfloor-hmi",
+        "ts-historian"
+      ],
+      "sparse_assets": [
+        "plc-gateway"
+      ],
+      "reachability_confidence": "LOW_SPARSE_SBOM",
+      "operator_warning": "Incomplete SBOM dependency links in plc-gateway (orphan ratio > 0.50); treated conservatively as directly reachable (d_eff=1).",
+      "max_physical_criticality": 1.0,
+      "min_hop_distance": 2,
+      "effective_min_hop": 1,
+      "in_degree": 2,
+      "reach_impact": 1.3919,
+      "centrality_multiplier": 1.1648,
+      "propagated_risk_score": 1.3943,
+      "vcs_score": 0.6595,
+      "vcs_diffused_norm": 0.8763,
+      "betweenness_norm": 0.1539,
+      "ssvc_bucket": "Act",
+      "dependency_paths": [
+        "plc-gateway (C_phys=1.00) -> git@2.40.1-r0 -> libcurl@8.5.0-r0",
+        "ts-historian (C_phys=0.50) -> curl@8.5.0-r0 -> libcurl@8.5.0-r0",
+        "shopfloor-hmi (C_phys=0.25) -> curl@8.5.0-r0 -> libcurl@8.5.0-r0"
+      ],
+      "cvss_rank": 63,
+      "vcs_rank": 10,
+      "rank": 5
+    },
+    {
+      "purl": "pkg:apk/alpine/libcrypto3@3.1.4-r6",
+      "package": "libcrypto3",
+      "installed_version": "3.1.4-r6",
+      "ecosystem": "apk",
+      "cve_id": "CVE-2024-4741",
+      "severity": "Critical",
+      "cvss_max": 9.8,
+      "fixed_version": "3.1.6-r0",
+      "total_cves_on_package": 6,
+      "all_cve_ids": [
+        "CVE-2024-4741",
+        "CVE-2024-5535",
+        "CVE-2024-9143",
+        "CVE-2024-6119",
+        "CVE-2024-4603"
+      ],
+      "affected_assets": [
+        "plc-gateway"
+      ],
+      "sparse_assets": [
+        "plc-gateway"
+      ],
+      "reachability_confidence": "LOW_SPARSE_SBOM",
+      "operator_warning": "Incomplete SBOM dependency links in plc-gateway (orphan ratio > 0.50); treated conservatively as directly reachable (d_eff=1).",
+      "max_physical_criticality": 1.0,
+      "min_hop_distance": 2,
+      "effective_min_hop": 1,
+      "in_degree": 11,
+      "reach_impact": 0.85,
+      "centrality_multiplier": 1.3727,
+      "propagated_risk_score": 1.1435,
+      "vcs_score": 0.6509,
+      "vcs_diffused_norm": 0.9298,
+      "betweenness_norm": 0.0,
+      "ssvc_bucket": "Act",
+      "dependency_paths": [
+        "plc-gateway (C_phys=1.00) -> apk-tools@2.14.0-r2 -> libcrypto3@3.1.4-r6"
+      ],
+      "cvss_rank": 11,
+      "vcs_rank": 14,
+      "rank": 6
+    },
+    {
+      "purl": "pkg:apk/alpine/sqlite-libs@3.41.2-r3",
+      "package": "sqlite-libs",
+      "installed_version": "3.41.2-r3",
+      "ecosystem": "apk",
+      "cve_id": "CVE-2026-11824",
+      "severity": "High",
+      "cvss_max": 7.8,
+      "fixed_version": "NO_FIX_AVAILABLE",
+      "total_cves_on_package": 29,
+      "all_cve_ids": [
+        "CVE-2026-11824",
+        "CVE-2026-119373",
+        "CVE-2026-119374",
+        "CVE-2026-119379",
+        "CVE-2026-119586"
+      ],
+      "affected_assets": [
+        "plc-gateway",
+        "ts-historian"
+      ],
+      "sparse_assets": [
+        "plc-gateway"
+      ],
+      "reachability_confidence": "LOW_SPARSE_SBOM",
+      "operator_warning": "Incomplete SBOM dependency links in plc-gateway (orphan ratio > 0.50); treated conservatively as directly reachable (d_eff=1).",
+      "max_physical_criticality": 1.0,
+      "min_hop_distance": 3,
+      "effective_min_hop": 1,
+      "in_degree": 3,
+      "reach_impact": 1.1571,
+      "centrality_multiplier": 1.2079,
+      "propagated_risk_score": 1.0902,
+      "vcs_score": 0.5746,
+      "vcs_diffused_norm": 0.8209,
+      "betweenness_norm": 0.0,
+      "ssvc_bucket": "Attend",
+      "dependency_paths": [
+        "plc-gateway (C_phys=1.00) -> devtools@20240519.192821 -> python3@3.11.8-r0 -> sqlite-libs@3.41.2-r3",
+        "ts-historian (C_phys=0.50) -> gnupg@2.4.4-r0 -> gpg@2.4.4-r0 -> sqlite-libs@3.41.2-r3"
+      ],
+      "cvss_rank": 99,
+      "vcs_rank": 58,
+      "rank": 7
+    },
+    {
+      "purl": "pkg:apk/alpine/nghttp2-libs@1.57.0-r0",
+      "package": "nghttp2-libs",
+      "installed_version": "1.57.0-r0",
+      "ecosystem": "apk",
+      "cve_id": "CVE-2026-27135",
+      "severity": "High",
+      "cvss_max": 7.5,
+      "fixed_version": "NO_FIX_AVAILABLE",
+      "total_cves_on_package": 3,
+      "all_cve_ids": [
+        "CVE-2026-27135",
+        "CVE-2024-28182",
+        "CVE-2026-58055"
+      ],
+      "affected_assets": [
+        "plc-gateway",
+        "shopfloor-hmi",
+        "ts-historian"
+      ],
+      "sparse_assets": [
+        "plc-gateway"
+      ],
+      "reachability_confidence": "LOW_SPARSE_SBOM",
+      "operator_warning": "Incomplete SBOM dependency links in plc-gateway (orphan ratio > 0.50); treated conservatively as directly reachable (d_eff=1).",
+      "max_physical_criticality": 1.0,
+      "min_hop_distance": 3,
+      "effective_min_hop": 1,
+      "in_degree": 1,
+      "reach_impact": 1.3106,
+      "centrality_multiplier": 1.104,
+      "propagated_risk_score": 1.0851,
+      "vcs_score": 0.5773,
+      "vcs_diffused_norm": 0.8247,
+      "betweenness_norm": 0.0,
+      "ssvc_bucket": "Attend",
+      "dependency_paths": [
+        "plc-gateway (C_phys=1.00) -> git@2.40.1-r0 -> libcurl@8.5.0-r0 -> nghttp2-libs@1.57.0-r0",
+        "ts-historian (C_phys=0.50) -> curl@8.5.0-r0 -> libcurl@8.5.0-r0 -> nghttp2-libs@1.57.0-r0",
+        "shopfloor-hmi (C_phys=0.25) -> curl@8.5.0-r0 -> libcurl@8.5.0-r0 -> nghttp2-libs@1.57.0-r0"
+      ],
+      "cvss_rank": 100,
+      "vcs_rank": 54,
+      "rank": 8
+    },
+    {
+      "purl": "pkg:apk/alpine/libssl3@3.1.4-r6",
+      "package": "libssl3",
+      "installed_version": "3.1.4-r6",
+      "ecosystem": "apk",
+      "cve_id": "CVE-2024-4741",
+      "severity": "Critical",
+      "cvss_max": 9.8,
+      "fixed_version": "3.1.6-r0",
+      "total_cves_on_package": 6,
+      "all_cve_ids": [
+        "CVE-2024-4741",
+        "CVE-2024-5535",
+        "CVE-2024-9143",
+        "CVE-2024-6119",
+        "CVE-2024-4603"
+      ],
+      "affected_assets": [
+        "plc-gateway"
+      ],
+      "sparse_assets": [
+        "plc-gateway"
+      ],
+      "reachability_confidence": "LOW_SPARSE_SBOM",
+      "operator_warning": "Incomplete SBOM dependency links in plc-gateway (orphan ratio > 0.50); treated conservatively as directly reachable (d_eff=1).",
+      "max_physical_criticality": 1.0,
+      "min_hop_distance": 2,
+      "effective_min_hop": 1,
+      "in_degree": 5,
+      "reach_impact": 0.85,
+      "centrality_multiplier": 1.2688,
+      "propagated_risk_score": 1.0569,
+      "vcs_score": 0.669,
+      "vcs_diffused_norm": 0.9557,
+      "betweenness_norm": 0.0,
+      "ssvc_bucket": "Act",
+      "dependency_paths": [
+        "plc-gateway (C_phys=1.00) -> apk-tools@2.14.0-r2 -> libssl3@3.1.4-r6"
+      ],
+      "cvss_rank": 15,
+      "vcs_rank": 8,
+      "rank": 9
+    },
+    {
+      "purl": "pkg:apk/alpine/libexpat@2.6.2-r0",
+      "package": "libexpat",
+      "installed_version": "2.6.2-r0",
+      "ecosystem": "apk",
+      "cve_id": "CVE-2024-45491",
+      "severity": "Critical",
+      "cvss_max": 9.8,
+      "fixed_version": "2.6.3-r0",
+      "total_cves_on_package": 5,
+      "all_cve_ids": [
+        "CVE-2024-45491",
+        "CVE-2024-45492",
+        "CVE-2024-45490",
+        "CVE-2024-8176",
+        "CVE-2024-50602"
+      ],
+      "affected_assets": [
+        "plc-gateway"
+      ],
+      "sparse_assets": [
+        "plc-gateway"
+      ],
+      "reachability_confidence": "LOW_SPARSE_SBOM",
+      "operator_warning": "Incomplete SBOM dependency links in plc-gateway (orphan ratio > 0.50); treated conservatively as directly reachable (d_eff=1).",
+      "max_physical_criticality": 1.0,
+      "min_hop_distance": 2,
+      "effective_min_hop": 1,
+      "in_degree": 2,
+      "reach_impact": 0.85,
+      "centrality_multiplier": 1.1648,
+      "propagated_risk_score": 0.9703,
+      "vcs_score": 0.6864,
+      "vcs_diffused_norm": 0.9805,
+      "betweenness_norm": 0.0,
+      "ssvc_bucket": "Act",
+      "dependency_paths": [
+        "plc-gateway (C_phys=1.00) -> git@2.40.1-r0 -> libexpat@2.6.2-r0"
+      ],
+      "cvss_rank": 12,
+      "vcs_rank": 4,
+      "rank": 10
+    },
+    {
+      "purl": "pkg:apk/alpine/musl-utils@1.2.4-r1",
+      "package": "musl-utils",
+      "installed_version": "1.2.4-r1",
+      "ecosystem": "apk",
+      "cve_id": "CVE-2026-40200",
+      "severity": "High",
+      "cvss_max": 8.1,
+      "fixed_version": "NO_FIX_AVAILABLE",
+      "total_cves_on_package": 3,
+      "all_cve_ids": [
+        "CVE-2026-40200",
+        "CVE-2025-26519",
+        "CVE-2026-6042"
+      ],
+      "affected_assets": [
+        "plc-gateway",
+        "shopfloor-hmi"
+      ],
+      "sparse_assets": [
+        "plc-gateway"
+      ],
+      "reachability_confidence": "LOW_SPARSE_SBOM",
+      "operator_warning": "Incomplete SBOM dependency links in plc-gateway (orphan ratio > 0.50); treated conservatively as directly reachable (d_eff=1).",
+      "max_physical_criticality": 1.0,
+      "min_hop_distance": 2,
+      "effective_min_hop": 1,
+      "in_degree": 1,
+      "reach_impact": 1.0306,
+      "centrality_multiplier": 1.104,
+      "propagated_risk_score": 0.9216,
+      "vcs_score": 0.4892,
+      "vcs_diffused_norm": 0.6955,
+      "betweenness_norm": 0.0079,
+      "ssvc_bucket": "Attend",
+      "dependency_paths": [
+        "plc-gateway (C_phys=1.00) -> libc-utils@0.7.2-r5 -> musl-utils@1.2.4-r1",
+        "shopfloor-hmi (C_phys=0.25) -> libc-utils@0.7.2-r5 -> musl-utils@1.2.4-r1"
+      ],
+      "cvss_rank": 72,
+      "vcs_rank": 115,
+      "rank": 11
+    },
+    {
+      "purl": "pkg:apk/alpine/openssl@3.1.4-r6",
+      "package": "openssl",
+      "installed_version": "3.1.4-r6",
+      "ecosystem": "apk",
+      "cve_id": "CVE-2024-4741",
+      "severity": "Critical",
+      "cvss_max": 9.8,
+      "fixed_version": "3.1.6-r0",
+      "total_cves_on_package": 6,
+      "all_cve_ids": [
+        "CVE-2024-4741",
+        "CVE-2024-5535",
+        "CVE-2024-9143",
+        "CVE-2024-6119",
+        "CVE-2024-4603"
+      ],
+      "affected_assets": [
+        "plc-gateway"
+      ],
+      "sparse_assets": [
+        "plc-gateway"
+      ],
+      "reachability_confidence": "LOW_SPARSE_SBOM",
+      "operator_warning": "Incomplete SBOM dependency links in plc-gateway (orphan ratio > 0.50); treated conservatively as directly reachable (d_eff=1).",
+      "max_physical_criticality": 1.0,
+      "min_hop_distance": 1,
+      "effective_min_hop": 1,
+      "in_degree": 1,
+      "reach_impact": 0.85,
+      "centrality_multiplier": 1.104,
+      "propagated_risk_score": 0.9196,
+      "vcs_score": 0.7006,
+      "vcs_diffused_norm": 1.0,
+      "betweenness_norm": 0.0019,
+      "ssvc_bucket": "Act",
+      "dependency_paths": [
+        "plc-gateway (C_phys=1.00) -> openssl@3.1.4-r6"
+      ],
+      "cvss_rank": 16,
+      "vcs_rank": 2,
+      "rank": 12
+    },
+    {
+      "purl": "pkg:generic/node@16.20.2",
+      "package": "node",
+      "installed_version": "16.20.2",
+      "ecosystem": "generic",
+      "cve_id": "CVE-2026-111497",
+      "severity": "Critical",
+      "cvss_max": 9.8,
+      "fixed_version": "11.0.0",
+      "total_cves_on_package": 70,
+      "all_cve_ids": [
+        "CVE-2026-111497",
+        "CVE-2026-58043",
+        "CVE-2024-27983",
+        "CVE-2026-48617",
+        "CVE-2026-123864"
+      ],
+      "affected_assets": [
+        "plc-gateway"
+      ],
+      "sparse_assets": [
+        "plc-gateway"
+      ],
+      "reachability_confidence": "LOW_SPARSE_SBOM",
+      "operator_warning": "Incomplete SBOM dependency links in plc-gateway (orphan ratio > 0.50); treated conservatively as directly reachable (d_eff=1).",
+      "max_physical_criticality": 1.0,
+      "min_hop_distance": 1,
+      "effective_min_hop": 1,
+      "in_degree": 1,
+      "reach_impact": 0.85,
+      "centrality_multiplier": 1.104,
+      "propagated_risk_score": 0.9196,
+      "vcs_score": 0.6947,
+      "vcs_diffused_norm": 0.9925,
+      "betweenness_norm": 0.0,
+      "ssvc_bucket": "Act",
+      "dependency_paths": [
+        "plc-gateway (C_phys=1.00) -> node@16.20.2"
+      ],
+      "cvss_rank": 20,
+      "vcs_rank": 3,
+      "rank": 13
+    },
+    {
+      "purl": "pkg:apk/alpine/python3@3.11.8-r0",
+      "package": "python3",
+      "installed_version": "3.11.8-r0",
+      "ecosystem": "apk",
+      "cve_id": "CVE-2025-4517",
+      "severity": "Critical",
+      "cvss_max": 9.4,
+      "fixed_version": "NO_FIX_AVAILABLE",
+      "total_cves_on_package": 77,
+      "all_cve_ids": [
+        "CVE-2025-4517",
+        "CVE-2026-115557",
+        "CVE-2026-19445",
+        "CVE-2024-8088",
+        "CVE-2026-82049"
+      ],
+      "affected_assets": [
+        "plc-gateway"
+      ],
+      "sparse_assets": [
+        "plc-gateway"
+      ],
+      "reachability_confidence": "LOW_SPARSE_SBOM",
+      "operator_warning": "Incomplete SBOM dependency links in plc-gateway (orphan ratio > 0.50); treated conservatively as directly reachable (d_eff=1).",
+      "max_physical_criticality": 1.0,
+      "min_hop_distance": 2,
+      "effective_min_hop": 1,
+      "in_degree": 1,
+      "reach_impact": 0.85,
+      "centrality_multiplier": 1.104,
+      "propagated_risk_score": 0.8821,
+      "vcs_score": 0.5894,
+      "vcs_diffused_norm": 0.8165,
+      "betweenness_norm": 0.0596,
+      "ssvc_bucket": "Act",
+      "dependency_paths": [
+        "plc-gateway (C_phys=1.00) -> devtools@20240519.192821 -> python3@3.11.8-r0"
+      ],
+      "cvss_rank": 25,
+      "vcs_rank": 49,
+      "rank": 14
+    },
+    {
+      "purl": "pkg:npm/form-data@4.0.0",
+      "package": "form-data",
+      "installed_version": "4.0.0",
+      "ecosystem": "npm",
+      "cve_id": "GHSA-fjxv-7rqg-78g4",
+      "severity": "Critical",
+      "cvss_max": 9.4,
+      "fixed_version": "4.0.4",
+      "total_cves_on_package": 2,
+      "all_cve_ids": [
+        "GHSA-fjxv-7rqg-78g4",
+        "GHSA-hmw2-7cc7-3qxx"
+      ],
+      "affected_assets": [
+        "plc-gateway"
+      ],
+      "sparse_assets": [
+        "plc-gateway"
+      ],
+      "reachability_confidence": "LOW_SPARSE_SBOM",
+      "operator_warning": "Incomplete SBOM dependency links in plc-gateway (orphan ratio > 0.50); treated conservatively as directly reachable (d_eff=1).",
+      "max_physical_criticality": 1.0,
+      "min_hop_distance": 1,
+      "effective_min_hop": 1,
+      "in_degree": 1,
+      "reach_impact": 0.85,
+      "centrality_multiplier": 1.104,
+      "propagated_risk_score": 0.8821,
+      "vcs_score": 0.6768,
+      "vcs_diffused_norm": 0.9669,
+      "betweenness_norm": 0.0,
+      "ssvc_bucket": "Act",
+      "dependency_paths": [
+        "plc-gateway (C_phys=1.00) -> form-data@4.0.0"
+      ],
+      "cvss_rank": 26,
+      "vcs_rank": 6,
+      "rank": 15
+    }
+  ],
+  "top_10_cvss_only": [
+    {
+      "purl": "pkg:golang/golang.org/x/crypto@v0.16.0",
+      "package": "golang.org/x/crypto",
+      "installed_version": "v0.16.0",
+      "ecosystem": "golang",
+      "cve_id": "GHSA-x527-x647-q7gg",
+      "severity": "Critical",
+      "cvss_max": 10.0,
+      "fixed_version": "0.52.0",
+      "total_cves_on_package": 23,
+      "all_cve_ids": [
+        "GHSA-x527-x647-q7gg",
+        "GHSA-5cgq-3rg8-m6cv",
+        "GHSA-89gr-r52h-f8rx",
+        "GHSA-f5wc-c3c7-36mc",
+        "GHSA-jppx-rxg9-jmrx"
+      ],
+      "affected_assets": [
+        "shopfloor-hmi",
+        "ts-historian"
+      ],
+      "sparse_assets": [],
+      "reachability_confidence": "HIGH_DECLARED_GRAPH",
+      "operator_warning": "",
+      "max_physical_criticality": 0.5,
+      "min_hop_distance": 2,
+      "effective_min_hop": 2,
+      "in_degree": 2,
+      "reach_impact": 0.5419,
+      "centrality_multiplier": 1.1648,
+      "propagated_risk_score": 0.6312,
+      "vcs_score": 0.4543,
+      "vcs_diffused_norm": 0.649,
+      "betweenness_norm": 0.0,
+      "ssvc_bucket": "Attend",
+      "dependency_paths": [
+        "ts-historian (C_phys=0.50) -> github.com/influxdata/influxdb/v2@v2.7.5 -> golang.org/x/crypto@v0.16.0",
+        "shopfloor-hmi (C_phys=0.25) -> github.com/grafana/grafana@v0.0.0-20231218140301-1e84fede543a -> golang.org/x/crypto@v0.16.0"
+      ],
+      "cvss_rank": 1,
+      "vcs_rank": 132,
+      "rank": 53
+    },
+    {
+      "purl": "pkg:golang/stdlib@1.20.10",
+      "package": "stdlib",
+      "installed_version": "go1.20.10",
+      "ecosystem": "golang",
+      "cve_id": "GO-2026-4337",
+      "severity": "Critical",
+      "cvss_max": 10.0,
+      "fixed_version": "1.24.13",
+      "total_cves_on_package": 90,
+      "all_cve_ids": [
+        "GO-2026-4337",
+        "GO-2024-2887",
+        "GO-2026-6604",
+        "GO-2025-3563",
+        "GO-2026-6612"
+      ],
+      "affected_assets": [
+        "ts-historian"
+      ],
+      "sparse_assets": [],
+      "reachability_confidence": "HIGH_DECLARED_GRAPH",
+      "operator_warning": "",
+      "max_physical_criticality": 0.5,
+      "min_hop_distance": 2,
+      "effective_min_hop": 2,
+      "in_degree": 1,
+      "reach_impact": 0.3612,
+      "centrality_multiplier": 1.104,
+      "propagated_risk_score": 0.3988,
+      "vcs_score": 0.455,
+      "vcs_diffused_norm": 0.65,
+      "betweenness_norm": 0.0,
+      "ssvc_bucket": "Attend",
+      "dependency_paths": [
+        "ts-historian (C_phys=0.50) -> github.com/influxdata/influxdb/v2@v2.7.5 -> stdlib@go1.20.10"
+      ],
+      "cvss_rank": 2,
+      "vcs_rank": 130,
+      "rank": 89
+    },
+    {
+      "purl": "pkg:golang/stdlib@1.20.3",
+      "package": "stdlib",
+      "installed_version": "go1.20.3",
+      "ecosystem": "golang",
+      "cve_id": "GO-2026-4337",
+      "severity": "Critical",
+      "cvss_max": 10.0,
+      "fixed_version": "1.24.13",
+      "total_cves_on_package": 99,
+      "all_cve_ids": [
+        "GO-2026-4337",
+        "GO-2023-1752",
+        "GO-2024-2887",
+        "GO-2026-6604",
+        "GO-2025-3563"
+      ],
+      "affected_assets": [
+        "ts-historian"
+      ],
+      "sparse_assets": [],
+      "reachability_confidence": "HIGH_DECLARED_GRAPH",
+      "operator_warning": "",
+      "max_physical_criticality": 0.5,
+      "min_hop_distance": 2,
+      "effective_min_hop": 2,
+      "in_degree": 1,
+      "reach_impact": 0.3612,
+      "centrality_multiplier": 1.104,
+      "propagated_risk_score": 0.3988,
+      "vcs_score": 0.4555,
+      "vcs_diffused_norm": 0.6508,
+      "betweenness_norm": 0.0,
+      "ssvc_bucket": "Attend",
+      "dependency_paths": [
+        "ts-historian (C_phys=0.50) -> github.com/influxdata/influx-cli/v2@v0.0.0-20230428142249-8b962c7e7505 -> stdlib@go1.20.3"
+      ],
+      "cvss_rank": 3,
+      "vcs_rank": 129,
+      "rank": 90
+    },
+    {
+      "purl": "pkg:golang/stdlib@1.21.3",
+      "package": "stdlib",
+      "installed_version": "go1.21.3",
+      "ecosystem": "golang",
+      "cve_id": "GO-2026-4337",
+      "severity": "Critical",
+      "cvss_max": 10.0,
+      "fixed_version": "1.24.13",
+      "total_cves_on_package": 90,
+      "all_cve_ids": [
+        "GO-2026-4337",
+        "GO-2024-2887",
+        "GO-2026-6604",
+        "GO-2025-3563",
+        "GO-2026-6612"
+      ],
+      "affected_assets": [
+        "shopfloor-hmi",
+        "ts-historian"
+      ],
+      "sparse_assets": [],
+      "reachability_confidence": "HIGH_DECLARED_GRAPH",
+      "operator_warning": "",
+      "max_physical_criticality": 0.5,
+      "min_hop_distance": 2,
+      "effective_min_hop": 2,
+      "in_degree": 2,
+      "reach_impact": 0.5419,
+      "centrality_multiplier": 1.1648,
+      "propagated_risk_score": 0.6312,
+      "vcs_score": 0.5349,
+      "vcs_diffused_norm": 0.7641,
+      "betweenness_norm": 0.0,
+      "ssvc_bucket": "Attend",
+      "dependency_paths": [
+        "ts-historian (C_phys=0.50) -> github.com/tomwright/dasel/v2@v2.4.1 -> stdlib@go1.21.3",
+        "shopfloor-hmi (C_phys=0.25) -> github.com/grafana/grafana@v0.0.0-20231218140301-1e84fede543a -> stdlib@go1.21.3"
+      ],
+      "cvss_rank": 4,
+      "vcs_rank": 73,
+      "rank": 54
+    },
+    {
+      "purl": "pkg:apk/alpine/brotli-libs@1.0.9-r14",
+      "package": "brotli-libs",
+      "installed_version": "1.0.9-r14",
+      "ecosystem": "apk",
+      "cve_id": "CVE-2026-111497",
+      "severity": "Critical",
+      "cvss_max": 9.8,
+      "fixed_version": "11.0.0",
+      "total_cves_on_package": 1,
+      "all_cve_ids": [
+        "CVE-2026-111497"
+      ],
+      "affected_assets": [
+        "plc-gateway",
+        "shopfloor-hmi",
+        "ts-historian"
+      ],
+      "sparse_assets": [
+        "plc-gateway"
+      ],
+      "reachability_confidence": "LOW_SPARSE_SBOM",
+      "operator_warning": "Incomplete SBOM dependency links in plc-gateway (orphan ratio > 0.50); treated conservatively as directly reachable (d_eff=1).",
+      "max_physical_criticality": 1.0,
+      "min_hop_distance": 3,
+      "effective_min_hop": 1,
+      "in_degree": 1,
+      "reach_impact": 1.3106,
+      "centrality_multiplier": 1.104,
+      "propagated_risk_score": 1.4179,
+      "vcs_score": 0.6803,
+      "vcs_diffused_norm": 0.9719,
+      "betweenness_norm": 0.0,
+      "ssvc_bucket": "Act",
+      "dependency_paths": [
+        "plc-gateway (C_phys=1.00) -> git@2.40.1-r0 -> libcurl@8.5.0-r0 -> brotli-libs@1.0.9-r14",
+        "ts-historian (C_phys=0.50) -> curl@8.5.0-r0 -> libcurl@8.5.0-r0 -> brotli-libs@1.0.9-r14",
+        "shopfloor-hmi (C_phys=0.25) -> curl@8.5.0-r0 -> libcurl@8.5.0-r0 -> brotli-libs@1.0.9-r14"
+      ],
+      "cvss_rank": 5,
+      "vcs_rank": 5,
+      "rank": 4
+    },
+    {
+      "purl": "pkg:apk/alpine/cjson@1.7.17-r0",
+      "package": "cjson",
+      "installed_version": "1.7.17-r0",
+      "ecosystem": "apk",
+      "cve_id": "CVE-2025-57052",
+      "severity": "Critical",
+      "cvss_max": 9.8,
+      "fixed_version": "NO_FIX_AVAILABLE",
+      "total_cves_on_package": 4,
+      "all_cve_ids": [
+        "CVE-2025-57052",
+        "CVE-2026-67215",
+        "CVE-2026-67216",
+        "CVE-2026-67217"
+      ],
+      "affected_assets": [
+        "mqtt-broker"
+      ],
+      "sparse_assets": [],
+      "reachability_confidence": "HIGH_DECLARED_GRAPH",
+      "operator_warning": "",
+      "max_physical_criticality": 0.75,
+      "min_hop_distance": 1,
+      "effective_min_hop": 1,
+      "in_degree": 1,
+      "reach_impact": 0.6375,
+      "centrality_multiplier": 1.104,
+      "propagated_risk_score": 0.6897,
+      "vcs_score": 0.6482,
+      "vcs_diffused_norm": 0.9258,
+      "betweenness_norm": 0.0005,
+      "ssvc_bucket": "Attend",
+      "dependency_paths": [
+        "mqtt-broker (C_phys=0.75) -> cjson@1.7.17-r0"
+      ],
+      "cvss_rank": 6,
+      "vcs_rank": 17,
+      "rank": 51
+    },
+    {
+      "purl": "pkg:apk/alpine/curl@8.5.0-r0",
+      "package": "curl",
+      "installed_version": "8.5.0-r0",
+      "ecosystem": "apk",
+      "cve_id": "CVE-2026-10536",
+      "severity": "Critical",
+      "cvss_max": 9.8,
+      "fixed_version": "NO_FIX_AVAILABLE",
+      "total_cves_on_package": 65,
+      "all_cve_ids": [
+        "CVE-2026-10536",
+        "CVE-2026-11856",
+        "CVE-2026-19931",
+        "CVE-2026-18924",
+        "CVE-2026-86414"
+      ],
+      "affected_assets": [
+        "plc-gateway",
+        "shopfloor-hmi",
+        "ts-historian"
+      ],
+      "sparse_assets": [
+        "plc-gateway"
+      ],
+      "reachability_confidence": "LOW_SPARSE_SBOM",
+      "operator_warning": "Incomplete SBOM dependency links in plc-gateway (orphan ratio > 0.50); treated conservatively as directly reachable (d_eff=1).",
+      "max_physical_criticality": 1.0,
+      "min_hop_distance": 1,
+      "effective_min_hop": 1,
+      "in_degree": 3,
+      "reach_impact": 1.4875,
+      "centrality_multiplier": 1.2079,
+      "propagated_risk_score": 1.7609,
+      "vcs_score": 0.6556,
+      "vcs_diffused_norm": 0.9125,
+      "betweenness_norm": 0.0562,
+      "ssvc_bucket": "Act",
+      "dependency_paths": [
+        "plc-gateway (C_phys=1.00) -> curl@8.5.0-r0",
+        "ts-historian (C_phys=0.50) -> curl@8.5.0-r0",
+        "shopfloor-hmi (C_phys=0.25) -> curl@8.5.0-r0"
+      ],
+      "cvss_rank": 7,
+      "vcs_rank": 12,
+      "rank": 3
+    },
+    {
+      "purl": "pkg:apk/alpine/glibc@2.35-r0",
+      "package": "glibc",
+      "installed_version": "2.35-r0",
+      "ecosystem": "apk",
+      "cve_id": "CVE-2019-1010022",
+      "severity": "Critical",
+      "cvss_max": 9.8,
+      "fixed_version": "NO_FIX_AVAILABLE",
+      "total_cves_on_package": 50,
+      "all_cve_ids": [
+        "CVE-2019-1010022",
+        "CVE-2023-0687",
+        "CVE-2026-5450",
+        "CVE-2019-1010023",
+        "CVE-2026-0861"
+      ],
+      "affected_assets": [
+        "shopfloor-hmi"
+      ],
+      "sparse_assets": [],
+      "reachability_confidence": "HIGH_DECLARED_GRAPH",
+      "operator_warning": "",
+      "max_physical_criticality": 0.25,
+      "min_hop_distance": 2,
+      "effective_min_hop": 2,
+      "in_degree": 1,
+      "reach_impact": 0.1806,
+      "centrality_multiplier": 1.104,
+      "propagated_risk_score": 0.1954,
+      "vcs_score": 0.4904,
+      "vcs_diffused_norm": 0.7006,
+      "betweenness_norm": 0.0,
+      "ssvc_bucket": "Attend",
+      "dependency_paths": [
+        "shopfloor-hmi (C_phys=0.25) -> glibc-bin@2.35-r0 -> glibc@2.35-r0"
+      ],
+      "cvss_rank": 8,
+      "vcs_rank": 113,
+      "rank": 191
+    },
+    {
+      "purl": "pkg:apk/alpine/libcrypto3@3.1.3-r0",
+      "package": "libcrypto3",
+      "installed_version": "3.1.3-r0",
+      "ecosystem": "apk",
+      "cve_id": "CVE-2024-4741",
+      "severity": "Critical",
+      "cvss_max": 9.8,
+      "fixed_version": "3.1.6-r0",
+      "total_cves_on_package": 12,
+      "all_cve_ids": [
+        "CVE-2024-4741",
+        "CVE-2024-5535",
+        "CVE-2024-9143",
+        "CVE-2023-5363",
+        "CVE-2024-6119"
+      ],
+      "affected_assets": [
+        "shopfloor-hmi"
+      ],
+      "sparse_assets": [],
+      "reachability_confidence": "HIGH_DECLARED_GRAPH",
+      "operator_warning": "",
+      "max_physical_criticality": 0.25,
+      "min_hop_distance": 2,
+      "effective_min_hop": 2,
+      "in_degree": 5,
+      "reach_impact": 0.1806,
+      "centrality_multiplier": 1.2688,
+      "propagated_risk_score": 0.2246,
+      "vcs_score": 0.6326,
+      "vcs_diffused_norm": 0.9037,
+      "betweenness_norm": 0.0,
+      "ssvc_bucket": "Attend",
+      "dependency_paths": [
+        "shopfloor-hmi (C_phys=0.25) -> ssl_client@1.36.1-r2 -> libcrypto3@3.1.3-r0"
+      ],
+      "cvss_rank": 9,
+      "vcs_rank": 24,
+      "rank": 175
+    },
+    {
+      "purl": "pkg:apk/alpine/libcrypto3@3.1.4-r5",
+      "package": "libcrypto3",
+      "installed_version": "3.1.4-r5",
+      "ecosystem": "apk",
+      "cve_id": "CVE-2024-4741",
+      "severity": "Critical",
+      "cvss_max": 9.8,
+      "fixed_version": "3.1.6-r0",
+      "total_cves_on_package": 7,
+      "all_cve_ids": [
+        "CVE-2024-4741",
+        "CVE-2024-5535",
+        "CVE-2024-9143",
+        "CVE-2024-6119",
+        "CVE-2024-2511"
+      ],
+      "affected_assets": [
+        "ts-historian"
+      ],
+      "sparse_assets": [],
+      "reachability_confidence": "HIGH_DECLARED_GRAPH",
+      "operator_warning": "",
+      "max_physical_criticality": 0.5,
+      "min_hop_distance": 2,
+      "effective_min_hop": 2,
+      "in_degree": 6,
+      "reach_impact": 0.3612,
+      "centrality_multiplier": 1.2919,
+      "propagated_risk_score": 0.4574,
+      "vcs_score": 0.6144,
+      "vcs_diffused_norm": 0.8777,
+      "betweenness_norm": 0.0,
+      "ssvc_bucket": "Attend",
+      "dependency_paths": [
+        "ts-historian (C_phys=0.50) -> ssl_client@1.36.1-r5 -> libcrypto3@3.1.4-r5"
+      ],
+      "cvss_rank": 10,
+      "vcs_rank": 32,
+      "rank": 83
+    }
+  ],
+  "top_15_vcs": [
+    {
+      "purl": "pkg:deb/ubuntu/libc6@2.38-1ubuntu6",
+      "package": "libc6",
+      "installed_version": "2.38-1ubuntu6",
+      "ecosystem": "deb",
+      "cve_id": "CVE-2024-33599",
+      "severity": "Medium",
+      "cvss_max": 8.1,
+      "fixed_version": "2.38-1ubuntu6.3",
+      "total_cves_on_package": 9,
+      "all_cve_ids": [
+        "CVE-2024-33599",
+        "CVE-2024-33602",
+        "CVE-2024-2961",
+        "CVE-2024-33601",
+        "CVE-2024-33600"
+      ],
+      "affected_assets": [
+        "vision-defect-ai"
+      ],
+      "sparse_assets": [],
+      "reachability_confidence": "HIGH_DECLARED_GRAPH",
+      "operator_warning": "",
+      "max_physical_criticality": 0.5,
+      "min_hop_distance": 2,
+      "effective_min_hop": 2,
+      "in_degree": 188,
+      "reach_impact": 0.3612,
+      "centrality_multiplier": 1.7863,
+      "propagated_risk_score": 0.5227,
+      "vcs_score": 0.737,
+      "vcs_diffused_norm": 0.6243,
+      "betweenness_norm": 1.0,
+      "ssvc_bucket": "Attend",
+      "dependency_paths": [
+        "vision-defect-ai (C_phys=0.50) -> libglib2.0-0@2.78.0-2 -> libc6@2.38-1ubuntu6"
+      ],
+      "cvss_rank": 81,
+      "vcs_rank": 1,
+      "rank": 71
+    },
+    {
+      "purl": "pkg:apk/alpine/openssl@3.1.4-r6",
+      "package": "openssl",
+      "installed_version": "3.1.4-r6",
+      "ecosystem": "apk",
+      "cve_id": "CVE-2024-4741",
+      "severity": "Critical",
+      "cvss_max": 9.8,
+      "fixed_version": "3.1.6-r0",
+      "total_cves_on_package": 6,
+      "all_cve_ids": [
+        "CVE-2024-4741",
+        "CVE-2024-5535",
+        "CVE-2024-9143",
+        "CVE-2024-6119",
+        "CVE-2024-4603"
+      ],
+      "affected_assets": [
+        "plc-gateway"
+      ],
+      "sparse_assets": [
+        "plc-gateway"
+      ],
+      "reachability_confidence": "LOW_SPARSE_SBOM",
+      "operator_warning": "Incomplete SBOM dependency links in plc-gateway (orphan ratio > 0.50); treated conservatively as directly reachable (d_eff=1).",
+      "max_physical_criticality": 1.0,
+      "min_hop_distance": 1,
+      "effective_min_hop": 1,
+      "in_degree": 1,
+      "reach_impact": 0.85,
+      "centrality_multiplier": 1.104,
+      "propagated_risk_score": 0.9196,
+      "vcs_score": 0.7006,
+      "vcs_diffused_norm": 1.0,
+      "betweenness_norm": 0.0019,
+      "ssvc_bucket": "Act",
+      "dependency_paths": [
+        "plc-gateway (C_phys=1.00) -> openssl@3.1.4-r6"
+      ],
+      "cvss_rank": 16,
+      "vcs_rank": 2,
+      "rank": 12
+    },
+    {
+      "purl": "pkg:generic/node@16.20.2",
+      "package": "node",
+      "installed_version": "16.20.2",
+      "ecosystem": "generic",
+      "cve_id": "CVE-2026-111497",
+      "severity": "Critical",
+      "cvss_max": 9.8,
+      "fixed_version": "11.0.0",
+      "total_cves_on_package": 70,
+      "all_cve_ids": [
+        "CVE-2026-111497",
+        "CVE-2026-58043",
+        "CVE-2024-27983",
+        "CVE-2026-48617",
+        "CVE-2026-123864"
+      ],
+      "affected_assets": [
+        "plc-gateway"
+      ],
+      "sparse_assets": [
+        "plc-gateway"
+      ],
+      "reachability_confidence": "LOW_SPARSE_SBOM",
+      "operator_warning": "Incomplete SBOM dependency links in plc-gateway (orphan ratio > 0.50); treated conservatively as directly reachable (d_eff=1).",
+      "max_physical_criticality": 1.0,
+      "min_hop_distance": 1,
+      "effective_min_hop": 1,
+      "in_degree": 1,
+      "reach_impact": 0.85,
+      "centrality_multiplier": 1.104,
+      "propagated_risk_score": 0.9196,
+      "vcs_score": 0.6947,
+      "vcs_diffused_norm": 0.9925,
+      "betweenness_norm": 0.0,
+      "ssvc_bucket": "Act",
+      "dependency_paths": [
+        "plc-gateway (C_phys=1.00) -> node@16.20.2"
+      ],
+      "cvss_rank": 20,
+      "vcs_rank": 3,
+      "rank": 13
+    },
+    {
+      "purl": "pkg:apk/alpine/libexpat@2.6.2-r0",
+      "package": "libexpat",
+      "installed_version": "2.6.2-r0",
+      "ecosystem": "apk",
+      "cve_id": "CVE-2024-45491",
+      "severity": "Critical",
+      "cvss_max": 9.8,
+      "fixed_version": "2.6.3-r0",
+      "total_cves_on_package": 5,
+      "all_cve_ids": [
+        "CVE-2024-45491",
+        "CVE-2024-45492",
+        "CVE-2024-45490",
+        "CVE-2024-8176",
+        "CVE-2024-50602"
+      ],
+      "affected_assets": [
+        "plc-gateway"
+      ],
+      "sparse_assets": [
+        "plc-gateway"
+      ],
+      "reachability_confidence": "LOW_SPARSE_SBOM",
+      "operator_warning": "Incomplete SBOM dependency links in plc-gateway (orphan ratio > 0.50); treated conservatively as directly reachable (d_eff=1).",
+      "max_physical_criticality": 1.0,
+      "min_hop_distance": 2,
+      "effective_min_hop": 1,
+      "in_degree": 2,
+      "reach_impact": 0.85,
+      "centrality_multiplier": 1.1648,
+      "propagated_risk_score": 0.9703,
+      "vcs_score": 0.6864,
+      "vcs_diffused_norm": 0.9805,
+      "betweenness_norm": 0.0,
+      "ssvc_bucket": "Act",
+      "dependency_paths": [
+        "plc-gateway (C_phys=1.00) -> git@2.40.1-r0 -> libexpat@2.6.2-r0"
+      ],
+      "cvss_rank": 12,
+      "vcs_rank": 4,
+      "rank": 10
+    },
+    {
+      "purl": "pkg:apk/alpine/brotli-libs@1.0.9-r14",
+      "package": "brotli-libs",
+      "installed_version": "1.0.9-r14",
+      "ecosystem": "apk",
+      "cve_id": "CVE-2026-111497",
+      "severity": "Critical",
+      "cvss_max": 9.8,
+      "fixed_version": "11.0.0",
+      "total_cves_on_package": 1,
+      "all_cve_ids": [
+        "CVE-2026-111497"
+      ],
+      "affected_assets": [
+        "plc-gateway",
+        "shopfloor-hmi",
+        "ts-historian"
+      ],
+      "sparse_assets": [
+        "plc-gateway"
+      ],
+      "reachability_confidence": "LOW_SPARSE_SBOM",
+      "operator_warning": "Incomplete SBOM dependency links in plc-gateway (orphan ratio > 0.50); treated conservatively as directly reachable (d_eff=1).",
+      "max_physical_criticality": 1.0,
+      "min_hop_distance": 3,
+      "effective_min_hop": 1,
+      "in_degree": 1,
+      "reach_impact": 1.3106,
+      "centrality_multiplier": 1.104,
+      "propagated_risk_score": 1.4179,
+      "vcs_score": 0.6803,
+      "vcs_diffused_norm": 0.9719,
+      "betweenness_norm": 0.0,
+      "ssvc_bucket": "Act",
+      "dependency_paths": [
+        "plc-gateway (C_phys=1.00) -> git@2.40.1-r0 -> libcurl@8.5.0-r0 -> brotli-libs@1.0.9-r14",
+        "ts-historian (C_phys=0.50) -> curl@8.5.0-r0 -> libcurl@8.5.0-r0 -> brotli-libs@1.0.9-r14",
+        "shopfloor-hmi (C_phys=0.25) -> curl@8.5.0-r0 -> libcurl@8.5.0-r0 -> brotli-libs@1.0.9-r14"
+      ],
+      "cvss_rank": 5,
+      "vcs_rank": 5,
+      "rank": 4
+    },
+    {
+      "purl": "pkg:npm/form-data@4.0.0",
+      "package": "form-data",
+      "installed_version": "4.0.0",
+      "ecosystem": "npm",
+      "cve_id": "GHSA-fjxv-7rqg-78g4",
+      "severity": "Critical",
+      "cvss_max": 9.4,
+      "fixed_version": "4.0.4",
+      "total_cves_on_package": 2,
+      "all_cve_ids": [
+        "GHSA-fjxv-7rqg-78g4",
+        "GHSA-hmw2-7cc7-3qxx"
+      ],
+      "affected_assets": [
+        "plc-gateway"
+      ],
+      "sparse_assets": [
+        "plc-gateway"
+      ],
+      "reachability_confidence": "LOW_SPARSE_SBOM",
+      "operator_warning": "Incomplete SBOM dependency links in plc-gateway (orphan ratio > 0.50); treated conservatively as directly reachable (d_eff=1).",
+      "max_physical_criticality": 1.0,
+      "min_hop_distance": 1,
+      "effective_min_hop": 1,
+      "in_degree": 1,
+      "reach_impact": 0.85,
+      "centrality_multiplier": 1.104,
+      "propagated_risk_score": 0.8821,
+      "vcs_score": 0.6768,
+      "vcs_diffused_norm": 0.9669,
+      "betweenness_norm": 0.0,
+      "ssvc_bucket": "Act",
+      "dependency_paths": [
+        "plc-gateway (C_phys=1.00) -> form-data@4.0.0"
+      ],
+      "cvss_rank": 26,
+      "vcs_rank": 6,
+      "rank": 15
+    },
+    {
+      "purl": "pkg:npm/jsonata@1.8.7",
+      "package": "jsonata",
+      "installed_version": "1.8.7",
+      "ecosystem": "npm",
+      "cve_id": "GHSA-2943-5xfg-gq5f",
+      "severity": "Critical",
+      "cvss_max": 9.3,
+      "fixed_version": "1.8.8",
+      "total_cves_on_package": 5,
+      "all_cve_ids": [
+        "GHSA-2943-5xfg-gq5f",
+        "GHSA-66mm-25pp-rfff",
+        "GHSA-8gq3-vp5j-2grp",
+        "GHSA-86vw-mfpg-wwv9",
+        "GHSA-663r-x48j-fg8p"
+      ],
+      "affected_assets": [
+        "plc-gateway"
+      ],
+      "sparse_assets": [
+        "plc-gateway"
+      ],
+      "reachability_confidence": "LOW_SPARSE_SBOM",
+      "operator_warning": "Incomplete SBOM dependency links in plc-gateway (orphan ratio > 0.50); treated conservatively as directly reachable (d_eff=1).",
+      "max_physical_criticality": 1.0,
+      "min_hop_distance": 1,
+      "effective_min_hop": 1,
+      "in_degree": 1,
+      "reach_impact": 0.85,
+      "centrality_multiplier": 1.104,
+      "propagated_risk_score": 0.8727,
+      "vcs_score": 0.6723,
+      "vcs_diffused_norm": 0.9605,
+      "betweenness_norm": 0.0,
+      "ssvc_bucket": "Act",
+      "dependency_paths": [
+        "plc-gateway (C_phys=1.00) -> jsonata@1.8.7"
+      ],
+      "cvss_rank": 27,
+      "vcs_rank": 7,
+      "rank": 16
+    },
+    {
+      "purl": "pkg:apk/alpine/libssl3@3.1.4-r6",
+      "package": "libssl3",
+      "installed_version": "3.1.4-r6",
+      "ecosystem": "apk",
+      "cve_id": "CVE-2024-4741",
+      "severity": "Critical",
+      "cvss_max": 9.8,
+      "fixed_version": "3.1.6-r0",
+      "total_cves_on_package": 6,
+      "all_cve_ids": [
+        "CVE-2024-4741",
+        "CVE-2024-5535",
+        "CVE-2024-9143",
+        "CVE-2024-6119",
+        "CVE-2024-4603"
+      ],
+      "affected_assets": [
+        "plc-gateway"
+      ],
+      "sparse_assets": [
+        "plc-gateway"
+      ],
+      "reachability_confidence": "LOW_SPARSE_SBOM",
+      "operator_warning": "Incomplete SBOM dependency links in plc-gateway (orphan ratio > 0.50); treated conservatively as directly reachable (d_eff=1).",
+      "max_physical_criticality": 1.0,
+      "min_hop_distance": 2,
+      "effective_min_hop": 1,
+      "in_degree": 5,
+      "reach_impact": 0.85,
+      "centrality_multiplier": 1.2688,
+      "propagated_risk_score": 1.0569,
+      "vcs_score": 0.669,
+      "vcs_diffused_norm": 0.9557,
+      "betweenness_norm": 0.0,
+      "ssvc_bucket": "Act",
+      "dependency_paths": [
+        "plc-gateway (C_phys=1.00) -> apk-tools@2.14.0-r2 -> libssl3@3.1.4-r6"
+      ],
+      "cvss_rank": 15,
+      "vcs_rank": 8,
+      "rank": 9
+    },
+    {
+      "purl": "pkg:npm/proxy-addr@2.0.7",
+      "package": "proxy-addr",
+      "installed_version": "2.0.7",
+      "ecosystem": "npm",
+      "cve_id": "GHSA-jqcg-44mw-7w3h",
+      "severity": "Critical",
+      "cvss_max": 9.1,
+      "fixed_version": "2.0.8",
+      "total_cves_on_package": 1,
+      "all_cve_ids": [
+        "GHSA-jqcg-44mw-7w3h"
+      ],
+      "affected_assets": [
+        "plc-gateway"
+      ],
+      "sparse_assets": [
+        "plc-gateway"
+      ],
+      "reachability_confidence": "LOW_SPARSE_SBOM",
+      "operator_warning": "Incomplete SBOM dependency links in plc-gateway (orphan ratio > 0.50); treated conservatively as directly reachable (d_eff=1).",
+      "max_physical_criticality": 1.0,
+      "min_hop_distance": 1,
+      "effective_min_hop": 1,
+      "in_degree": 1,
+      "reach_impact": 0.85,
+      "centrality_multiplier": 1.104,
+      "propagated_risk_score": 0.8539,
+      "vcs_score": 0.6634,
+      "vcs_diffused_norm": 0.9477,
+      "betweenness_norm": 0.0,
+      "ssvc_bucket": "Act",
+      "dependency_paths": [
+        "plc-gateway (C_phys=1.00) -> proxy-addr@2.0.7"
+      ],
+      "cvss_rank": 34,
+      "vcs_rank": 9,
+      "rank": 19
+    },
+    {
+      "purl": "pkg:apk/alpine/libcurl@8.5.0-r0",
+      "package": "libcurl",
+      "installed_version": "8.5.0-r0",
+      "ecosystem": "apk",
+      "cve_id": "CVE-2024-2398",
+      "severity": "High",
+      "cvss_max": 8.6,
+      "fixed_version": "8.7.1-r0",
+      "total_cves_on_package": 14,
+      "all_cve_ids": [
+        "CVE-2024-2398",
+        "CVE-2024-6197",
+        "CVE-2025-0725",
+        "CVE-2025-0665",
+        "CVE-2024-2466"
+      ],
+      "affected_assets": [
+        "plc-gateway",
+        "shopfloor-hmi",
+        "ts-historian"
+      ],
+      "sparse_assets": [
+        "plc-gateway"
+      ],
+      "reachability_confidence": "LOW_SPARSE_SBOM",
+      "operator_warning": "Incomplete SBOM dependency links in plc-gateway (orphan ratio > 0.50); treated conservatively as directly reachable (d_eff=1).",
+      "max_physical_criticality": 1.0,
+      "min_hop_distance": 2,
+      "effective_min_hop": 1,
+      "in_degree": 2,
+      "reach_impact": 1.3919,
+      "centrality_multiplier": 1.1648,
+      "propagated_risk_score": 1.3943,
+      "vcs_score": 0.6595,
+      "vcs_diffused_norm": 0.8763,
+      "betweenness_norm": 0.1539,
+      "ssvc_bucket": "Act",
+      "dependency_paths": [
+        "plc-gateway (C_phys=1.00) -> git@2.40.1-r0 -> libcurl@8.5.0-r0",
+        "ts-historian (C_phys=0.50) -> curl@8.5.0-r0 -> libcurl@8.5.0-r0",
+        "shopfloor-hmi (C_phys=0.25) -> curl@8.5.0-r0 -> libcurl@8.5.0-r0"
+      ],
+      "cvss_rank": 63,
+      "vcs_rank": 10,
+      "rank": 5
+    },
+    {
+      "purl": "pkg:apk/alpine/git@2.40.1-r0",
+      "package": "git",
+      "installed_version": "2.40.1-r0",
+      "ecosystem": "apk",
+      "cve_id": "CVE-2024-32002",
+      "severity": "Critical",
+      "cvss_max": 9.0,
+      "fixed_version": "2.40.3-r0",
+      "total_cves_on_package": 13,
+      "all_cve_ids": [
+        "CVE-2024-32002",
+        "CVE-2024-52005",
+        "CVE-2025-48385",
+        "CVE-2025-48384",
+        "CVE-2026-111760"
+      ],
+      "affected_assets": [
+        "plc-gateway"
+      ],
+      "sparse_assets": [
+        "plc-gateway"
+      ],
+      "reachability_confidence": "LOW_SPARSE_SBOM",
+      "operator_warning": "Incomplete SBOM dependency links in plc-gateway (orphan ratio > 0.50); treated conservatively as directly reachable (d_eff=1).",
+      "max_physical_criticality": 1.0,
+      "min_hop_distance": 1,
+      "effective_min_hop": 1,
+      "in_degree": 1,
+      "reach_impact": 0.85,
+      "centrality_multiplier": 1.104,
+      "propagated_risk_score": 0.8445,
+      "vcs_score": 0.6588,
+      "vcs_diffused_norm": 0.9339,
+      "betweenness_norm": 0.0168,
+      "ssvc_bucket": "Act",
+      "dependency_paths": [
+        "plc-gateway (C_phys=1.00) -> git@2.40.1-r0"
+      ],
+      "cvss_rank": 37,
+      "vcs_rank": 11,
+      "rank": 20
+    },
+    {
+      "purl": "pkg:apk/alpine/curl@8.5.0-r0",
+      "package": "curl",
+      "installed_version": "8.5.0-r0",
+      "ecosystem": "apk",
+      "cve_id": "CVE-2026-10536",
+      "severity": "Critical",
+      "cvss_max": 9.8,
+      "fixed_version": "NO_FIX_AVAILABLE",
+      "total_cves_on_package": 65,
+      "all_cve_ids": [
+        "CVE-2026-10536",
+        "CVE-2026-11856",
+        "CVE-2026-19931",
+        "CVE-2026-18924",
+        "CVE-2026-86414"
+      ],
+      "affected_assets": [
+        "plc-gateway",
+        "shopfloor-hmi",
+        "ts-historian"
+      ],
+      "sparse_assets": [
+        "plc-gateway"
+      ],
+      "reachability_confidence": "LOW_SPARSE_SBOM",
+      "operator_warning": "Incomplete SBOM dependency links in plc-gateway (orphan ratio > 0.50); treated conservatively as directly reachable (d_eff=1).",
+      "max_physical_criticality": 1.0,
+      "min_hop_distance": 1,
+      "effective_min_hop": 1,
+      "in_degree": 3,
+      "reach_impact": 1.4875,
+      "centrality_multiplier": 1.2079,
+      "propagated_risk_score": 1.7609,
+      "vcs_score": 0.6556,
+      "vcs_diffused_norm": 0.9125,
+      "betweenness_norm": 0.0562,
+      "ssvc_bucket": "Act",
+      "dependency_paths": [
+        "plc-gateway (C_phys=1.00) -> curl@8.5.0-r0",
+        "ts-historian (C_phys=0.50) -> curl@8.5.0-r0",
+        "shopfloor-hmi (C_phys=0.25) -> curl@8.5.0-r0"
+      ],
+      "cvss_rank": 7,
+      "vcs_rank": 12,
+      "rank": 3
+    },
+    {
+      "purl": "pkg:apk/alpine/libssl3@3.1.3-r0",
+      "package": "libssl3",
+      "installed_version": "3.1.3-r0",
+      "ecosystem": "apk",
+      "cve_id": "CVE-2024-4741",
+      "severity": "Critical",
+      "cvss_max": 9.8,
+      "fixed_version": "3.1.6-r0",
+      "total_cves_on_package": 12,
+      "all_cve_ids": [
+        "CVE-2024-4741",
+        "CVE-2024-5535",
+        "CVE-2024-9143",
+        "CVE-2023-5363",
+        "CVE-2024-6119"
+      ],
+      "affected_assets": [
+        "shopfloor-hmi"
+      ],
+      "sparse_assets": [],
+      "reachability_confidence": "HIGH_DECLARED_GRAPH",
+      "operator_warning": "",
+      "max_physical_criticality": 0.25,
+      "min_hop_distance": 2,
+      "effective_min_hop": 2,
+      "in_degree": 3,
+      "reach_impact": 0.1806,
+      "centrality_multiplier": 1.2079,
+      "propagated_risk_score": 0.2138,
+      "vcs_score": 0.652,
+      "vcs_diffused_norm": 0.9314,
+      "betweenness_norm": 0.0,
+      "ssvc_bucket": "Attend",
+      "dependency_paths": [
+        "shopfloor-hmi (C_phys=0.25) -> ssl_client@1.36.1-r2 -> libssl3@3.1.3-r0"
+      ],
+      "cvss_rank": 13,
+      "vcs_rank": 13,
+      "rank": 181
+    },
+    {
+      "purl": "pkg:apk/alpine/libcrypto3@3.1.4-r6",
+      "package": "libcrypto3",
+      "installed_version": "3.1.4-r6",
+      "ecosystem": "apk",
+      "cve_id": "CVE-2024-4741",
+      "severity": "Critical",
+      "cvss_max": 9.8,
+      "fixed_version": "3.1.6-r0",
+      "total_cves_on_package": 6,
+      "all_cve_ids": [
+        "CVE-2024-4741",
+        "CVE-2024-5535",
+        "CVE-2024-9143",
+        "CVE-2024-6119",
+        "CVE-2024-4603"
+      ],
+      "affected_assets": [
+        "plc-gateway"
+      ],
+      "sparse_assets": [
+        "plc-gateway"
+      ],
+      "reachability_confidence": "LOW_SPARSE_SBOM",
+      "operator_warning": "Incomplete SBOM dependency links in plc-gateway (orphan ratio > 0.50); treated conservatively as directly reachable (d_eff=1).",
+      "max_physical_criticality": 1.0,
+      "min_hop_distance": 2,
+      "effective_min_hop": 1,
+      "in_degree": 11,
+      "reach_impact": 0.85,
+      "centrality_multiplier": 1.3727,
+      "propagated_risk_score": 1.1435,
+      "vcs_score": 0.6509,
+      "vcs_diffused_norm": 0.9298,
+      "betweenness_norm": 0.0,
+      "ssvc_bucket": "Act",
+      "dependency_paths": [
+        "plc-gateway (C_phys=1.00) -> apk-tools@2.14.0-r2 -> libcrypto3@3.1.4-r6"
+      ],
+      "cvss_rank": 11,
+      "vcs_rank": 14,
+      "rank": 6
+    },
+    {
+      "purl": "pkg:npm/tar@6.1.11",
+      "package": "tar",
+      "installed_version": "6.1.11",
+      "ecosystem": "npm",
+      "cve_id": "GHSA-r6q2-hw4h-h46w",
+      "severity": "High",
+      "cvss_max": 8.8,
+      "fixed_version": "7.5.4",
+      "total_cves_on_package": 26,
+      "all_cve_ids": [
+        "GHSA-r6q2-hw4h-h46w",
+        "GHSA-34x7-hfp2-rc4v",
+        "GHSA-8qq5-rm4j-mr97",
+        "GHSA-9ppj-qmqm-q256",
+        "GHSA-qffp-2rhf-9h96"
+      ],
+      "affected_assets": [
+        "plc-gateway"
+      ],
+      "sparse_assets": [
+        "plc-gateway"
+      ],
+      "reachability_confidence": "LOW_SPARSE_SBOM",
+      "operator_warning": "Incomplete SBOM dependency links in plc-gateway (orphan ratio > 0.50); treated conservatively as directly reachable (d_eff=1).",
+      "max_physical_criticality": 1.0,
+      "min_hop_distance": 1,
+      "effective_min_hop": 1,
+      "in_degree": 1,
+      "reach_impact": 0.85,
+      "centrality_multiplier": 1.104,
+      "propagated_risk_score": 0.8258,
+      "vcs_score": 0.6499,
+      "vcs_diffused_norm": 0.9285,
+      "betweenness_norm": 0.0,
+      "ssvc_bucket": "Act",
+      "dependency_paths": [
+        "plc-gateway (C_phys=1.00) -> tar@6.1.11"
+      ],
+      "cvss_rank": 44,
+      "vcs_rank": 15,
+      "rank": 21
+    }
+  ],
+  "all_ranked_count": 274
+}

@@ -1,0 +1,272 @@
+[
+  {
+    "cve_id": "CVE-2026-40200",
+    "package": "musl",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "UNKNOWN_PENDING_VENDOR_ADVISORY",
+    "affected_assets": [],
+    "operational_impact": "A vulnerability in musl may compromise application execution or memory handling on factory edge systems. Exploitation could disrupt gateway services and interrupt communication with connected industrial equipment.",
+    "offline_upgrade_steps": [
+      "Identify installed musl version and verify exposure against the vendor advisory.",
+      "Build a patched package on an isolated staging host and verify cryptographic checksums.",
+      "Transfer the signed image offline and deploy during an approved maintenance window."
+    ],
+    "airgapped_mitigation": [
+      "Restrict gateway access to authorised OT systems.",
+      "Monitor application crashes and unexpected process behaviour.",
+      "Maintain a verified rollback image and restrict unapproved software execution."
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-85091",
+    "package": "zlib",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "UNKNOWN_PENDING_VENDOR_ADVISORY",
+    "affected_assets": [],
+    "operational_impact": "A vulnerability in zlib could affect applications processing compressed data. Exploitation may cause application crashes, resource exhaustion or disruption to factory monitoring services.",
+    "offline_upgrade_steps": [
+      "Confirm the installed zlib version and affected release range using vendor documentation.",
+      "Rebuild the patched package on an isolated staging host and verify cryptographic checksums.",
+      "Transfer the signed image offline and validate application compatibility before deployment."
+    ],
+    "airgapped_mitigation": [
+      "Restrict compressed-file inputs to trusted sources.",
+      "Monitor gateway resource consumption and application failures.",
+      "Disable non-essential services that process untrusted compressed data."
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-10536",
+    "package": "curl",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "UNKNOWN_PENDING_VENDOR_ADVISORY",
+    "affected_assets": [],
+    "operational_impact": "A vulnerability in curl could compromise applications performing network transfers. Exploitation may expose sensitive operational information or disrupt communications between factory edge services.",
+    "offline_upgrade_steps": [
+      "Verify the installed curl version against the vendor security advisory.",
+      "Build the corrected package on an isolated staging host and verify cryptographic checksums.",
+      "Transfer the signed image offline and test existing OT communication workflows."
+    ],
+    "airgapped_mitigation": [
+      "Restrict curl execution to authorised service accounts.",
+      "Block unnecessary outbound connections through internal network controls.",
+      "Monitor transfer processes and unexpected gateway communication."
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-111497",
+    "package": "brotli-libs",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "UNKNOWN_PENDING_VENDOR_ADVISORY",
+    "affected_assets": [],
+    "operational_impact": "A vulnerability in brotli-libs could affect applications processing Brotli-compressed data. Exploitation may crash industrial web services or interrupt access to monitoring interfaces.",
+    "offline_upgrade_steps": [
+      "Identify dependent applications and confirm the affected brotli-libs release.",
+      "Rebuild the corrected library on an isolated staging host and verify cryptographic checksums.",
+      "Transfer the signed image offline and test dependent applications before deployment."
+    ],
+    "airgapped_mitigation": [
+      "Restrict access to services accepting compressed content.",
+      "Disable unnecessary Brotli processing where operationally safe.",
+      "Monitor application crashes and abnormal memory consumption."
+    ]
+  },
+  {
+    "cve_id": "CVE-2024-2398",
+    "package": "libcurl",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "UNKNOWN_PENDING_VENDOR_ADVISORY",
+    "affected_assets": [],
+    "operational_impact": "A vulnerability affecting libcurl could compromise applications handling network requests. Exploitation may disrupt data exchange between factory gateways and supervisory systems.",
+    "offline_upgrade_steps": [
+      "Confirm the installed libcurl release and applicable vendor security fixes.",
+      "Build the patched library on an isolated staging host and verify cryptographic checksums.",
+      "Transfer the signed image offline and regression-test dependent applications."
+    ],
+    "airgapped_mitigation": [
+      "Restrict applications using libcurl to approved internal endpoints.",
+      "Disable unnecessary network transfer functionality.",
+      "Monitor gateway network activity and dependent service failures."
+    ]
+  },
+  {
+    "cve_id": "CVE-2024-4741",
+    "package": "libcrypto3",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "UNKNOWN_PENDING_VENDOR_ADVISORY",
+    "affected_assets": [],
+    "operational_impact": "A vulnerability in libcrypto3 could affect cryptographic operations and application security. Exploitation may compromise protected operational data or undermine secure authentication between industrial systems.",
+    "offline_upgrade_steps": [
+      "Verify the installed OpenSSL-derived library version and vendor advisory applicability.",
+      "Build the corrected package on an isolated staging host and verify cryptographic checksums.",
+      "Transfer the signed image offline and validate cryptographic dependencies before deployment."
+    ],
+    "airgapped_mitigation": [
+      "Restrict access to cryptographic services and sensitive key material.",
+      "Disable affected cryptographic functionality where operationally safe.",
+      "Monitor authentication failures and unexpected cryptographic service behaviour."
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-11824",
+    "package": "sqlite-libs",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "UNKNOWN_PENDING_VENDOR_ADVISORY",
+    "affected_assets": [],
+    "operational_impact": "A vulnerability in sqlite-libs could affect applications accessing local databases. Exploitation may compromise production records, monitoring information or configuration data stored on factory gateways.",
+    "offline_upgrade_steps": [
+      "Identify the installed SQLite version and affected database-dependent applications.",
+      "Build the patched library on an isolated staging host and verify cryptographic checksums.",
+      "Transfer the signed image offline and validate database integrity using test copies."
+    ],
+    "airgapped_mitigation": [
+      "Restrict write access to SQLite databases.",
+      "Maintain verified offline backups of operational databases.",
+      "Monitor unexpected database modifications and application failures."
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-27135",
+    "package": "nghttp2-libs",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "UNKNOWN_PENDING_VENDOR_ADVISORY",
+    "affected_assets": [],
+    "operational_impact": "A vulnerability in nghttp2-libs could affect applications using HTTP/2 communications. Exploitation may disrupt industrial web interfaces, monitoring services or internal application connectivity.",
+    "offline_upgrade_steps": [
+      "Identify installed nghttp2-libs versions and affected dependent services.",
+      "Build the corrected library on an isolated staging host and verify cryptographic checksums.",
+      "Transfer the signed image offline and test HTTP/2-dependent applications."
+    ],
+    "airgapped_mitigation": [
+      "Restrict HTTP/2 access to trusted internal systems.",
+      "Disable affected HTTP/2 functionality where operationally safe.",
+      "Monitor abnormal connection behaviour and service availability."
+    ]
+  },
+  {
+    "cve_id": "CVE-2024-4741",
+    "package": "libssl3",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "UNKNOWN_PENDING_VENDOR_ADVISORY",
+    "affected_assets": [],
+    "operational_impact": "A vulnerability in libssl3 could compromise secure communication between factory services. Exploitation may expose sensitive operational traffic or disrupt authenticated connections between industrial systems.",
+    "offline_upgrade_steps": [
+      "Verify the installed libssl3 version against the vendor security advisory.",
+      "Build the corrected package on an isolated staging host and verify cryptographic checksums.",
+      "Transfer the signed image offline and validate TLS compatibility with dependent services."
+    ],
+    "airgapped_mitigation": [
+      "Restrict TLS-enabled services to authorised internal clients.",
+      "Disable affected TLS functionality where operationally safe.",
+      "Monitor certificate errors and unexpected authentication failures."
+    ]
+  },
+  {
+    "cve_id": "CVE-2024-45491",
+    "package": "libexpat",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "UNKNOWN_PENDING_VENDOR_ADVISORY",
+    "affected_assets": [],
+    "operational_impact": "A vulnerability in libexpat could affect applications parsing XML documents. Exploitation may cause service crashes, resource exhaustion or disruption to systems processing industrial configuration files.",
+    "offline_upgrade_steps": [
+      "Identify the installed libexpat version and confirm exposure against vendor documentation.",
+      "Build the patched library on an isolated staging host and verify cryptographic checksums.",
+      "Transfer the signed image offline and test XML-dependent applications."
+    ],
+    "airgapped_mitigation": [
+      "Restrict XML inputs to trusted internal sources.",
+      "Disable external entity processing where operationally safe.",
+      "Monitor XML-processing services for crashes and unusual resource consumption."
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-40200",
+    "package": "musl-utils",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "UNKNOWN_PENDING_VENDOR_ADVISORY",
+    "affected_assets": [],
+    "operational_impact": "A vulnerability associated with musl utilities could affect administrative or system maintenance operations. Exploitation may disrupt gateway management and interfere with essential factory support processes.",
+    "offline_upgrade_steps": [
+      "Confirm musl-utils version and determine whether the associated vulnerability affects installed utilities.",
+      "Rebuild corrected utilities on an isolated staging host and verify cryptographic checksums.",
+      "Transfer the signed image offline and validate administrative workflows."
+    ],
+    "airgapped_mitigation": [
+      "Restrict administrative utility execution to authorised personnel.",
+      "Disable unnecessary utilities where operationally safe.",
+      "Monitor privileged execution and unexpected system modifications."
+    ]
+  },
+  {
+    "cve_id": "CVE-2024-4741",
+    "package": "openssl",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "UNKNOWN_PENDING_VENDOR_ADVISORY",
+    "affected_assets": [],
+    "operational_impact": "A vulnerability in OpenSSL could affect applications relying on cryptographic operations. Exploitation may compromise secure communications, authentication or sensitive factory configuration data.",
+    "offline_upgrade_steps": [
+      "Verify the installed OpenSSL version and vendor-specific affected release range.",
+      "Build the corrected OpenSSL package on an isolated staging host and verify cryptographic checksums.",
+      "Transfer the signed image offline and regression-test dependent applications and certificates."
+    ],
+    "airgapped_mitigation": [
+      "Restrict access to OpenSSL-dependent services.",
+      "Protect private keys and restrict privileged cryptographic operations.",
+      "Monitor TLS failures and unexpected authentication behaviour."
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-111497",
+    "package": "node",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "UNKNOWN_PENDING_VENDOR_ADVISORY",
+    "affected_assets": [],
+    "operational_impact": "A vulnerability associated with the Node.js runtime could compromise applications and services running on factory gateways. Exploitation may disrupt dashboards, production monitoring or industrial data-processing workflows.",
+    "offline_upgrade_steps": [
+      "Identify the installed Node.js version and confirm the affected release range.",
+      "Rebuild the corrected runtime and application dependencies on an isolated staging host; verify cryptographic checksums.",
+      "Transfer the signed image offline and test industrial application compatibility."
+    ],
+    "airgapped_mitigation": [
+      "Restrict Node.js service access to authorised OT clients.",
+      "Disable unnecessary application endpoints and debugging interfaces.",
+      "Monitor application crashes, unexpected processes and resource consumption."
+    ]
+  },
+  {
+    "cve_id": "CVE-2025-4517",
+    "package": "python3",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "UNKNOWN_PENDING_VENDOR_ADVISORY",
+    "affected_assets": [],
+    "operational_impact": "A vulnerability in Python could affect scripts and applications running on factory edge systems. Exploitation may disrupt automation support tasks, monitoring processes or operational data processing.",
+    "offline_upgrade_steps": [
+      "Identify the installed Python version and verify the affected release range.",
+      "Rebuild the corrected runtime and dependencies on an isolated staging host; verify cryptographic checksums.",
+      "Transfer the signed image offline and regression-test automation scripts before deployment."
+    ],
+    "airgapped_mitigation": [
+      "Restrict Python script execution to approved locations and accounts.",
+      "Disable unnecessary Python-based services.",
+      "Monitor script execution, file modifications and abnormal process behaviour."
+    ]
+  },
+  {
+    "cve_id": "GHSA-fjxv-7rqg-78g4",
+    "package": "form-data",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "UNKNOWN_PENDING_VENDOR_ADVISORY",
+    "affected_assets": [],
+    "operational_impact": "A vulnerability in the form-data package could affect applications constructing multipart HTTP requests. Exploitation may compromise application processes or disrupt data transfers supporting factory monitoring and reporting.",
+    "offline_upgrade_steps": [
+      "Identify the installed form-data version and verify the affected release range against the GitHub advisory.",
+      "Rebuild the corrected dependency on an isolated staging host and verify cryptographic checksums.",
+      "Transfer the signed application image offline and test multipart request handling."
+    ],
+    "airgapped_mitigation": [
+      "Restrict application endpoints accepting multipart requests.",
+      "Validate uploaded files and restrict permitted file sizes.",
+      "Monitor unexpected application requests and process failures."
+    ]
+  }
+]

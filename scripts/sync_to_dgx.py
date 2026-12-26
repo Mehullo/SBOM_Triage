@@ -21,7 +21,7 @@ import requests
 from dotenv import load_dotenv
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-ALLOWED_SYNC_DIRS = ("src", "scripts", "data")
+ALLOWED_SYNC_DIRS = ("src", "scripts", "tests", "data")
 ALLOWED_ROOT_FILES = ("requirements.txt", "README.md", "PROGRESS.md", "LIMITATIONS.md")
 SKIP_SUFFIXES = (".db", ".sqlite", ".sqlite3", ".gguf", ".zip", ".gz", ".pyc", ".log")
 SKIP_NAMES = (".env", ".DS_Store", "Thumbs.db")
@@ -38,7 +38,9 @@ def get_dgx_config() -> tuple[str, str, str]:
             "Missing DGX_JUPYTER_URL or DGX_JUPYTER_TOKEN in .env. "
             "Copy .env.example to .env and populate your credentials."
         )
-    if not remote_root.startswith("Mehul/EdgeSBOM-Triage"):
+    if "Mehul/EdgeSBOM-Triage" not in remote_root or not (
+        remote_root.endswith("Mehul/EdgeSBOM-Triage") or "/Mehul/EdgeSBOM-Triage/" in remote_root
+    ):
         raise ValueError(
             f"Sandbox violation: DGX_REMOTE_ROOT must stay inside Mehul/EdgeSBOM-Triage, got '{remote_root}'."
         )

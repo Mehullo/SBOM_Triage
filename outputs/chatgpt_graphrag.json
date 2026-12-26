@@ -1,0 +1,303 @@
+[
+  {
+    "cve_id": "CVE-2026-40200",
+    "package": "musl",
+    "installed_version": "1.2.4-r2",
+    "fixed_version": "NO_FIX_AVAILABLE",
+    "affected_assets": [
+      "plc-gateway",
+      "mqtt-broker",
+      "ts-historian",
+      "shopfloor-hmi"
+    ],
+    "operational_impact": "A vulnerability in musl affects four OT assets, including the PLC gateway and MQTT broker. Exploitation could disrupt control communications, sensor telemetry and production monitoring, potentially affecting factory operations.",
+    "offline_upgrade_steps": [
+      "No upstream fix exists yet; track vendor advisories and obtain a verified patched package when released.",
+      "Rebuild affected images on an isolated staging host and test compatibility with PLC communications and factory applications.",
+      "Verify image checksums, sign the approved images and transfer them through authorised offline media."
+    ],
+    "airgapped_mitigation": [
+      "Restrict plc-gateway and mqtt-broker communications to explicitly approved OT devices and ports.",
+      "Monitor gateway processes, controller communications and system logs for unexpected behaviour."
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-85091",
+    "package": "zlib",
+    "installed_version": "1.2.13-r1",
+    "fixed_version": "NO_FIX_AVAILABLE",
+    "affected_assets": [
+      "plc-gateway",
+      "mqtt-broker",
+      "ts-historian",
+      "shopfloor-hmi"
+    ],
+    "operational_impact": "A vulnerability in zlib affects the PLC gateway, MQTT broker, historian and HMI. Exploitation could disrupt application processing and telemetry, reducing visibility of factory processes.",
+    "offline_upgrade_steps": [
+      "No upstream fix exists yet; monitor vendor advisories and obtain a verified patched package when available.",
+      "Rebuild affected container images on an isolated staging host and test application compatibility.",
+      "Verify cryptographic checksums, sign approved images and transfer them using authorised offline media."
+    ],
+    "airgapped_mitigation": [
+      "Restrict access to affected services through OT VLAN segmentation and strict firewall allowlisting.",
+      "Monitor application logs and telemetry services for abnormal processing failures or unexpected restarts."
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-10536",
+    "package": "curl",
+    "installed_version": "8.5.0-r0",
+    "fixed_version": "NO_FIX_AVAILABLE",
+    "affected_assets": [
+      "plc-gateway",
+      "ts-historian",
+      "shopfloor-hmi"
+    ],
+    "operational_impact": "A vulnerability in curl affects the PLC gateway, historian and HMI. Exploitation could disrupt application communications and interfere with operational data collection and monitoring.",
+    "offline_upgrade_steps": [
+      "No upstream fix exists yet; track vendor advisories and request a verified security update.",
+      "Rebuild affected images on an isolated staging host and test all dependent applications.",
+      "Verify checksums, sign approved images and transfer them through authorised offline media."
+    ],
+    "airgapped_mitigation": [
+      "Restrict outbound and inter-zone communications to explicitly approved OT endpoints.",
+      "Monitor gateway and historian logs for unexpected network requests and application failures."
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-111497",
+    "package": "brotli-libs",
+    "installed_version": "1.0.9-r14",
+    "fixed_version": "11.0.0",
+    "affected_assets": [
+      "plc-gateway",
+      "ts-historian",
+      "shopfloor-hmi"
+    ],
+    "operational_impact": "A vulnerability in brotli-libs affects the PLC gateway, historian and HMI through their dependent applications. Exploitation could disrupt application processing and operational monitoring.",
+    "offline_upgrade_steps": [
+      "Pin brotli-libs to 11.0.0 in the staging build configuration and rebuild affected images on an isolated host.",
+      "Test dependent applications and PLC gateway communications before approving the updated images.",
+      "Verify SHA-256 checksums, sign the images and transfer them using authorised offline media."
+    ],
+    "airgapped_mitigation": [
+      "Restrict access to affected applications through OT network segmentation and firewall allowlisting.",
+      "Monitor application stability, gateway logs and historian services for abnormal behaviour."
+    ]
+  },
+  {
+    "cve_id": "CVE-2024-2398",
+    "package": "libcurl",
+    "installed_version": "8.5.0-r0",
+    "fixed_version": "8.7.1-r0",
+    "affected_assets": [
+      "plc-gateway",
+      "ts-historian",
+      "shopfloor-hmi"
+    ],
+    "operational_impact": "A vulnerability in libcurl affects the PLC gateway, historian and HMI. Exploitation could compromise application communications and disrupt operational data exchange across factory systems.",
+    "offline_upgrade_steps": [
+      "Pin libcurl to 8.7.1-r0 and rebuild affected images on an isolated staging build host.",
+      "Test dependent applications, network communications and PLC gateway functionality before deployment.",
+      "Verify SHA-256 checksums, sign approved images and transfer them through authorised offline media."
+    ],
+    "airgapped_mitigation": [
+      "Allowlist trusted communication endpoints and restrict unnecessary traffic between OT network zones.",
+      "Monitor affected applications for unexpected connection failures and abnormal process behaviour."
+    ]
+  },
+  {
+    "cve_id": "CVE-2024-4741",
+    "package": "libcrypto3",
+    "installed_version": "3.1.4-r6",
+    "fixed_version": "3.1.6-r0",
+    "affected_assets": [
+      "plc-gateway"
+    ],
+    "operational_impact": "A vulnerability in libcrypto3 affects the PLC gateway through its apk-tools dependency. Exploitation could compromise security-related processing and undermine the reliability of the control bridge.",
+    "offline_upgrade_steps": [
+      "Pin libcrypto3 to 3.1.6-r0 and rebuild the gateway image on an isolated staging host.",
+      "Test cryptographic operations, package dependencies and PLC communications before approving deployment.",
+      "Verify SHA-256 checksums, sign the image and transfer it using authorised offline media."
+    ],
+    "airgapped_mitigation": [
+      "Restrict administrative access to the PLC gateway using approved management workstations.",
+      "Monitor authentication events, gateway logs and unexpected changes to security-related processes."
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-11824",
+    "package": "sqlite-libs",
+    "installed_version": "3.41.2-r3",
+    "fixed_version": "NO_FIX_AVAILABLE",
+    "affected_assets": [
+      "plc-gateway",
+      "ts-historian"
+    ],
+    "operational_impact": "A vulnerability in sqlite-libs affects the PLC gateway and process historian through dependent applications. Exploitation could disrupt local data processing and compromise the availability of operational records.",
+    "offline_upgrade_steps": [
+      "No upstream fix exists yet; monitor vendor advisories and obtain a verified patched release when available.",
+      "Test database-dependent applications on an isolated staging host using representative factory data.",
+      "Verify checksums, sign approved images and transfer them through authorised offline media."
+    ],
+    "airgapped_mitigation": [
+      "Restrict access to database files and associated application services using least-privilege permissions.",
+      "Maintain verified offline backups and monitor database integrity and application errors."
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-27135",
+    "package": "nghttp2-libs",
+    "installed_version": "1.57.0-r0",
+    "fixed_version": "NO_FIX_AVAILABLE",
+    "affected_assets": [
+      "plc-gateway",
+      "ts-historian",
+      "shopfloor-hmi"
+    ],
+    "operational_impact": "A vulnerability in nghttp2-libs affects the PLC gateway, historian and HMI through libcurl dependencies. Exploitation could disrupt application communications and reduce the availability of operational monitoring.",
+    "offline_upgrade_steps": [
+      "No upstream fix exists yet; track vendor advisories and obtain a verified security update when released.",
+      "Rebuild affected images on an isolated staging host and test HTTP/2-dependent application functionality.",
+      "Verify cryptographic checksums, sign approved images and transfer them through authorised offline media."
+    ],
+    "airgapped_mitigation": [
+      "Restrict affected application communications to explicitly approved OT endpoints and ports.",
+      "Monitor network traffic and application logs for unexpected connection behaviour or service failures."
+    ]
+  },
+  {
+    "cve_id": "CVE-2024-4741",
+    "package": "libssl3",
+    "installed_version": "3.1.4-r6",
+    "fixed_version": "3.1.6-r0",
+    "affected_assets": [
+      "plc-gateway"
+    ],
+    "operational_impact": "A vulnerability in libssl3 affects the PLC gateway through its apk-tools dependency. Exploitation could undermine secure communications and compromise the reliability of the factory control bridge.",
+    "offline_upgrade_steps": [
+      "Pin libssl3 to 3.1.6-r0 and rebuild the gateway image on an isolated staging host.",
+      "Test TLS functionality, dependent applications and PLC communications before approving deployment.",
+      "Verify SHA-256 checksums, sign the approved image and transfer it through authorised offline media."
+    ],
+    "airgapped_mitigation": [
+      "Restrict gateway administrative access to authorised management workstations.",
+      "Monitor authentication events, certificate validation failures and unexpected changes to gateway services."
+    ]
+  },
+  {
+    "cve_id": "CVE-2024-45491",
+    "package": "libexpat",
+    "installed_version": "2.6.2-r0",
+    "fixed_version": "2.6.3-r0",
+    "affected_assets": [
+      "plc-gateway"
+    ],
+    "operational_impact": "A vulnerability in libexpat affects the PLC gateway through its git dependency. Exploitation could disrupt XML processing and compromise applications supporting factory control communications.",
+    "offline_upgrade_steps": [
+      "Pin libexpat to 2.6.3-r0 and rebuild the gateway image on an isolated staging host.",
+      "Test XML-dependent applications, package dependencies and PLC communications before deployment.",
+      "Verify SHA-256 checksums, sign the approved image and transfer it using authorised offline media."
+    ],
+    "airgapped_mitigation": [
+      "Restrict access to applications that process externally supplied or untrusted XML data.",
+      "Monitor gateway logs for unexpected application failures and abnormal XML processing activity."
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-40200",
+    "package": "musl-utils",
+    "installed_version": "1.2.4-r1",
+    "fixed_version": "NO_FIX_AVAILABLE",
+    "affected_assets": [
+      "plc-gateway",
+      "shopfloor-hmi"
+    ],
+    "operational_impact": "A vulnerability in musl-utils affects the PLC gateway and shop-floor HMI through libc-utils. Exploitation could disrupt gateway utilities and reduce the availability of operational monitoring.",
+    "offline_upgrade_steps": [
+      "No upstream fix exists yet; track vendor advisories and obtain a verified patched package when released.",
+      "Evaluate dependent utilities and rebuild affected images on an isolated staging host.",
+      "Verify checksums, sign approved images and transfer them through authorised offline media."
+    ],
+    "airgapped_mitigation": [
+      "Restrict privileged access to gateway utilities and allow only authorised administrative accounts.",
+      "Monitor gateway processes and HMI services for unexpected failures or changes."
+    ]
+  },
+  {
+    "cve_id": "CVE-2024-4741",
+    "package": "openssl",
+    "installed_version": "3.1.4-r6",
+    "fixed_version": "3.1.6-r0",
+    "affected_assets": [
+      "plc-gateway"
+    ],
+    "operational_impact": "A vulnerability in openssl directly affects the PLC gateway. Exploitation could compromise cryptographic operations and undermine the security and reliability of control communications.",
+    "offline_upgrade_steps": [
+      "Pin openssl to 3.1.6-r0 and rebuild the gateway image on an isolated staging host.",
+      "Test certificate handling, cryptographic operations and dependent control applications before deployment.",
+      "Verify SHA-256 checksums, sign the approved image and transfer it through authorised offline media."
+    ],
+    "airgapped_mitigation": [
+      "Restrict administrative access and protect cryptographic configuration files using least-privilege permissions.",
+      "Monitor certificate validation failures, authentication events and unexpected gateway behaviour."
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-111497",
+    "package": "node",
+    "installed_version": "16.20.2",
+    "fixed_version": "11.0.0",
+    "affected_assets": [
+      "plc-gateway"
+    ],
+    "operational_impact": "A vulnerability associated with the installed Node.js package affects the PLC gateway. Exploitation could disrupt gateway applications and interfere with communications supporting factory control operations.",
+    "offline_upgrade_steps": [
+      "Validate the supplied fixed version 11.0.0 against the vendor advisory and package compatibility requirements.",
+      "Rebuild the gateway image on an isolated staging host and test all Node.js-dependent applications.",
+      "Verify SHA-256 checksums, sign the approved image and transfer it through authorised offline media."
+    ],
+    "airgapped_mitigation": [
+      "Restrict Node.js application permissions and isolate the gateway from unnecessary OT network services.",
+      "Monitor application processes and gateway logs for unexpected crashes or abnormal execution."
+    ]
+  },
+  {
+    "cve_id": "CVE-2025-4517",
+    "package": "python3",
+    "installed_version": "3.11.8-r0",
+    "fixed_version": "NO_FIX_AVAILABLE",
+    "affected_assets": [
+      "plc-gateway"
+    ],
+    "operational_impact": "A vulnerability in python3 affects the PLC gateway through its devtools dependency. Exploitation could disrupt Python-based gateway utilities and potentially interfere with control-system operations.",
+    "offline_upgrade_steps": [
+      "No upstream fix exists yet; track vendor advisories and obtain a verified patched Python release when available.",
+      "Test Python-dependent gateway applications on an isolated staging host using representative factory workloads.",
+      "Verify checksums, sign approved images and transfer them through authorised offline media."
+    ],
+    "airgapped_mitigation": [
+      "Restrict execution of unauthorised Python scripts and limit access to development utilities.",
+      "Monitor Python processes, gateway logs and unexpected changes to application files."
+    ]
+  },
+  {
+    "cve_id": "GHSA-fjxv-7rqg-78g4",
+    "package": "form-data",
+    "installed_version": "4.0.0",
+    "fixed_version": "4.0.4",
+    "affected_assets": [
+      "plc-gateway"
+    ],
+    "operational_impact": "A vulnerability in form-data affects the PLC gateway directly. Exploitation could compromise Node.js application processing and disrupt services supporting factory control communications.",
+    "offline_upgrade_steps": [
+      "Pin form-data to 4.0.4 in the staging package manifest and rebuild the application image on an isolated host.",
+      "Run dependency checks and test form-data handling and PLC gateway application functionality.",
+      "Verify SHA-256 checksums, sign the approved image and transfer it through authorised offline media."
+    ],
+    "airgapped_mitigation": [
+      "Restrict access to applications accepting form submissions or processing uploaded data.",
+      "Monitor application logs for unexpected errors, abnormal requests and unauthorised process execution."
+    ]
+  }
+]

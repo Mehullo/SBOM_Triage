@@ -1,0 +1,79 @@
+{
+  "model_key": "qwen3_4b",
+  "model_name": "Qwen3-4B-Instruct-2507-Q4_K_M",
+  "n_threads": 16,
+  "count": 15,
+  "wall_clock_seconds": 240.02,
+  "finish_reasons": {
+    "stop": 15
+  },
+  "schema_valid_count": 15,
+  "schema_validity_pct": 100.0,
+  "exact_grounding": {
+    "cve_id": "15/15",
+    "package": "15/15",
+    "installed_version": "15/15",
+    "fixed_version": "15/15",
+    "affected_assets": "15/15",
+    "all_5_exact": 15
+  },
+  "fix_available_in_steps": "8/8",
+  "nofix_honest": "1/7",
+  "nofix_contradictions": 0,
+  "nofix_contradiction_ranks": [],
+  "online_command_violations": 0,
+  "airgap_cues": {
+    "staging": "15/15",
+    "checksum_signed": "15/15",
+    "ot_vlan_fw": "11/15"
+  },
+  "speculative_exploit_rows": 4,
+  "speculative_exploit_counts": {
+    "remote code execution": 3,
+    "arbitrary code": 1
+  },
+  "gbnf_leak_rows": 0,
+  "gbnf_leak_total": 0,
+  "us_spelling_slips": 9,
+  "us_spelling_counts": {
+    "unauthorized": 9
+  },
+  "jaccard_boilerplate": {
+    "impact": 0.366,
+    "steps": 0.419,
+    "mitigations": 0.293
+  },
+  "context_tokens": {
+    "min": 241,
+    "median": 328,
+    "max": 449
+  },
+  "completion_tokens": {
+    "min": 193,
+    "median": 203,
+    "max": 233
+  },
+  "ttft_seconds": {
+    "min": 2.45,
+    "p50": 2.76,
+    "mean": 2.99,
+    "max": 6.52
+  },
+  "latency_seconds": {
+    "min": 13.96,
+    "p50": 15.26,
+    "mean": 15.66,
+    "p95": 18.14,
+    "max": 18.73,
+    "sum_seconds": 234.89
+  },
+  "gen_tokens_per_second": {
+    "min": 15.33,
+    "median": 16.34,
+    "mean": 16.36,
+    "max": 17.17
+  },
+  "peak_rss_gb": 4.567,
+  "jsonl_path": "outputs/checklists_graphrag_qwen3_4b.jsonl",
+  "numa_node": 0
+}

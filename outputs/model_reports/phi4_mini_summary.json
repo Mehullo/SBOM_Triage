@@ -1,0 +1,76 @@
+{
+  "model_key": "phi4_mini",
+  "model_name": "Phi-4-Mini-Instruct-Q4_K_M",
+  "n_threads": 16,
+  "count": 15,
+  "wall_clock_seconds": 250.02,
+  "finish_reasons": {
+    "stop": 15
+  },
+  "schema_valid_count": 15,
+  "schema_validity_pct": 100.0,
+  "exact_grounding": {
+    "cve_id": "15/15",
+    "package": "15/15",
+    "installed_version": "15/15",
+    "fixed_version": "15/15",
+    "affected_assets": "15/15",
+    "all_5_exact": 15
+  },
+  "fix_available_in_steps": "8/8",
+  "nofix_honest": "0/7",
+  "nofix_contradictions": 0,
+  "nofix_contradiction_ranks": [],
+  "online_command_violations": 0,
+  "airgap_cues": {
+    "staging": "13/15",
+    "checksum_signed": "15/15",
+    "ot_vlan_fw": "14/15"
+  },
+  "speculative_exploit_rows": 0,
+  "speculative_exploit_counts": {},
+  "gbnf_leak_rows": 0,
+  "gbnf_leak_total": 0,
+  "us_spelling_slips": 14,
+  "us_spelling_counts": {
+    "unauthorized": 14
+  },
+  "jaccard_boilerplate": {
+    "impact": 0.398,
+    "steps": 0.28,
+    "mitigations": 0.269
+  },
+  "context_tokens": {
+    "min": 228,
+    "median": 318,
+    "max": 432
+  },
+  "completion_tokens": {
+    "min": 156,
+    "median": 196,
+    "max": 285
+  },
+  "ttft_seconds": {
+    "min": 1.8,
+    "p50": 1.99,
+    "mean": 2.16,
+    "max": 4.76
+  },
+  "latency_seconds": {
+    "min": 12.45,
+    "p50": 15.01,
+    "mean": 16.31,
+    "p95": 21.08,
+    "max": 21.53,
+    "sum_seconds": 244.66
+  },
+  "gen_tokens_per_second": {
+    "min": 13.64,
+    "median": 14.89,
+    "mean": 14.78,
+    "max": 15.29
+  },
+  "peak_rss_gb": 4.089,
+  "jsonl_path": "outputs/checklists_graphrag_phi4_mini.jsonl",
+  "numa_node": 0
+}

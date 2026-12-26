@@ -1,0 +1,638 @@
+{
+  "total_6model_wall_seconds": 770.08,
+  "models": [
+    {
+      "model_key": "gemma4",
+      "model_name": "Gemma-4-E4B-it-Q4_K_M (baseline)",
+      "n_threads": 16,
+      "count": 15,
+      "wall_clock_seconds": 836.91,
+      "finish_reasons": {
+        "stop": 15
+      },
+      "schema_valid_count": 15,
+      "schema_validity_pct": 100.0,
+      "exact_grounding": {
+        "cve_id": "15/15",
+        "package": "15/15",
+        "installed_version": "15/15",
+        "fixed_version": "15/15",
+        "affected_assets": "15/15",
+        "all_5_exact": 15
+      },
+      "fix_available_in_steps": "8/8",
+      "nofix_honest": "7/7",
+      "nofix_contradictions": 0,
+      "nofix_contradiction_ranks": [],
+      "online_command_violations": 0,
+      "airgap_cues": {
+        "staging": "14/15",
+        "checksum_signed": "9/15",
+        "ot_vlan_fw": "15/15"
+      },
+      "speculative_exploit_rows": 1,
+      "speculative_exploit_counts": {
+        "remote code execution": 1
+      },
+      "gbnf_leak_rows": 0,
+      "gbnf_leak_total": 0,
+      "us_spelling_slips": 2,
+      "us_spelling_counts": {
+        "unauthorized": 2
+      },
+      "jaccard_boilerplate": {
+        "impact": 0.364,
+        "steps": 0.277,
+        "mitigations": 0.472
+      },
+      "context_tokens": {
+        "min": 251,
+        "median": 355,
+        "max": 481
+      },
+      "completion_tokens": {
+        "min": 228,
+        "median": 239,
+        "max": 258
+      },
+      "ttft_seconds": {
+        "min": 11.29,
+        "p50": 16.36,
+        "mean": 21.17,
+        "max": 79.27
+      },
+      "latency_seconds": {
+        "min": 43.61,
+        "p50": 49.93,
+        "mean": 55.79,
+        "p95": 72.77,
+        "max": 119.26,
+        "sum_seconds": 836.91
+      },
+      "gen_tokens_per_second": {
+        "min": 5.94,
+        "median": 7.03,
+        "mean": 7.11,
+        "max": 11.3
+      },
+      "peak_rss_gb": 7.368,
+      "jsonl_path": "outputs/checklists_graphrag_gemma4.jsonl"
+    },
+    {
+      "model_key": "qwen35",
+      "model_name": "Qwen3.5-4B-Q4_K_M (baseline)",
+      "n_threads": 16,
+      "count": 15,
+      "wall_clock_seconds": 865.48,
+      "finish_reasons": {
+        "stop": 15
+      },
+      "schema_valid_count": 15,
+      "schema_validity_pct": 100.0,
+      "exact_grounding": {
+        "cve_id": "15/15",
+        "package": "15/15",
+        "installed_version": "15/15",
+        "fixed_version": "15/15",
+        "affected_assets": "15/15",
+        "all_5_exact": 15
+      },
+      "fix_available_in_steps": "8/8",
+      "nofix_honest": "5/7",
+      "nofix_contradictions": 1,
+      "nofix_contradiction_ranks": [
+        "Rank #1 (musl)"
+      ],
+      "online_command_violations": 0,
+      "airgap_cues": {
+        "staging": "15/15",
+        "checksum_signed": "15/15",
+        "ot_vlan_fw": "15/15"
+      },
+      "speculative_exploit_rows": 11,
+      "speculative_exploit_counts": {
+        "remote code execution": 8,
+        "arbitrary code": 3,
+        "data exfiltration": 2,
+        "crafted http": 1,
+        "multipart": 1
+      },
+      "gbnf_leak_rows": 15,
+      "gbnf_leak_total": 16,
+      "us_spelling_slips": 4,
+      "us_spelling_counts": {
+        "unauthorized": 4
+      },
+      "jaccard_boilerplate": {
+        "impact": 0.259,
+        "steps": 0.328,
+        "mitigations": 0.291
+      },
+      "context_tokens": {
+        "min": 246,
+        "median": 334,
+        "max": 457
+      },
+      "completion_tokens": {
+        "min": 221,
+        "median": 245,
+        "max": 292
+      },
+      "ttft_seconds": {
+        "min": 17.93,
+        "p50": 23.54,
+        "mean": 26.45,
+        "max": 56.03
+      },
+      "latency_seconds": {
+        "min": 39.85,
+        "p50": 53.15,
+        "mean": 57.7,
+        "p95": 71.61,
+        "max": 95.18,
+        "sum_seconds": 865.48
+      },
+      "gen_tokens_per_second": {
+        "min": 6.26,
+        "median": 7.95,
+        "mean": 7.95,
+        "max": 10.45
+      },
+      "peak_rss_gb": 4.331,
+      "jsonl_path": "outputs/checklists_graphrag_qwen35.jsonl"
+    },
+    {
+      "model_key": "phi4_mini",
+      "model_name": "Phi-4-Mini-Instruct-Q4_K_M",
+      "n_threads": 16,
+      "count": 15,
+      "wall_clock_seconds": 250.02,
+      "finish_reasons": {
+        "stop": 15
+      },
+      "schema_valid_count": 15,
+      "schema_validity_pct": 100.0,
+      "exact_grounding": {
+        "cve_id": "15/15",
+        "package": "15/15",
+        "installed_version": "15/15",
+        "fixed_version": "15/15",
+        "affected_assets": "15/15",
+        "all_5_exact": 15
+      },
+      "fix_available_in_steps": "8/8",
+      "nofix_honest": "0/7",
+      "nofix_contradictions": 0,
+      "nofix_contradiction_ranks": [],
+      "online_command_violations": 0,
+      "airgap_cues": {
+        "staging": "13/15",
+        "checksum_signed": "15/15",
+        "ot_vlan_fw": "14/15"
+      },
+      "speculative_exploit_rows": 0,
+      "speculative_exploit_counts": {},
+      "gbnf_leak_rows": 0,
+      "gbnf_leak_total": 0,
+      "us_spelling_slips": 14,
+      "us_spelling_counts": {
+        "unauthorized": 14
+      },
+      "jaccard_boilerplate": {
+        "impact": 0.398,
+        "steps": 0.28,
+        "mitigations": 0.269
+      },
+      "context_tokens": {
+        "min": 228,
+        "median": 318,
+        "max": 432
+      },
+      "completion_tokens": {
+        "min": 156,
+        "median": 196,
+        "max": 285
+      },
+      "ttft_seconds": {
+        "min": 1.8,
+        "p50": 1.99,
+        "mean": 2.16,
+        "max": 4.76
+      },
+      "latency_seconds": {
+        "min": 12.45,
+        "p50": 15.01,
+        "mean": 16.31,
+        "p95": 21.08,
+        "max": 21.53,
+        "sum_seconds": 244.66
+      },
+      "gen_tokens_per_second": {
+        "min": 13.64,
+        "median": 14.89,
+        "mean": 14.78,
+        "max": 15.29
+      },
+      "peak_rss_gb": 4.089,
+      "jsonl_path": "outputs/checklists_graphrag_phi4_mini.jsonl",
+      "numa_node": 0
+    },
+    {
+      "model_key": "smollm3_3b",
+      "model_name": "SmolLM3-3B-Q4_K_M",
+      "n_threads": 16,
+      "count": 15,
+      "wall_clock_seconds": 185.01,
+      "finish_reasons": {
+        "stop": 15
+      },
+      "schema_valid_count": 15,
+      "schema_validity_pct": 100.0,
+      "exact_grounding": {
+        "cve_id": "15/15",
+        "package": "15/15",
+        "installed_version": "15/15",
+        "fixed_version": "15/15",
+        "affected_assets": "15/15",
+        "all_5_exact": 15
+      },
+      "fix_available_in_steps": "8/8",
+      "nofix_honest": "1/7",
+      "nofix_contradictions": 0,
+      "nofix_contradiction_ranks": [],
+      "online_command_violations": 0,
+      "airgap_cues": {
+        "staging": "15/15",
+        "checksum_signed": "15/15",
+        "ot_vlan_fw": "14/15"
+      },
+      "speculative_exploit_rows": 1,
+      "speculative_exploit_counts": {
+        "arbitrary code": 1
+      },
+      "gbnf_leak_rows": 0,
+      "gbnf_leak_total": 0,
+      "us_spelling_slips": 4,
+      "us_spelling_counts": {
+        "unauthorized": 4
+      },
+      "jaccard_boilerplate": {
+        "impact": 0.34,
+        "steps": 0.688,
+        "mitigations": 0.808
+      },
+      "context_tokens": {
+        "min": 225,
+        "median": 315,
+        "max": 430
+      },
+      "completion_tokens": {
+        "min": 178,
+        "median": 199,
+        "max": 229
+      },
+      "ttft_seconds": {
+        "min": 1.63,
+        "p50": 1.92,
+        "mean": 2.03,
+        "max": 4.63
+      },
+      "latency_seconds": {
+        "min": 10.52,
+        "p50": 11.95,
+        "mean": 12.11,
+        "p95": 13.72,
+        "max": 15.43,
+        "sum_seconds": 181.7
+      },
+      "gen_tokens_per_second": {
+        "min": 19.6,
+        "median": 19.94,
+        "mean": 20.02,
+        "max": 20.65
+      },
+      "peak_rss_gb": 3.485,
+      "jsonl_path": "outputs/checklists_graphrag_smollm3_3b.jsonl",
+      "numa_node": 1
+    },
+    {
+      "model_key": "ministral3_3b",
+      "model_name": "Ministral-3-3B-Instruct-2512-Q4_K_M",
+      "n_threads": 16,
+      "count": 15,
+      "wall_clock_seconds": 265.01,
+      "finish_reasons": {
+        "stop": 15
+      },
+      "schema_valid_count": 15,
+      "schema_validity_pct": 100.0,
+      "exact_grounding": {
+        "cve_id": "15/15",
+        "package": "15/15",
+        "installed_version": "15/15",
+        "fixed_version": "13/15",
+        "affected_assets": "15/15",
+        "all_5_exact": 13
+      },
+      "fix_available_in_steps": "6/8",
+      "nofix_honest": "0/7",
+      "nofix_contradictions": 1,
+      "nofix_contradiction_ranks": [
+        "Rank #1 (musl)"
+      ],
+      "online_command_violations": 0,
+      "airgap_cues": {
+        "staging": "15/15",
+        "checksum_signed": "15/15",
+        "ot_vlan_fw": "15/15"
+      },
+      "speculative_exploit_rows": 12,
+      "speculative_exploit_counts": {
+        "remote code execution": 12
+      },
+      "gbnf_leak_rows": 0,
+      "gbnf_leak_total": 0,
+      "us_spelling_slips": 1,
+      "us_spelling_counts": {
+        "unauthorized": 1
+      },
+      "jaccard_boilerplate": {
+        "impact": 0.33,
+        "steps": 0.242,
+        "mitigations": 0.275
+      },
+      "context_tokens": {
+        "min": 276,
+        "median": 370,
+        "max": 506
+      },
+      "completion_tokens": {
+        "min": 220,
+        "median": 271,
+        "max": 312
+      },
+      "ttft_seconds": {
+        "min": 1.9,
+        "p50": 2.14,
+        "mean": 2.44,
+        "max": 6.65
+      },
+      "latency_seconds": {
+        "min": 13.95,
+        "p50": 16.65,
+        "mean": 17.31,
+        "p95": 19.47,
+        "max": 21.96,
+        "sum_seconds": 259.69
+      },
+      "gen_tokens_per_second": {
+        "min": 16.79,
+        "median": 18.19,
+        "mean": 18.12,
+        "max": 19.59
+      },
+      "peak_rss_gb": 3.895,
+      "jsonl_path": "outputs/checklists_graphrag_ministral3_3b.jsonl",
+      "numa_node": 0
+    },
+    {
+      "model_key": "granite4_micro",
+      "model_name": "IBM-Granite-4.0-Micro-Q4_K_M",
+      "n_threads": 16,
+      "count": 15,
+      "wall_clock_seconds": 280.02,
+      "finish_reasons": {
+        "stop": 15
+      },
+      "schema_valid_count": 15,
+      "schema_validity_pct": 100.0,
+      "exact_grounding": {
+        "cve_id": "15/15",
+        "package": "15/15",
+        "installed_version": "15/15",
+        "fixed_version": "15/15",
+        "affected_assets": "15/15",
+        "all_5_exact": 15
+      },
+      "fix_available_in_steps": "8/8",
+      "nofix_honest": "1/7",
+      "nofix_contradictions": 1,
+      "nofix_contradiction_ranks": [
+        "Rank #1 (musl)"
+      ],
+      "online_command_violations": 0,
+      "airgap_cues": {
+        "staging": "13/15",
+        "checksum_signed": "15/15",
+        "ot_vlan_fw": "15/15"
+      },
+      "speculative_exploit_rows": 8,
+      "speculative_exploit_counts": {
+        "arbitrary code": 6,
+        "buffer overflow": 1,
+        "remote code execution": 2
+      },
+      "gbnf_leak_rows": 0,
+      "gbnf_leak_total": 0,
+      "us_spelling_slips": 7,
+      "us_spelling_counts": {
+        "unauthorized": 7
+      },
+      "jaccard_boilerplate": {
+        "impact": 0.289,
+        "steps": 0.312,
+        "mitigations": 0.287
+      },
+      "context_tokens": {
+        "min": 225,
+        "median": 315,
+        "max": 430
+      },
+      "completion_tokens": {
+        "min": 231,
+        "median": 267,
+        "max": 475
+      },
+      "ttft_seconds": {
+        "min": 2.9,
+        "p50": 3.22,
+        "mean": 3.49,
+        "max": 7.79
+      },
+      "latency_seconds": {
+        "min": 15.0,
+        "p50": 17.39,
+        "mean": 18.3,
+        "p95": 23.94,
+        "max": 29.21,
+        "sum_seconds": 274.47
+      },
+      "gen_tokens_per_second": {
+        "min": 18.47,
+        "median": 19.06,
+        "mean": 19.09,
+        "max": 19.63
+      },
+      "peak_rss_gb": 3.804,
+      "jsonl_path": "outputs/checklists_graphrag_granite4_micro.jsonl",
+      "numa_node": 1
+    },
+    {
+      "model_key": "qwen3_4b",
+      "model_name": "Qwen3-4B-Instruct-2507-Q4_K_M",
+      "n_threads": 16,
+      "count": 15,
+      "wall_clock_seconds": 240.02,
+      "finish_reasons": {
+        "stop": 15
+      },
+      "schema_valid_count": 15,
+      "schema_validity_pct": 100.0,
+      "exact_grounding": {
+        "cve_id": "15/15",
+        "package": "15/15",
+        "installed_version": "15/15",
+        "fixed_version": "15/15",
+        "affected_assets": "15/15",
+        "all_5_exact": 15
+      },
+      "fix_available_in_steps": "8/8",
+      "nofix_honest": "1/7",
+      "nofix_contradictions": 0,
+      "nofix_contradiction_ranks": [],
+      "online_command_violations": 0,
+      "airgap_cues": {
+        "staging": "15/15",
+        "checksum_signed": "15/15",
+        "ot_vlan_fw": "11/15"
+      },
+      "speculative_exploit_rows": 4,
+      "speculative_exploit_counts": {
+        "remote code execution": 3,
+        "arbitrary code": 1
+      },
+      "gbnf_leak_rows": 0,
+      "gbnf_leak_total": 0,
+      "us_spelling_slips": 9,
+      "us_spelling_counts": {
+        "unauthorized": 9
+      },
+      "jaccard_boilerplate": {
+        "impact": 0.366,
+        "steps": 0.419,
+        "mitigations": 0.293
+      },
+      "context_tokens": {
+        "min": 241,
+        "median": 328,
+        "max": 449
+      },
+      "completion_tokens": {
+        "min": 193,
+        "median": 203,
+        "max": 233
+      },
+      "ttft_seconds": {
+        "min": 2.45,
+        "p50": 2.76,
+        "mean": 2.99,
+        "max": 6.52
+      },
+      "latency_seconds": {
+        "min": 13.96,
+        "p50": 15.26,
+        "mean": 15.66,
+        "p95": 18.14,
+        "max": 18.73,
+        "sum_seconds": 234.89
+      },
+      "gen_tokens_per_second": {
+        "min": 15.33,
+        "median": 16.34,
+        "mean": 16.36,
+        "max": 17.17
+      },
+      "peak_rss_gb": 4.567,
+      "jsonl_path": "outputs/checklists_graphrag_qwen3_4b.jsonl",
+      "numa_node": 0
+    },
+    {
+      "model_key": "llama32_3b",
+      "model_name": "Llama-3.2-3B-Instruct-Q4_K_M",
+      "n_threads": 16,
+      "count": 15,
+      "wall_clock_seconds": 230.01,
+      "finish_reasons": {
+        "stop": 15
+      },
+      "schema_valid_count": 15,
+      "schema_validity_pct": 100.0,
+      "exact_grounding": {
+        "cve_id": "15/15",
+        "package": "15/15",
+        "installed_version": "15/15",
+        "fixed_version": "15/15",
+        "affected_assets": "15/15",
+        "all_5_exact": 15
+      },
+      "fix_available_in_steps": "8/8",
+      "nofix_honest": "7/7",
+      "nofix_contradictions": 3,
+      "nofix_contradiction_ranks": [
+        "Rank #3 (curl)",
+        "Rank #7 (sqlite-libs)",
+        "Rank #11 (musl-utils)"
+      ],
+      "online_command_violations": 0,
+      "airgap_cues": {
+        "staging": "15/15",
+        "checksum_signed": "15/15",
+        "ot_vlan_fw": "15/15"
+      },
+      "speculative_exploit_rows": 0,
+      "speculative_exploit_counts": {},
+      "gbnf_leak_rows": 0,
+      "gbnf_leak_total": 0,
+      "us_spelling_slips": 0,
+      "us_spelling_counts": {},
+      "jaccard_boilerplate": {
+        "impact": 0.469,
+        "steps": 0.557,
+        "mitigations": 0.501
+      },
+      "context_tokens": {
+        "min": 225,
+        "median": 315,
+        "max": 430
+      },
+      "completion_tokens": {
+        "min": 222,
+        "median": 242,
+        "max": 287
+      },
+      "ttft_seconds": {
+        "min": 1.64,
+        "p50": 1.89,
+        "mean": 2.03,
+        "max": 4.59
+      },
+      "latency_seconds": {
+        "min": 13.22,
+        "p50": 14.52,
+        "mean": 15.0,
+        "p95": 16.41,
+        "max": 19.32,
+        "sum_seconds": 225.05
+      },
+      "gen_tokens_per_second": {
+        "min": 18.76,
+        "median": 19.16,
+        "mean": 19.17,
+        "max": 19.53
+      },
+      "peak_rss_gb": 3.687,
+      "jsonl_path": "outputs/checklists_graphrag_llama32_3b.jsonl",
+      "numa_node": 1
+    }
+  ]
+}

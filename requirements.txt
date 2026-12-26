@@ -1,13 +1,13 @@
-# Core Pipeline Dependencies (EdgeSBOM-Triage)
+# Core Pipeline Dependencies (EdgeSBOM-Triage v1.0 Vertical Slice)
 networkx>=3.2
 pydantic>=2.7
-requests>=2.31
-python-dotenv>=1.0
-packaging>=24.0
+psutil>=5.9
+pytest>=8.0
 numpy>=1.26
 matplotlib>=3.8
-tqdm>=4.66
+requests>=2.31
+python-dotenv>=1.0
+websocket-client>=1.7
 
-# Note: Install llama-cpp-python separately on DGX inside .venv (with CUDA or CPU flags):
-#   CMAKE_ARGS="-DGGML_CUDA=on" pip install llama-cpp-python
-#   huggingface-hub>=0.23
+# Note: Install prebuilt CPU llama-cpp-python wheel separately inside .venv in Step 3:
+#   pip install llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu

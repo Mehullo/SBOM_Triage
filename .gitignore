@@ -1,10 +1,12 @@
 # Secrets & Environment
 .env
+AGENTS.md
 .venv/
 venv/
 __pycache__/
 *.py[cod]
 *$py.class
+.pytest_cache/
 
 # Heavy ML Models & Caches (never commit to GitHub)
 .cache/
@@ -12,15 +14,9 @@ __pycache__/
 *.bin
 *.safetensors
 
-# Offline Vulnerability Databases & Raw Dumps (>50MB)
-data/vuln_db/*.db
-data/vuln_db/*.sqlite*
-data/vuln_db/*.zip
-data/vuln_db/*.gz
-data/vuln_db/*.csv
-data/vuln_db/raw/
-
-# Runtime Logs & Binaries
+# Large Generated Snapshots (>50MB) & Raw Logs
+data/sboms/*.cdx.json
+data/vulns/*.grype.json
 logs/
 bin/
 *.log

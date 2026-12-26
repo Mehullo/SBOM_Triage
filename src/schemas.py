@@ -1,8 +1,9 @@
-"""Pydantic v2 schemas for EdgeSBOM-Triage.
+"""Pydantic v2 schemas for EdgeSBOM-Triage (Strengths-First Vertical Slice).
 
-Provides strict JSON-schema enforcement for air-gapped llama.cpp SLM checklist
-generation (`RemediationChecklist`) as well as typed contracts for GraphRAG
-2-hop subgraph serialization and deterministic hallucination auditing.
+Defines the strict `RemediationChecklist` output schema fed into
+`llama-cpp-python` JSON grammar enforcement, plus typed records for 2-hop
+Graph-Retrieval-Augmented Generation (GraphRAG) subgraph context and
+deterministic hallucination verification.
 """
 
 from __future__ import annotations
@@ -12,11 +13,11 @@ from pydantic import BaseModel, Field
 
 
 class RemediationChecklist(BaseModel):
-    """Strict output schema enforced via llama-cpp-python JSON grammar."""
+    """Strict flat output schema enforced via llama-cpp-python GBNF grammar."""
 
     cve_id: str = Field(
         ...,
-        description="Exact CVE or OSV vulnerability identifier from the input subgraph (e.g. CVE-2023-38545).",
+        description="Exact Common Vulnerabilities and Exposures (CVE) or advisory ID from the input subgraph.",
     )
     package: str = Field(
         ...,
@@ -24,39 +25,38 @@ class RemediationChecklist(BaseModel):
     )
     installed_version: str = Field(
         ...,
-        description="Exact currently installed package version observed in the SBOM.",
+        description="Exact currently installed package version observed in the Software Bill of Materials (SBOM).",
     )
-    target_fixed_version: str = Field(
+    fixed_version: str = Field(
         ...,
-        description="Exact patched version from the offline OSV database, or 'NO_FIX_AVAILABLE' if unpatched.",
+        description="Exact patched version from Grype ground truth, or 'NO_FIX_AVAILABLE' if unpatched.",
     )
-    affected_edge_assets: List[str] = Field(
+    affected_assets: List[str] = Field(
         ...,
         min_length=1,
-        description="Exact list of impacted shop-floor edge asset_ids reachable in the dependency graph.",
+        max_length=5,
+        description="Exact list of impacted shop-floor edge asset_ids reachable from this package.",
     )
-    priority_tier: Literal["CRITICAL", "HIGH", "MEDIUM", "LOW"] = Field(
+    operational_impact: str = Field(
         ...,
-        description="Operational triage priority reflecting cyber-physical propagated risk.",
-    )
-    plain_english_risk: str = Field(
-        ...,
-        description="Concise 2-3 sentence explanation for a shop-floor OT engineer describing physical impact.",
+        description="Short 2-3 sentence plain-English summary for a factory engineer explaining physical shop-floor risk.",
     )
     offline_upgrade_steps: List[str] = Field(
         ...,
         min_length=1,
-        description="Step-by-step air-gapped remediation commands or maintenance window actions.",
+        max_length=4,
+        description="2-4 concise air-gapped repair steps (offline staging rebuild, signed artefact transfer, verification).",
     )
-    airgapped_compensating_controls: List[str] = Field(
+    airgapped_mitigation: List[str] = Field(
         ...,
         min_length=1,
-        description="Immediate OT mitigations (VLAN isolation, firewall rules, read-only mode) if patching must wait for a maintenance window.",
+        max_length=4,
+        description="2-4 concise Operational Technology (OT) compensating controls (VLAN isolation, firewall rules, monitoring).",
     )
 
 
 class SubgraphContext(BaseModel):
-    """Deterministic 2-hop ego-graph payload serialized into the SLM prompt."""
+    """Compact 2-hop NetworkX ego-graph context (<500 tokens) for GraphRAG."""
 
     rank: int
     cve_id: str
@@ -65,31 +65,28 @@ class SubgraphContext(BaseModel):
     installed_version: str
     fixed_version: str
     cvss_score: float
-    epss_score: float
-    is_kev: bool
-    base_exploitability_score: float
     propagated_risk_score: float
     in_degree: int
-    affected_edge_assets: List[str]
+    affected_assets: List[str]
     max_physical_criticality: float
-    dependency_chains: List[str] = Field(
+    dependency_paths: List[str] = Field(
         default_factory=list,
-        description="Shortest paths from shop-floor assets to the vulnerable package.",
+        description="Top shortest dependency paths from affected edge Asset nodes to this package.",
     )
 
 
-class HallucinationAuditResult(BaseModel):
-    """Deterministic rule-based verification result for a generated checklist."""
+class GroundingAuditResult(BaseModel):
+    """Deterministic rule-based hallucination check for a generated checklist."""
 
     cve_id_expected: str
-    model_name: str
     mode: Literal["graphrag", "no_graph"]
     schema_valid: bool
     entity_grounded: bool
-    version_grounded: bool
-    asset_grounded: bool
+    fixed_version_grounded: bool
+    assets_grounded: bool
     exact_match_grounded: bool
     errors: List[str] = Field(default_factory=list)
     ttft_seconds: Optional[float] = None
     total_latency_seconds: Optional[float] = None
     tokens_per_second: Optional[float] = None
+    peak_rss_gb: Optional[float] = None

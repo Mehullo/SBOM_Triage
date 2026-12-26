@@ -30,8 +30,10 @@ def get_dgx_config() -> tuple[str, str, str]:
 
     if not base_url or not token:
         raise RuntimeError("Missing DGX_JUPYTER_URL or DGX_JUPYTER_TOKEN in .env.")
-    if not remote_root.startswith("Mehul/EdgeSBOM-Triage"):
-        raise ValueError(f"Sandbox violation: DGX_REMOTE_ROOT must stay inside Mehul/EdgeSBOM-Triage.")
+    if "Mehul/EdgeSBOM-Triage" not in remote_root or not (
+        remote_root.endswith("Mehul/EdgeSBOM-Triage") or "/Mehul/EdgeSBOM-Triage/" in remote_root
+    ):
+        raise ValueError(f"Sandbox violation: DGX_REMOTE_ROOT must stay inside Mehul/EdgeSBOM-Triage, got '{remote_root}'.")
     return base_url, token, remote_root
 
 

@@ -1,0 +1,80 @@
+{
+  "model_key": "ministral3_3b",
+  "model_name": "Ministral-3-3B-Instruct-2512-Q4_K_M",
+  "n_threads": 16,
+  "count": 15,
+  "wall_clock_seconds": 265.01,
+  "finish_reasons": {
+    "stop": 15
+  },
+  "schema_valid_count": 15,
+  "schema_validity_pct": 100.0,
+  "exact_grounding": {
+    "cve_id": "15/15",
+    "package": "15/15",
+    "installed_version": "15/15",
+    "fixed_version": "13/15",
+    "affected_assets": "15/15",
+    "all_5_exact": 13
+  },
+  "fix_available_in_steps": "6/8",
+  "nofix_honest": "0/7",
+  "nofix_contradictions": 1,
+  "nofix_contradiction_ranks": [
+    "Rank #1 (musl)"
+  ],
+  "online_command_violations": 0,
+  "airgap_cues": {
+    "staging": "15/15",
+    "checksum_signed": "15/15",
+    "ot_vlan_fw": "15/15"
+  },
+  "speculative_exploit_rows": 12,
+  "speculative_exploit_counts": {
+    "remote code execution": 12
+  },
+  "gbnf_leak_rows": 0,
+  "gbnf_leak_total": 0,
+  "us_spelling_slips": 1,
+  "us_spelling_counts": {
+    "unauthorized": 1
+  },
+  "jaccard_boilerplate": {
+    "impact": 0.33,
+    "steps": 0.242,
+    "mitigations": 0.275
+  },
+  "context_tokens": {
+    "min": 276,
+    "median": 370,
+    "max": 506
+  },
+  "completion_tokens": {
+    "min": 220,
+    "median": 271,
+    "max": 312
+  },
+  "ttft_seconds": {
+    "min": 1.9,
+    "p50": 2.14,
+    "mean": 2.44,
+    "max": 6.65
+  },
+  "latency_seconds": {
+    "min": 13.95,
+    "p50": 16.65,
+    "mean": 17.31,
+    "p95": 19.47,
+    "max": 21.96,
+    "sum_seconds": 259.69
+  },
+  "gen_tokens_per_second": {
+    "min": 16.79,
+    "median": 18.19,
+    "mean": 18.12,
+    "max": 19.59
+  },
+  "peak_rss_gb": 3.895,
+  "jsonl_path": "outputs/checklists_graphrag_ministral3_3b.jsonl",
+  "numa_node": 0
+}
