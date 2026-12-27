@@ -1,0 +1,32 @@
+{
+  "graphrag": {
+    "mode": "graphrag",
+    "count": 15,
+    "schema_valid_count": 15,
+    "exact_pass_count": 15,
+    "hallucination_rate_pct": 0.0,
+    "online_command_violation_count": 0,
+    "prose_clean_count": 15,
+    "prose_flags": {},
+    "mean_latency_seconds": 11.107,
+    "p50_latency_seconds": 10.967,
+    "p95_latency_seconds": 11.752,
+    "output_file": "/workspace/rehan1/Mehul/EdgeSBOM-Triage/outputs/checklists_qwen38_27b_graphrag.jsonl"
+  },
+  "nograph": {
+    "mode": "nograph",
+    "count": 15,
+    "schema_valid_count": 15,
+    "exact_pass_count": 0,
+    "hallucination_rate_pct": 100.0,
+    "online_command_violation_count": 0,
+    "prose_clean_count": 0,
+    "prose_flags": {
+      "stray_version_number": 15
+    },
+    "mean_latency_seconds": 10.686,
+    "p50_latency_seconds": 10.714,
+    "p95_latency_seconds": 11.319,
+    "output_file": "/workspace/rehan1/Mehul/EdgeSBOM-Triage/outputs/checklists_qwen38_27b_nograph.jsonl"
+  }
+}

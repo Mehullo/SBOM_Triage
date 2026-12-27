@@ -1,0 +1,24 @@
+{
+  "model_id": "unsloth/Qwen3.5-9B-GGUF (Q4_K_M, CPU)",
+  "mode": "graphrag",
+  "count": 15,
+  "schema_valid_count": 15,
+  "exact_pass_count": 15,
+  "online_command_violation_count": 0,
+  "prose_clean_count": 15,
+  "prose_flags": {},
+  "downgrade_flags": [
+    {
+      "rank": 13,
+      "cve_id": "CVE-2026-111497",
+      "package": "node",
+      "installed": "16.20.2",
+      "fixed": "11.0.0"
+    }
+  ],
+  "mean_latency_seconds": 72.44,
+  "p50_latency_seconds": 69.523,
+  "p95_latency_seconds": 86.191,
+  "mean_gen_tokens_per_second": 6.29,
+  "peak_rss_gb": 8.414
+}

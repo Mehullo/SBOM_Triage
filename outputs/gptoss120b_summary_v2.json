@@ -1,0 +1,27 @@
+{
+  "model_id": "openai/gpt-oss-120b",
+  "mode": "graphrag",
+  "max_tokens": 2048,
+  "concurrent_workers": 8,
+  "wall_seconds": 72.04,
+  "count": 15,
+  "schema_valid_count": 15,
+  "exact_pass_count": 15,
+  "online_command_violation_count": 0,
+  "prose_clean_count": 14,
+  "prose_flags": {
+    "stray_version_number": 1
+  },
+  "downgrade_flags": [
+    {
+      "rank": 13,
+      "cve_id": "CVE-2026-111497",
+      "package": "node",
+      "installed": "16.20.2",
+      "fixed": "11.0.0"
+    }
+  ],
+  "mean_latency_seconds": 32.252,
+  "p50_latency_seconds": 27.025,
+  "p95_latency_seconds": 44.777
+}

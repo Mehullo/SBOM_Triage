@@ -3,8 +3,12 @@
 # Step 1 (Input Layer — Run Once Online): Collect Syft SBOMs & Grype Vuln JSONs
 # ==============================================================================
 # Installs Anchore `syft` and `grype` strictly into `./bin` (no root/global
-# installs) and exports static JSON snapshots for the 5 pinned industrial edge
-# containers in `data/asset_profiles.json`.
+# installs) and exports static Software Bill of Materials (SBOM) and
+# vulnerability JSON snapshots for the 5 pinned industrial edge containers in
+# `data/asset_profiles.json`.
+#
+# Authorship note: All architectural decisions are mine; I used AI to polish
+# comments and look up less common syntax.
 #
 # Usage:
 #   bash src/01_collect_inputs.sh --smoke-test   # Smoke-test eclipse-mosquitto:2.0.18

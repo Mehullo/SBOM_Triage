@@ -473,4 +473,190 @@ def test_exact_hand_calculated_3_node_toy_graph_and_flipped_sign() -> None:
         assert row["propagated_risk_score"] == pytest.approx(flipped_r_prop, abs=1e-4)
 
 
+def test_cve_summary_extraction_truncation_and_fallback(tmp_path: Path) -> None:
+    """(n) Offline Grype descriptions are normalised to 1 sentence <=180 chars with '' fallback."""
+    import json
+
+    # 1. Helper checks: whitespace normalisation, first-sentence split, truncation, empty fallback
+    multi_sentence = {
+        "description": "Issue summary:  Buffer overflow\nin cJSON 1.7.18 via cJSON_Utils.c.\nSecond sentence ignored."
+    }
+    assert (
+        graph_risk._extract_cve_summary(multi_sentence)
+        == "Issue summary: Buffer overflow in cJSON 1.7.18 via cJSON_Utils.c."
+    )
+
+    long_desc = {"description": "A " + ("very long vulnerability explanation " * 10)}
+    truncated = graph_risk._extract_cve_summary(long_desc, max_chars=180)
+    assert len(truncated) <= 180
+    assert truncated.endswith("...")
+    assert graph_risk._extract_cve_summary({}) == ""
+
+    # 2. End-to-end attachment and ranked output check
+    G = nx.DiGraph()
+    asset_node = _add_asset(G, "plc-gateway", 1.00)
+    pkg_with = _add_pkg(G, "pkg:test/with-desc@1.0", "with-desc", "1.0")
+    pkg_none = _add_pkg(G, "pkg:test/no-desc@1.0", "no-desc", "1.0")
+    G.nodes[pkg_with]["containers"] = ["plc-gateway"]
+    G.nodes[pkg_none]["containers"] = ["plc-gateway"]
+    G.add_edge(asset_node, pkg_with, edge_type="RUNS", containers={"plc-gateway"})
+    G.add_edge(asset_node, pkg_none, edge_type="RUNS", containers={"plc-gateway"})
+
+    vuln_path = tmp_path / "vulns_desc.json"
+    vuln_path.write_text(
+        json.dumps(
+            {
+                "matches": [
+                    {
+                        "vulnerability": {
+                            "id": "CVE-2026-8001",
+                            "severity": "High",
+                            "cvss": [{"version": "3.1", "metrics": {"baseScore": 8.0}}],
+                            "fix": {"versions": ["1.0.1"]},
+                            "description": "First sentence\twith  extra spaces. Second sentence skipped.",
+                        },
+                        "artifact": {
+                            "name": "with-desc",
+                            "version": "1.0",
+                            "purl": "pkg:test/with-desc@1.0",
+                        },
+                    },
+                    {
+                        "vulnerability": {
+                            "id": "CVE-2026-8002",
+                            "severity": "High",
+                            "cvss": [{"version": "3.1", "metrics": {"baseScore": 7.5}}],
+                            "fix": {"versions": []},
+                        },
+                        "artifact": {
+                            "name": "no-desc",
+                            "version": "1.0",
+                            "purl": "pkg:test/no-desc@1.0",
+                        },
+                    },
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    graph_risk.attach_vulnerabilities(G, "plc-gateway", asset_node, vuln_path)
+    ranked = graph_risk.compute_risk_scores(G, gamma=0.85, alpha=0.15)
+    by_pkg = {r["package"]: r for r in ranked}
+    assert by_pkg["with-desc"]["cve_summary"] == "First sentence with extra spaces."
+    assert by_pkg["no-desc"]["cve_summary"] == ""
+
+
+def test_inferred_npm_path_edges_connect_nested_packages(tmp_path: Path) -> None:
+    """(o) Nested npm `node_modules/` paths infer parent -> child edges without lockfile parsing."""
+    import json
+
+    sbom_dir = tmp_path / "sboms"
+    vuln_dir = tmp_path / "vulns"
+    sbom_dir.mkdir()
+    vuln_dir.mkdir()
+
+    assets_path = tmp_path / "asset_profiles.json"
+    assets_path.write_text(
+        json.dumps(
+            {
+                "assets": [
+                    {
+                        "asset_id": "plc-gateway",
+                        "role": "PLC Gateway",
+                        "image": "example/plc:1.0",
+                        "c_phys": 1.0,
+                        "criticality_tier": "L1-L2",
+                        "sbom_filename": "plc.json",
+                        "vuln_filename": "plc_vulns.json",
+                    }
+                ],
+                "scoring_hyperparameters": {
+                    "hop_decay_gamma": 0.85,
+                    "centrality_alpha": 0.15,
+                    "vcs_lambda": 0.70,
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    (sbom_dir / "plc.json").write_text(
+        json.dumps(
+            {
+                "components": [
+                    {
+                        "bom-ref": "c1",
+                        "name": "node-red-docker",
+                        "version": "3.1.9",
+                        "purl": "pkg:npm/node-red-docker@3.1.9",
+                        "properties": [
+                            {"name": "syft:location:0:path", "value": "/usr/src/node-red/package.json"}
+                        ],
+                    },
+                    {
+                        "bom-ref": "c2",
+                        "name": "body-parser",
+                        "version": "1.20.2",
+                        "purl": "pkg:npm/body-parser@1.20.2",
+                        "properties": [
+                            {
+                                "name": "syft:location:0:path",
+                                "value": "/usr/src/node-red/node_modules/body-parser/package.json",
+                            }
+                        ],
+                    },
+                    {
+                        "bom-ref": "c3",
+                        "name": "iconv-lite",
+                        "version": "0.4.24",
+                        "purl": "pkg:npm/iconv-lite@0.4.24",
+                        "properties": [
+                            {
+                                "name": "syft:location:0:path",
+                                "value": "/usr/src/node-red/node_modules/body-parser/node_modules/iconv-lite/package.json",
+                            }
+                        ],
+                    },
+                ],
+                "dependencies": [],
+            }
+        ),
+        encoding="utf-8",
+    )
+    (vuln_dir / "plc_vulns.json").write_text(
+        json.dumps(
+            {
+                "matches": [
+                    {
+                        "vulnerability": {
+                            "id": "CVE-2026-8100",
+                            "severity": "High",
+                            "cvss": [{"version": "3.1", "metrics": {"baseScore": 8.0}}],
+                            "fix": {"versions": ["0.4.25"]},
+                        },
+                        "artifact": {
+                            "name": "iconv-lite",
+                            "version": "0.4.24",
+                            "purl": "pkg:npm/iconv-lite@0.4.24",
+                        },
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    G, _, orphan_report = graph_risk.build_cyber_physical_graph(assets_path, sbom_dir, vuln_dir)
+    assert orphan_report["plc-gateway"]["orphan_nodes"] == 0
+    assert G["pkg:npm/node-red-docker@3.1.9"]["pkg:npm/body-parser@1.20.2"]["edge_source"] == "inferred_npm_path"
+    assert G["pkg:npm/body-parser@1.20.2"]["pkg:npm/iconv-lite@0.4.24"]["edge_source"] == "inferred_npm_path"
+
+    ranked = graph_risk.compute_risk_scores(G, gamma=0.85, alpha=0.15)
+    assert len(ranked) == 1
+    assert ranked[0]["package"] == "iconv-lite"
+    assert ranked[0]["min_hop_distance"] == 3
+
+
+
 

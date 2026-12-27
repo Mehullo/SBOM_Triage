@@ -4,7 +4,7 @@ Uses the Jupyter Contents REST API (no SSH required) and strictly enforces that
 all remote writes stay confined inside `Mehul/EdgeSBOM-Triage/`.
 
 Usage:
-    python scripts/sync_to_dgx.py --file src/01_collect_sboms.sh
+    python scripts/sync_to_dgx.py --file src/01_collect_inputs.sh
     python scripts/sync_to_dgx.py --all
 """
 

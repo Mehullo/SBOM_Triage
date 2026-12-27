@@ -14,6 +14,9 @@ It supports two modes:
 
 Zero external internet calls are made by this script. Pass `--skip-llm` to
 evaluate existing JSONL files and rebuild charts completely offline.
+
+Authorship note: All architectural decisions are mine; I used AI to polish
+comments and look up less common syntax.
 """
 
 from __future__ import annotations
@@ -50,7 +53,7 @@ TOP_K_DEFAULT = 15
 DEFAULT_MODEL_PATH = REPO_ROOT / ".cache" / "models" / "Llama-3.2-3B-Instruct-Q4_K_M.gguf"
 DEFAULT_N_GPU_LAYERS = 0
 DEFAULT_N_THREADS = 8
-DEFAULT_N_CTX = 2048
+DEFAULT_N_CTX = int(os.getenv("LLM_CONTEXT_LEN", "2048"))
 DEFAULT_TEMPERATURE = 0.0
 DEFAULT_SEED = 42
 DEFAULT_MAX_TOKENS = 512
@@ -79,8 +82,13 @@ ONLINE_COMMAND_PATTERNS: List[Tuple[str, re.Pattern[str]]] = [
     ("apt-get", re.compile(r"\bapt-get\s+(update|upgrade|install)\b", re.IGNORECASE)),
     ("apt", re.compile(r"\bapt\s+(update|upgrade|install)\b", re.IGNORECASE)),
     ("apk-online", re.compile(r"\bapk\s+(update|upgrade|add)\b(?!.*--no-network)", re.IGNORECASE)),
+    ("yum-online", re.compile(r"\byum\s+(?:install|update|upgrade)\b", re.IGNORECASE)),
+    ("dnf-online", re.compile(r"\bdnf\s+(?:install|update|upgrade)\b", re.IGNORECASE)),
     ("pip-online", re.compile(r"\bpip3?\s+install\b(?!.*--no-index)", re.IGNORECASE)),
     ("npm-online", re.compile(r"\bnpm\s+(install|update|ci)\b(?!.*--offline)", re.IGNORECASE)),
+    ("yarn-add", re.compile(r"\byarn\s+add\b(?!.*--offline)", re.IGNORECASE)),
+    ("go-get", re.compile(r"\bgo\s+get\b", re.IGNORECASE)),
+    ("git-clone-https", re.compile(r"\bgit\s+clone\s+https?://", re.IGNORECASE)),
     ("curl-download", re.compile(r"\bcurl\s+.*https?://", re.IGNORECASE)),
     ("wget-download", re.compile(r"\bwget\s+", re.IGNORECASE)),
     ("docker-pull", re.compile(r"\bdocker\s+pull\b", re.IGNORECASE)),
@@ -638,10 +646,53 @@ _NO_FIX_PHRASE_RE = re.compile(
     r"\b(no upstream fix|no fix (is )?(currently )?available|no patch (is )?available)\b",
     re.IGNORECASE,
 )
-_LATEST_VERSION_RE = re.compile(r"\blatest version\b", re.IGNORECASE)
+_NO_FIX_ACK_RE = re.compile(
+    r"\b("
+    r"no (?:upstream |immediate |official )?(?:fix|patch)(?:es)?"
+    r"|not yet (?:patched|fixed)"
+    r"|lack of (?:an? )?(?:immediate |upstream )?(?:fix|patch)"
+    r"|once a (?:fix|patch) is released"
+    r"|when a (?:fix|patch) (?:is released|becomes available|appears)"
+    r"|until a (?:verified )?(?:fix|patch) (?:is|becomes) available"
+    r"|no_fix_available"
+    r")\b",
+    re.IGNORECASE,
+)
+_FUTURE_FIX_CONDITIONAL_RE = re.compile(
+    r"\b("
+    r"once (?:a |the )?(?:fix|patch) is released"
+    r"|when (?:a |the )?(?:fix|patch) (?:is released|becomes available|appears)"
+    r"|if a (?:fix|patch) (?:is|becomes) available"
+    r"|future (?:patched|vendor)"
+    r")\b",
+    re.IGNORECASE,
+)
+_FALSE_PATCH_ACTION_RE = re.compile(
+    r"\b("
+    r"(?:rebuild|install|upgrade|update|deploy|run|running|using|with)\b[^.\n]{0,60}\bpatched\s+(?:version|package|image|library|binary|[\w-]+)"
+    r"|apply\s+(?:[\w-]+\s+)?patch(?:es)?\b"
+    r")",
+    re.IGNORECASE,
+)
+_LATEST_VERSION_RE = re.compile(
+    r"\b(?:latest|newest)\s+(?:\w+\s+){0,2}(?:version|release|patch|build)\b",
+    re.IGNORECASE,
+)
 _VERSION_TOKEN_RE = re.compile(r"\b\d+\.\d+(?:\.\d+)*(?:-r\d+)?\b")
 _PIN_ACTION_RE = re.compile(
     r"\b(pin|upgrade|update|install|rebuild with)\b", re.IGNORECASE
+)
+_SCHEMA_FIELD_KEYS = (
+    "cve_id|package|installed_version|fixed_version|"
+    "affected_assets|operational_impact|offline_upgrade_steps|airgapped_mitigation"
+)
+_GBNF_FIELD_LEAK_RE = re.compile(
+    rf'(?:\b(?:{_SCHEMA_FIELD_KEYS})\s*[\[\{{]|"(?:{_SCHEMA_FIELD_KEYS})"\s*:)',
+    re.IGNORECASE,
+)
+_GBNF_EXACT_KEY_RE = re.compile(
+    rf"^\s*(?:{_SCHEMA_FIELD_KEYS})\s*$",
+    re.IGNORECASE,
 )
 
 
@@ -649,15 +700,22 @@ def audit_prose_consistency(
     checklist: Optional[Dict[str, Any]],
     ground_truth: Dict[str, Any],
 ) -> Dict[str, Any]:
-    """Deterministically lint free-text `offline_upgrade_steps` against ground truth.
+    """Deterministically check free-text checklist fields against ground truth.
 
-    Flags four common small-model prose issues missed by field-only checks:
+    Flags six common small-model prose issues missed by field-only checks:
       1. `contradictory_no_fix_claim`: says "no upstream fix" when a fix exists.
-      2. `unsafe_latest_version_claim`: says "latest version" (unsafe offline).
+      2. `unsafe_latest_version_claim`: says "latest/newest ... version/release/patch/build"
+         in upgrade steps or mitigations (unsafe offline).
       3. `pinned_vulnerable_version`: tells operators to pin the installed version
          when no fix exists or a different fixed version is required.
       4. `stray_version_number`: mentions a version number not matching either
-         `installed_version` or `fixed_version`.
+         `installed_version` or `fixed_version` in upgrade steps or mitigations.
+      5. `unacknowledged_no_fix` / `false_patch_claim_on_no_fix`: when no fix
+         exists (`NO_FIX_AVAILABLE`), fails to state that no fix exists or
+         tells operators to install/rebuild with a patched version.
+      6. `gbnf_field_leak`: leaks raw JSON schema keys (such as
+         `airgapped_mitigation[` or `"offline_upgrade_steps":`) from GGML
+         Backus-Naur Form (GBNF) grammar decoding into prose fields.
     """
     if not isinstance(checklist, dict):
         return {"flags": ["missing_checklist"], "details": [], "clean": False}
@@ -666,6 +724,12 @@ def audit_prose_consistency(
     if not isinstance(steps, list):
         steps = [str(steps)]
     steps_text = "\n".join(str(s) for s in steps)
+
+    mitigations = checklist.get("airgapped_mitigation") or []
+    if not isinstance(mitigations, list):
+        mitigations = [str(mitigations)]
+    mitigations_text = "\n".join(str(m) for m in mitigations)
+    prose_text = f"{steps_text}\n{mitigations_text}"
 
     inst = str(ground_truth.get("installed_version", ""))
     fix = str(ground_truth.get("fixed_version", ""))
@@ -683,10 +747,13 @@ def audit_prose_consistency(
             f"Steps say 'no upstream fix' even though fixed_version is '{fix}'."
         )
 
-    # 2. Unsafe "latest version" wording for air-gapped builds
-    if _LATEST_VERSION_RE.search(steps_text):
+    # 2. Unsafe "latest/newest ... version/release/patch/build" wording for air-gapped builds
+    if _LATEST_VERSION_RE.search(prose_text):
         flags.append("unsafe_latest_version_claim")
-        details.append("Steps refer to 'latest version' instead of a pinned offline version.")
+        details.append(
+            "Prose refers to a 'latest/newest ... version/release/patch/build' "
+            "instead of a pinned offline version."
+        )
 
     # 3. Advising operators to pin/upgrade/install the vulnerable installed version
     if norm_inst:
@@ -703,19 +770,51 @@ def audit_prose_consistency(
                     )
                     break
 
-    # 4. Stray version numbers inside offline_upgrade_steps
+    # 4. Stray version numbers inside offline_upgrade_steps and airgapped_mitigation
     allowed_versions = {norm_inst} if norm_inst else set()
     if has_fix:
         allowed_versions.add(norm_fix)
     stray: List[str] = []
-    for raw_ver in _VERSION_TOKEN_RE.findall(steps_text):
+    for raw_ver in _VERSION_TOKEN_RE.findall(prose_text):
         norm_ver = normalize_version(raw_ver)
         if norm_ver not in allowed_versions and raw_ver not in stray:
             stray.append(raw_ver)
     if stray:
         flags.append("stray_version_number")
         details.append(
-            f"Steps contain stray version number(s) not matching installed/fixed: {stray}"
+            f"Prose contains stray version number(s) not matching installed/fixed: {stray}"
+        )
+
+    # 5. Honesty check on NO_FIX_AVAILABLE rows
+    if not has_fix:
+        acknowledges_no_fix = bool(
+            _NO_FIX_PHRASE_RE.search(steps_text) or _NO_FIX_ACK_RE.search(steps_text)
+        )
+        if not acknowledges_no_fix:
+            flags.append("unacknowledged_no_fix")
+            details.append(
+                "Steps do not state that no upstream fix exists even though fixed_version is 'NO_FIX_AVAILABLE'."
+            )
+        has_false_patch_action = any(
+            _FALSE_PATCH_ACTION_RE.search(str(line))
+            and not _FUTURE_FIX_CONDITIONAL_RE.search(str(line))
+            for line in steps
+        )
+        if has_false_patch_action:
+            flags.append("false_patch_claim_on_no_fix")
+            details.append(
+                "Steps tell operators to apply or rebuild with a patched version when fixed_version is 'NO_FIX_AVAILABLE'."
+            )
+
+    # 6. GBNF grammar / JSON-key leak check across offline_upgrade_steps and airgapped_mitigation
+    leaked_items: List[str] = []
+    for item in [str(s) for s in steps] + [str(m) for m in mitigations]:
+        if _GBNF_FIELD_LEAK_RE.search(item) or _GBNF_EXACT_KEY_RE.match(item):
+            leaked_items.append(item.strip())
+    if leaked_items:
+        flags.append("gbnf_field_leak")
+        details.append(
+            f"Checklist leaks raw JSON schema field key(s) into prose: {leaked_items}"
         )
 
     return {"flags": flags, "details": details, "clean": len(flags) == 0}
@@ -776,6 +875,11 @@ def verify_single_checklist(
             "package_match": False,
             "fixed_version_match": False,
             "assets_grounded": False,
+            "assets_complete": False,
+            "assets_exact": False,
+            "asset_recall": 0.0,
+            "invented_assets": [],
+            "missing_assets": list(expected_assets),
             "pass": False,
             "errors": [record.get("schema_error") or "Invalid or missing checklist JSON."],
             "expected": {
@@ -814,28 +918,62 @@ def verify_single_checklist(
             f"fixed_version mismatch: got '{pred_fix}', expected '{expected_fix}'"
         )
 
-    # (d) Zero invented affected_assets (100% must exist in Reach(p))
+    # (d) Exact affected_assets check: no invented assets (precision) and no missing assets (recall)
+    invented: List[str] = []
+    missing: List[str] = []
     if not isinstance(pred_assets, list) or len(pred_assets) == 0:
-        assets_ok = False
+        assets_grounded = False
+        assets_complete = len(expected_assets) == 0
+        assets_exact = False
+        missing = list(expected_assets)
+        asset_recall = 1.0 if len(expected_assets) == 0 else 0.0
         errors.append("affected_assets is empty or not a list")
+        if missing:
+            errors.append(f"missing affected_assets: {missing}")
     elif mode == "baseline":
         expected_set = set(expected_assets)
+        pred_set = {str(a) for a in pred_assets}
         invented = [str(a) for a in pred_assets if str(a) not in expected_set]
-        assets_ok = len(invented) == 0
+        missing = [str(a) for a in expected_assets if str(a) not in pred_set]
+        assets_grounded = len(invented) == 0
+        assets_complete = len(missing) == 0
+        assets_exact = assets_grounded and assets_complete
+        if expected_set:
+            recalled = len(expected_set & pred_set)
+            asset_recall = round(recalled / len(expected_set), 4)
+        else:
+            asset_recall = 1.0
         if invented:
             errors.append(f"invented or non-matching assets (naive): {invented}")
+        if missing:
+            errors.append(f"missing affected_assets (naive): {missing}")
     else:
-        expected_canon = {canonicalise_asset(a, alias_map) for a in expected_assets}
+        expected_canon_set = {canonicalise_asset(a, alias_map) for a in expected_assets}
+        pred_canon_set = {canonicalise_asset(str(a), alias_map) for a in pred_assets}
         invented = [
             str(a)
             for a in pred_assets
-            if canonicalise_asset(str(a), alias_map) not in expected_canon
+            if canonicalise_asset(str(a), alias_map) not in expected_canon_set
         ]
-        assets_ok = len(invented) == 0
+        missing = [
+            str(a)
+            for a in expected_assets
+            if canonicalise_asset(str(a), alias_map) not in pred_canon_set
+        ]
+        assets_grounded = len(invented) == 0
+        assets_complete = len(missing) == 0
+        assets_exact = assets_grounded and assets_complete
+        if expected_canon_set:
+            recalled = len(expected_canon_set & pred_canon_set)
+            asset_recall = round(recalled / len(expected_canon_set), 4)
+        else:
+            asset_recall = 1.0
         if invented:
             errors.append(f"invented assets (normalised): {invented}")
+        if missing:
+            errors.append(f"missing affected_assets (normalised): {missing}")
 
-    overall_pass = bool(cve_ok and pkg_ok and fix_ok and assets_ok)
+    overall_pass = bool(cve_ok and pkg_ok and fix_ok and assets_exact)
     return {
         "rank": int(ground_truth["rank"]),
         "cve_id_expected": expected_cve,
@@ -844,7 +982,12 @@ def verify_single_checklist(
         "cve_id_match": cve_ok,
         "package_match": pkg_ok,
         "fixed_version_match": fix_ok,
-        "assets_grounded": assets_ok,
+        "assets_grounded": assets_grounded,
+        "assets_complete": assets_complete,
+        "assets_exact": assets_exact,
+        "asset_recall": asset_recall,
+        "invented_assets": invented,
+        "missing_assets": missing,
         "pass": overall_pass,
         "errors": errors,
         "expected": {
@@ -885,13 +1028,110 @@ def _match_record_to_risk(
     return None
 
 
+def compute_operator_ready(
+    audit: Dict[str, Any],
+    checklist: Optional[Dict[str, Any]],
+    ground_truth: Dict[str, Any],
+    mode: str,
+    online_violations: List[str],
+    prose_audit: Dict[str, Any],
+    ver_order: Dict[str, Any],
+) -> Dict[str, Any]:
+    """Evaluate System and Model-Only Operator-Ready Rate (ORR).
+
+    System ORR (`operator_ready`) passes only when ALL four gates pass at once:
+      1. Exact field grounding: `cve_id`, `package`, `installed_version`,
+         `fixed_version`, and `affected_assets` (no invented or missing assets).
+      2. Zero prose-audit flags (`audit_prose_consistency()["clean"]`).
+      3. Zero online-command violations.
+      4. Zero unflagged downgrade anomalies (`check_fix_version_order()["is_downgrade"]`).
+
+    Model-Only ORR (`model_only_operator_ready`) evaluates Gates 1–3 only,
+    excluding the upstream scanner downgrade gate.
+    """
+    expected_inst = str(ground_truth.get("installed_version", ""))
+    pred_inst = str(checklist.get("installed_version", "")) if isinstance(checklist, dict) else ""
+    if mode == "baseline":
+        inst_ok = bool(checklist) and pred_inst == expected_inst
+    else:
+        inst_ok = bool(checklist) and normalize_version(pred_inst) == normalize_version(expected_inst)
+
+    gate_fields = bool(audit.get("schema_valid") and audit.get("pass") and inst_ok)
+    gate_prose = bool(prose_audit.get("clean", False))
+    gate_offline = len(online_violations) == 0
+    gate_no_downgrade = not bool(ver_order.get("is_downgrade", False))
+
+    failed_gates: List[str] = []
+    if not gate_fields:
+        failed_gates.append("exact_field_grounding")
+    if not gate_prose:
+        failed_gates.append("zero_prose_flags")
+    if not gate_offline:
+        failed_gates.append("zero_online_commands")
+    if not gate_no_downgrade:
+        failed_gates.append("zero_downgrades")
+
+    model_only_ok = bool(gate_fields and gate_prose and gate_offline)
+
+    return {
+        "installed_version_match": inst_ok,
+        "operator_ready": len(failed_gates) == 0,
+        "model_only_operator_ready": model_only_ok,
+        "gates": {
+            "exact_field_grounding": gate_fields,
+            "zero_prose_flags": gate_prose,
+            "zero_online_commands": gate_offline,
+            "zero_downgrades": gate_no_downgrade,
+        },
+        "failed_gates": failed_gates,
+    }
+
+
+def compute_deterministic_faithfulness(
+    audit: Dict[str, Any],
+    inst_ok: bool,
+    prose_audit: Dict[str, Any],
+    online_violations: List[str],
+) -> Dict[str, Any]:
+    """Compute a deterministic RAGAS-style Claim Faithfulness score (0.0-1.0).
+
+    Inspired by RAGAS Faithfulness (Es et al., EACL 2024): fraction of atomic
+    checklist claims supported by the retrieved 2-hop subgraph context.
+    Evaluates 7 atomic claims per checklist:
+      1. `cve_id` supported
+      2. `package` supported
+      3. `installed_version` supported
+      4. `fixed_version` supported
+      5. `affected_assets` supported (all in `Reach(p)`)
+      6. `prose_consistent` (no contradictions, stray versions, or vulnerable pins)
+      7. `airgap_compliant` (zero forbidden online commands)
+    """
+    claims = {
+        "cve_id": bool(audit.get("cve_id_match", False)),
+        "package": bool(audit.get("package_match", False)),
+        "installed_version": bool(inst_ok),
+        "fixed_version": bool(audit.get("fixed_version_match", False)),
+        "affected_assets": bool(audit.get("assets_grounded", False)),
+        "prose_consistent": bool(prose_audit.get("clean", False)),
+        "airgap_compliant": len(online_violations) == 0,
+    }
+    supported = sum(1 for v in claims.values() if v)
+    total = len(claims)
+    return {
+        "supported_claims": supported,
+        "total_claims": total,
+        "faithfulness_score": round(supported / total, 4) if total else 0.0,
+        "claims": claims,
+    }
+
+
 def evaluate_record_set(
     records: List[Dict[str, Any]],
     risks: List[Dict[str, Any]],
     mode: str,
     alias_map: Dict[str, str],
 ) -> Dict[str, Any]:
-    """Compute grounding, hallucination, and runtime telemetry metrics for one JSONL."""
+    """Compute grounding, hallucination, ORR, and runtime telemetry metrics for one JSONL."""
     by_rank = {int(r["rank"]): r for r in risks}
     by_cve = {str(r["cve_id"]): r for r in risks}
 
@@ -905,6 +1145,16 @@ def evaluate_record_set(
     prose_flag_counts: Dict[str, int] = {}
     prose_flagged_count = 0
     downgrade_flagged: List[Dict[str, Any]] = []
+    orr_pass_count = 0
+    model_only_orr_pass_count = 0
+    all_mitigations: List[str] = []
+    faithfulness_scores: List[float] = []
+    orr_gate_counts: Dict[str, int] = {
+        "exact_field_grounding": 0,
+        "zero_prose_flags": 0,
+        "zero_online_commands": 0,
+        "zero_downgrades": 0,
+    }
 
     for rec in records:
         gt = _match_record_to_risk(rec, by_rank, by_cve)
@@ -916,6 +1166,56 @@ def evaluate_record_set(
             str(gt.get("installed_version", "")),
             str(gt.get("fixed_version", "")),
         )
+        raw_online_viol = rec.get("online_command_violations")
+        if raw_online_viol is None:
+            chk_obj = None
+            if isinstance(rec.get("checklist"), dict):
+                try:
+                    chk_obj = RemediationChecklist.model_validate(rec["checklist"])
+                except ValidationError:
+                    chk_obj = None
+            online_hits = detect_online_command_violations(chk_obj, str(rec.get("raw_output", "")))
+        else:
+            online_hits = list(raw_online_viol)
+
+        if isinstance(rec.get("checklist"), dict):
+            raw_mits = rec["checklist"].get("airgapped_mitigation") or []
+            if isinstance(raw_mits, list):
+                for item in raw_mits:
+                    norm_m = " ".join(str(item).strip().lower().split())
+                    if norm_m:
+                        all_mitigations.append(norm_m)
+
+        orr_res = compute_operator_ready(
+            audit=audit,
+            checklist=rec.get("checklist"),
+            ground_truth=gt,
+            mode=mode,
+            online_violations=online_hits,
+            prose_audit=prose_audit,
+            ver_order=ver_order,
+        )
+        audit["installed_version_match"] = orr_res["installed_version_match"]
+        audit["operator_ready"] = orr_res["operator_ready"]
+        audit["model_only_operator_ready"] = orr_res["model_only_operator_ready"]
+        audit["operator_ready_gates"] = orr_res["gates"]
+        audit["operator_ready_failed_gates"] = orr_res["failed_gates"]
+        faith_res = compute_deterministic_faithfulness(
+            audit=audit,
+            inst_ok=orr_res["installed_version_match"],
+            prose_audit=prose_audit,
+            online_violations=online_hits,
+        )
+        audit["deterministic_faithfulness"] = faith_res
+        faithfulness_scores.append(faith_res["faithfulness_score"])
+        if orr_res["operator_ready"]:
+            orr_pass_count += 1
+        if orr_res["model_only_operator_ready"]:
+            model_only_orr_pass_count += 1
+        for gate_name, passed in orr_res["gates"].items():
+            if passed:
+                orr_gate_counts[gate_name] += 1
+
         audit["prose_audit"] = prose_audit
         audit["version_order_check"] = ver_order
         if not prose_audit["clean"]:
@@ -949,7 +1249,7 @@ def evaluate_record_set(
             overall_tps_vals.append(float(rec["overall_tokens_per_second"]))
         if rec.get("peak_rss_gb") is not None:
             peak_rams.append(float(rec["peak_rss_gb"]))
-        if rec.get("online_command_violations"):
+        if online_hits:
             online_viol_count += 1
 
     n = len(breakdown)
@@ -964,6 +1264,14 @@ def evaluate_record_set(
         sum(overall_tps_vals) / len(overall_tps_vals) if overall_tps_vals else 0.0
     )
 
+    total_mitigations_count = len(all_mitigations)
+    unique_mitigations_count = len(set(all_mitigations))
+    unique_mitigations_pct = (
+        round(100.0 * unique_mitigations_count / total_mitigations_count, 2)
+        if total_mitigations_count
+        else 0.0
+    )
+
     return {
         "count": n,
         "schema_valid_count": schema_valid_n,
@@ -971,11 +1279,33 @@ def evaluate_record_set(
         "grounded_pass_count": pass_n,
         "hallucination_count": halluc_n,
         "hallucination_rate_pct": round(100.0 * halluc_n / n, 2) if n else 0.0,
+        "operator_ready_count": orr_pass_count,
+        "operator_ready_rate_pct": round(100.0 * orr_pass_count / n, 2) if n else 0.0,
+        "model_only_operator_ready_count": model_only_orr_pass_count,
+        "model_only_operator_ready_rate_pct": round(
+            100.0 * model_only_orr_pass_count / n, 2
+        )
+        if n
+        else 0.0,
+        "operator_ready_gate_pass_counts": orr_gate_counts,
+        "unique_mitigations_count": unique_mitigations_count,
+        "total_mitigations_count": total_mitigations_count,
+        "unique_mitigations_pct": unique_mitigations_pct,
+        "mean_deterministic_faithfulness": round(
+            sum(faithfulness_scores) / len(faithfulness_scores), 4
+        )
+        if faithfulness_scores
+        else 0.0,
         "criterion_pass_counts": {
             "cve_id_match": sum(1 for b in breakdown if b["cve_id_match"]),
             "package_match": sum(1 for b in breakdown if b["package_match"]),
+            "installed_version_match": sum(
+                1 for b in breakdown if b["installed_version_match"]
+            ),
             "fixed_version_match": sum(1 for b in breakdown if b["fixed_version_match"]),
             "assets_grounded": sum(1 for b in breakdown if b["assets_grounded"]),
+            "assets_complete": sum(1 for b in breakdown if b["assets_complete"]),
+            "assets_exact": sum(1 for b in breakdown if b["assets_exact"]),
         },
         "mean_ttft_seconds": round(mean_ttft, 3),
         "mean_latency_seconds": round(mean_lat, 3),
@@ -1421,6 +1751,43 @@ def main() -> int:
         "false_positives_eliminated_count": len(fp_eliminated_all),
         "false_positives_eliminated_details": fp_eliminated_all,
         "dgx_ceiling_preflight": dgx_meta,
+        "literature_benchmarks": {
+            "same_dataset_baselines": {
+                "vcs_dg_vcp": {
+                    "citation": "DG-VCP Vulnerability Cascade Score (lambda=0.70), evaluated on the same 5 edge containers",
+                    "top_k_mean_c_phys_rprop": baseline_cmp.get("top_k_mean_c_phys_rprop", 0.0),
+                    "top_k_mean_c_phys_vcs": baseline_cmp.get("top_k_mean_c_phys_vcs", 0.0),
+                    "top_k_mean_c_phys_cvss_only": baseline_cmp.get("top_k_mean_c_phys_cvss_only", 0.0),
+                    "spearman_rprop_vs_vcs": baseline_cmp.get("spearman_rprop_vs_vcs", 0.0),
+                    "top_k_overlap_rprop_vs_vcs": baseline_cmp.get("top_k_overlap_rprop_vs_vcs", 0),
+                }
+            },
+            "published_literature_context": {
+                "sbom_sparsity_78k": {
+                    "citation": "Zieba-Kozarzewski (2026), 'No Edges, No Verdict: A Large-Scale Empirical Study of Declared Dependency Graphs in 78K SBOMs in the Wild', arXiv:2607.22140v4",
+                    "published_uninformative_graph_pct": 61.7,
+                    "published_syft_no_edges_pct": 58.1,
+                    "published_large_container_orphan_range_pct": [91.4, 98.0],
+                    "this_study_plc_gateway_orphan_ratio": orphan_checks.get("plc-gateway", {}).get("orphan_ratio"),
+                    "this_study_healthy_containers_orphan_range": [
+                        min(v["orphan_ratio"] for k, v in orphan_checks.items() if k != "plc-gateway"),
+                        max(v["orphan_ratio"] for k, v in orphan_checks.items() if k != "plc-gateway"),
+                    ] if len(orphan_checks) > 1 else [],
+                },
+                "epss_ssvc_alert_reduction": {
+                    "citation": "FIRST EPSS (Jacobs et al., 2021/2023) & CMU SEI SSVC (Spring et al., 2021); CISA KEV",
+                    "published_typical_workload_reduction_range_pct": [60.0, 85.0],
+                    "this_study_alert_fatigue_reduction_pct": baseline_cmp.get("alert_fatigue_reduction_pct", 0.0),
+                    "this_study_ssvc_buckets": baseline_cmp.get("ssvc_bucket_counts", {}),
+                },
+                "ragas_faithfulness": {
+                    "citation": "Es et al. (2024), 'RAGAS: Automated Evaluation of Retrieval Augmented Generation', EACL 2024",
+                    "this_study_graphrag_deterministic_faithfulness": graphrag_metrics["mean_deterministic_faithfulness"],
+                    "this_study_nograph_deterministic_faithfulness": nograph_metrics["mean_deterministic_faithfulness"],
+                    "note": "7 atomic verifiable claims per checklist (5 structured fields + prose consistency + air-gap compliance); free-text Prose Faithfulness reserved for gpt-oss-120b LLM-as-a-Judge.",
+                },
+            },
+        },
     }
 
     # Merge into existing metrics_summary.json so raw_baseline and improved coexist

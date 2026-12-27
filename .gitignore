@@ -26,3 +26,8 @@ bin/
 Thumbs.db
 .vscode/
 .idea/
+
+# Local scratch notes & temporary smoke charts
+Things to do.txt
+outputs/smoke_charts/
+

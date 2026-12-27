@@ -6,7 +6,7 @@ exit code using unique sentinel markers, and deletes ONLY the terminal it create
 
 Usage:
     python scripts/dgx_exec.py "pwd && ls -la"
-    python scripts/dgx_exec.py --timeout 600 "bash src/01_collect_sboms.sh"
+    python scripts/dgx_exec.py --timeout 600 "bash src/01_collect_inputs.sh"
 """
 
 from __future__ import annotations

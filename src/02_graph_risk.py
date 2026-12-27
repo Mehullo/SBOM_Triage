@@ -10,19 +10,21 @@ Why I built this:
 
 Builds a directed heterogeneous graph G = (V, E) from the 5 CycloneDX 1.5
 Software Bills of Materials (SBOMs), 5 offline Grype reports, and shop-floor
-criticality profiles (`data/asset_profiles.json`). Zero internet or LLM calls.
+criticality profiles (`data/asset_profiles.json`). Zero internet or Large
+Language Model (LLM) calls.
 
 Nodes:
   - Asset (`asset:<id>`)            with physical criticality C_phys
   - Package (`<canonical_purl>`)    deduplicated across containers (query stripped)
-  - Vulnerability (`vuln:<cve_id>`) with CVSS score and Grype fix version
+  - Vulnerability (`vuln:<cve_id>`) with Common Vulnerability Scoring System (CVSS)
+                                    score and Grype fix version
 
 Edges:
   - Asset -> Package         (`RUNS`)
   - Package -> Package       (`DEPENDS_ON`)
   - Package -> Vulnerability (`HAS_VULN`)
 
-Risk metrics computed side-by-side (zero ML training required):
+Risk metrics computed side-by-side (zero machine learning training required):
   1. Cyber-Physical Propagated Risk Score (R_prop):
        R_prop(p) = (CVSS_max(p) / 10)
                    * sum_{a in Reach(p)} [C_phys(a) * gamma^d(a, p)]
@@ -30,19 +32,25 @@ Risk metrics computed side-by-side (zero ML training required):
   2. Vulnerability Cascade Score (VCS, DG-VCP, Dec 2026 — deterministic seed):
        VCS_i = lambda * R_i(T) + (1 - lambda) * b_i   (lambda = 0.7)
      where R_i(T) is T-step damped neighbour diffusion seeded deterministically
-     with CVSS_max/10 (and Asset C_phys) instead of a trained GAT, and b_i is
-     normalised betweenness centrality on the dependency graph.
+     with CVSS_max/10 (and Asset C_phys) instead of a trained Graph Attention
+     Network (GAT), and b_i is normalised betweenness centrality on the dependency
+     graph.
   3. Open-World Orphan Ratio (arXiv:2607.22140, July 2026):
        rho(S) = |{v in V : deg_G(v) = 0}| / |V|
      Measured per container SBOM (raw package DEPENDS_ON graph before attaching
      Asset root edges). Flags rho(S) > 0.5 as "sparse / unknown" (not safe).
-  4. CISA/SEI SSVC-inspired decision buckets: Act / Attend / Track.
+  4. CISA/SEI Stakeholder-Specific Vulnerability Categorisation (SSVC)-inspired
+     decision buckets: Act / Attend / Track.
+
+Authorship note: All architectural decisions are mine; I used AI to polish
+comments and look up less common syntax.
 """
 
 from __future__ import annotations
 
 import json
 import math
+import re
 from collections import Counter, deque
 from pathlib import Path
 from typing import Any
@@ -115,6 +123,54 @@ def _extract_cvss_score(vuln: dict[str, Any]) -> float:
 def _extract_fixed_version(vuln: dict[str, Any]) -> str:
     versions = (vuln.get("fix") or {}).get("versions") or []
     return str(versions[0]) if versions else "NO_FIX_AVAILABLE"
+
+
+def _extract_cve_summary(vuln: dict[str, Any], max_chars: int = 180) -> str:
+    """Return a clean one-sentence vulnerability summary capped at `max_chars`."""
+    raw = str(vuln.get("description") or "")
+    clean = " ".join(raw.split())
+    if not clean:
+        return ""
+    first_sentence = re.split(r"(?<=[.!?])\s+", clean, maxsplit=1)[0]
+    if len(first_sentence) <= max_chars:
+        return first_sentence
+    clipped = first_sentence[: max_chars - 3].rsplit(" ", 1)[0].rstrip(" ,;:")
+    if not clipped:
+        clipped = first_sentence[: max_chars - 3]
+    return f"{clipped}..."
+
+
+def _infer_npm_path_edges(components: list[dict[str, Any]]) -> list[tuple[str, str]]:
+    """Infer npm parent -> child links from nested `node_modules/` paths in Syft SBOMs."""
+    dir_to_pkg: dict[str, str] = {}
+    pkg_paths: list[tuple[str, str]] = []
+    for comp in components:
+        raw_purl = comp.get("purl")
+        if not raw_purl:
+            continue
+        pkg_key = canonical_purl(raw_purl, comp.get("name", ""), comp.get("version", ""))
+        if not pkg_key.startswith("pkg:npm/"):
+            continue
+        for prop in comp.get("properties") or []:
+            prop_name = str(prop.get("name") or "")
+            if prop_name.startswith("syft:location:") and prop_name.endswith(":path"):
+                path = str(prop.get("value") or "")
+                if path.endswith("/package.json"):
+                    pkg_dir = path[: -len("/package.json")]
+                    dir_to_pkg[pkg_dir] = pkg_key
+                    pkg_paths.append((pkg_dir, pkg_key))
+
+    edges: list[tuple[str, str]] = []
+    seen: set[tuple[str, str]] = set()
+    for pkg_dir, child_pkg in pkg_paths:
+        if "/node_modules/" not in pkg_dir:
+            continue
+        parent_dir = pkg_dir.rsplit("/node_modules/", 1)[0]
+        parent_pkg = dir_to_pkg.get(parent_dir)
+        if parent_pkg and parent_pkg != child_pkg and (parent_pkg, child_pkg) not in seen:
+            seen.add((parent_pkg, child_pkg))
+            edges.append((parent_pkg, child_pkg))
+    return edges
 
 
 def _add_asset_edge(
@@ -217,6 +273,7 @@ def attach_vulnerabilities(
         cvss_score = _extract_cvss_score(vuln)
         fixed_ver = _extract_fixed_version(vuln)
         severity = str(vuln.get("severity") or "Unknown")
+        cve_summary = _extract_cve_summary(vuln)
 
         if vuln_node not in G:
             G.add_node(
@@ -226,6 +283,7 @@ def attach_vulnerabilities(
                 severity=severity,
                 cvss=cvss_score,
                 fixed_version=fixed_ver,
+                cve_summary=cve_summary,
             )
         else:
             # Keep highest CVSS and prefer a concrete fix version if seen
@@ -236,6 +294,8 @@ def attach_vulnerabilities(
                 and fixed_ver != "NO_FIX_AVAILABLE"
             ):
                 G.nodes[vuln_node]["fixed_version"] = fixed_ver
+            if not G.nodes[vuln_node].get("cve_summary") and cve_summary:
+                G.nodes[vuln_node]["cve_summary"] = cve_summary
 
         G.add_edge(pkg_key, vuln_node, edge_type="HAS_VULN")
         unique_pairs.add((pkg_key, cve_id))
@@ -355,6 +415,20 @@ def build_cyber_physical_graph(
                         )
                         raw_dep_graph.add_edge(src_pkg, tgt_pkg)
                         local_dep_targets.add(tgt_pkg)
+
+            # Infer npm parent -> child edges from nested `node_modules/` paths
+            for parent_pkg, child_pkg in _infer_npm_path_edges(sbom.get("components", [])):
+                if parent_pkg in local_pkg_nodes and child_pkg in local_pkg_nodes:
+                    _add_asset_edge(
+                        G,
+                        parent_pkg,
+                        child_pkg,
+                        "DEPENDS_ON",
+                        asset_id,
+                        edge_source="inferred_npm_path",
+                    )
+                    raw_dep_graph.add_edge(parent_pkg, child_pkg)
+                    local_dep_targets.add(child_pkg)
 
             # Open-World Orphan Ratio check (arXiv:2607.22140) on raw SBOM dependency graph
             orphan_info = compute_orphan_ratio(raw_dep_graph)
@@ -645,9 +719,9 @@ def extract_two_hop_paths(
         asset_paths.items(),
         key=lambda kv: (-float(G.nodes[kv[0]].get("c_phys", 0.0)), len(kv[1]), kv[0]),
     )
-    for asset_node, chain in ordered[:max_paths]:
+    for _, chain in ordered[:max_paths]:
         labels: list[str] = []
-        for idx, n in enumerate(chain):
+        for n in chain:
             nd = G.nodes[n]
             if nd.get("node_type") == "Asset":
                 labels.append(f"{nd['asset_id']} (C_phys={nd['c_phys']:.2f})")
@@ -777,6 +851,7 @@ def compute_risk_scores(
                 "installed_version": str(data.get("version") or "unknown"),
                 "ecosystem": str(data.get("ecosystem") or "unknown"),
                 "cve_id": str(top_vuln.get("cve_id")),
+                "cve_summary": str(top_vuln.get("cve_summary") or ""),
                 "severity": str(top_vuln.get("severity", "Unknown")),
                 "cvss_max": round(cvss_max, 2),
                 "fixed_version": fixed_ver,

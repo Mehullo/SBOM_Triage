@@ -1,0 +1,27 @@
+{
+  "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+  "mode": "graphrag",
+  "count": 15,
+  "schema_valid_count": 15,
+  "exact_pass_count": 14,
+  "online_command_violation_count": 0,
+  "prose_clean_count": 14,
+  "prose_flags": {
+    "unsafe_latest_version_claim": 1,
+    "stray_version_number": 1
+  },
+  "downgrade_flags": [
+    {
+      "rank": 13,
+      "cve_id": "CVE-2026-111497",
+      "package": "node",
+      "installed": "16.20.2",
+      "fixed": "11.0.0"
+    }
+  ],
+  "mean_prompt_tokens": 1090.9,
+  "mean_completion_tokens": 278.1,
+  "mean_latency_seconds": 7.082,
+  "p50_latency_seconds": 7.074,
+  "p95_latency_seconds": 7.864
+}

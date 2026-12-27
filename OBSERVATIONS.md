@@ -3,134 +3,113 @@
 A crisp, first-person record of the verified findings and design choices behind **EdgeSBOM-Triage v1.0**.
 
 ## Equipment Used
-- **CPU server:** Dual-socket Intel Xeon Platinum 8570 (`224` threads, `2.0 TiB` Random Access Memory [RAM]).
-- **GPU slice:** NVIDIA B200 Multi-Instance GPU (MIG) slice (`89.0 GB` total) — **not used (`0` VRAM)** because other jobs filled `78.22 GB`.
-- **Local stack:** Python `.venv` running CPU `llama.cpp` (`Q4_K_M` 4-bit quantised models), Anchore `syft`, `grype`, and `NetworkX` fully offline.
+- **Shared server:** Intel Xeon Platinum 8570 Central Processing Unit (CPU) with `2.0 TiB` Random Access Memory (RAM) for offline testing, plus a shared NVIDIA B200 Graphics Processing Unit (GPU) slice used only for large-model ceiling runs and blind judging (stopped cleanly afterwards).
+- **Consumer laptop:** AMD Ryzen 7 7840HS (`15.29 GB` RAM) and NVIDIA RTX 4050 (`6,141 MiB` Video RAM [VRAM]) for realistic shop-floor speed checks.
+- **Software stack:** Offline Python environment running `llama.cpp` (4-bit quantised models), Anchore `syft`, `grype`, and `NetworkX`.
 
-> **AI-use note:** I used the help of AI to document my chain of thoughts in a clean manner and to write syntax for less commonly used code. All architectural decisions were mine.
+> **AI-Use Disclosure:** I used the help of AI to document my chain of thoughts in a clean manner and to write syntax of not commonly used code. The architectural decisions were up to me.
+
+## Evidence Labels
+- **`[Verified by Testing]`** — directly measured in my scripts, benchmarks, or test suite.
+- **`[Cited Research]`** — drawn from published papers or industry standards.
+- **`[Personal Opinion]`** — my own engineering judgement, scoping choice, or future plan.
+
+*Note: All Graph-Retrieval-Augmented Generation (GraphRAG) models tested across v1.0 and `v2_final` achieved `100%` (`15/15`) JavaScript Object Notation (JSON) schema validity under grammar enforcement; the points below focus on real differentiators (grounding, prose obedience, air-gap safety, speed, memory, and judge agreement).*
 
 ---
 
-### 1. GraphRAG Cuts Hallucinations to Zero vs. No-Graph *(Priority: 10/10)*
-- **Tag:** `[Verified by Testing]` (Step 4 CPU evaluation on `Llama-3.2-3B-Instruct-Q4_K_M`, `n_threads=8`)
-- **Problem identified:** Without graph context (No-Graph baseline), the small model failed **`100.0%`** (`15/15`) of grounded checks (`fixed_version_match: 1/15`, `assets_grounded: 0/15`), with slower mean latency **`24.543 s`** (`p50`: **`24.238 s`**, `p95`: **`26.600 s`**, mean Time to First Token [TTFT]: **`10.977 s`**, peak RAM **`3.574 GB`**).
-- **Impact:** Asking a 3B–4B Small Language Model (SLM) to triage Common Vulnerabilities and Exposures (CVEs) from memory alone invents wrong patch versions and fake factory assets on every alert.
-- **Potential fix:** Feed a compact `<500`-token 2-hop `NetworkX` subgraph alongside strict Pydantic v2 JavaScript Object Notation (JSON) grammar enforcement.
-- **Methodology & results (fixed):** Graph-Retrieval-Augmented Generation (GraphRAG) achieved **`0.0%`** hallucinations (`15/15` schema valid, `15/15` exact field match, `0` online-command violations) at mean latency **`15.004 s`** (`p50`: **`14.520 s`**, `p95`: **`16.409 s`**, mean TTFT **`2.029 s`**, peak RAM **`3.687 GB`**).
+### 1. GraphRAG Eliminates Field Hallucinations Where Every No-Graph Model Fails (`0/15`) *(Priority: 10/10)* `[Verified by Testing]` `[Cited Research]`
+- **Problem identified:** Without local 2-hop graph context (No-Graph baseline), *every* tested model scored **`0/15`** exact field match—including offline `Llama-3.2-3B-Instruct` (`15/15` field hallucinations, `24.543 s` mean latency, `10.977 s` Time to First Token [TTFT]), `Qwen3.8-27B-FP8` (`0/15`, `15/15` `stray_version_number`), `GPT-6 Luna` (web OFF and ON: returned `"UNKNOWN"` and `[]`), and `Gemini Helium-Medium` (web ON: `"INVENTORY_REQUIRED"`, defaulted all `15` fixes to `"NO_FIX_AVAILABLE"`).
+- **Impact:** Even frontier cloud Large Language Models (LLMs) with live internet access cannot know which private package versions or shop-floor assets sit inside air-gapped factory containers.
+- **Potential fix:** Keep the local Software Bill of Materials (SBOM) and `NetworkX` subgraph (`<500` tokens) as the mandatory source of truth for asset grounding across every model size.
+- **Methodology:** I compared paired No-Graph vs. GraphRAG runs across local CPU `llama.cpp`, DGX `vLLM`, and cloud models using exact field checks and a deterministic 7-claim RAGAS-style Faithfulness score (Es et al., *EACL 2024*; `outputs/orr_summary.json`).
+- **Results:** GraphRAG lifted exact field grounding from `0/15` to **`15/15`** on `Llama-3.2-3B` (cutting latency from `24.543 s` to **`15.004 s`** and TTFT from `10.977 s` to **`2.029 s`** at `3.687 GB` RAM), `Qwen3.8-27B-FP8`, and `GPT-6 Luna` (web OFF). RAGAS Faithfulness jumped across every paired model (`Qwen3.8-27B-FP8`: `0.4286 → 1.0000`; `GPT-6 Luna`: `0.2857 → 1.0000`; `Llama-3.2-3B`: `0.5714 → 0.9143` in v1 and **`0.9524`** in `v2_final`).
 
-### 2. Cyber-Physical Ranking Beats CVSS-Only on Factory Focus *(Priority: 10/10)*
-- **Tag:** `[Verified by Testing]` (Step 2 graph scoring on 5 pinned containers) · `[Cited Research]` (Vulnerability Cascade Score [VCS] baseline)
-- **Problem identified:** Scanning 5 containers produced **`2,707` raw CVEs** (`1,161` Critical/High), and Common Vulnerability Scoring System (CVSS)-only sorting pushed **#1–#4** onto `ts-historian` (`0.50`) and **#8–#9** onto `shopfloor-hmi` (`0.25`).
-- **Impact:** Flat severity sorting buries Programmable Logic Controller (PLC) risks under lower-impact dashboard noise and overwhelms small teams.
-- **Potential fix:** Rank vulnerable packages by directed cyber-physical reachability (`Asset -> Package -> Vulnerability`) using `R_prop` without needing breach training data.
-- **Methodology & results (fixed):** Across **`274`** vulnerable packages (`142` Critical/High), `R_prop` cut alert fatigue by **`64.79%`**, raised Top-15 mean criticality from **`0.633`** (CVSS-only) to **`1.000`** (`VCS`: **`0.917`**), and dropped low-criticality Top-15 alerts from **`9` to `0`** (`9/15` overlap with `VCS`, `Spearman = 0.8468`).
+### 2. Cyber-Physical Graph Ranking Cuts Alert Fatigue by `64.79%` Over CVSS-Only *(Priority: 10/10)* `[Verified by Testing]` `[Cited Research]`
+- **Problem identified:** Scanning `5` pinned containers produced **`2,707`** raw Common Vulnerabilities and Exposures (CVEs) (`2,021` unique `(package, cve_id)` pairs), and Common Vulnerability Scoring System (CVSS)-only sorting pushed #1–#4 onto `ts-historian` (`0.50`) and #8–#9 onto `shopfloor-hmi` (`0.25`).
+- **Impact:** Flat severity sorting buries Programmable Logic Controller (PLC) risks under lower-impact dashboard noise and overwhelms small engineering teams.
+- **Potential fix:** Rank vulnerable packages by directed cyber-physical reachability (`Asset -> Package -> Vulnerability`) using `R_prop` without needing historical breach training data.
+- **Methodology:** I built the directed `NetworkX` graph (`1,502` package nodes, `2,877` total nodes, `4,654` edges after adding `515` `npm` path edges) and compared `R_prop` against CVSS-only and the Vulnerability Cascade Score (VCS) baseline (`outputs/metrics_summary.json`).
+- **Results:** Across `274` vulnerable packages (`142` Critical/High), `R_prop` cut alert fatigue by **`64.79%`**, raised Top-15 mean criticality from **`0.633`** (CVSS-only) and **`0.817`** (`VCS`) to **`1.000`**, and dropped low-criticality Top-15 alerts from **`9`** (CVSS-only) and **`4`** (`VCS`) to **`0`**.
 
-### 3. Automated Prose Audit & Downgrade Catcher *(Priority: 9/10 — Fixed in v1.0)*
-- **Tag:** `[Verified by Testing]` (manual audit and `--skip-llm` automated verification)
-- **Problem identified:** Exact field checks missed misleading prose inside `offline_upgrade_steps` and let `grype`'s downgrade fix (`11.0.0`) pass silently on `node@16.20.2`. Also, `plc-gateway` had orphan ratio **`0.8501`** (**`448/527`** packages) because all `70` declared links are `apk` while all **`519` `npm` packages** record `package.json` paths without edges.
-- **Impact:** Operators could be told *"no upstream fix"* on fixable bugs, told to confirm stray version `1.2.1`, or told to downgrade a critical runtime.
-- **Potential fix:** Run deterministic prose-consistency and version-order checks automatically after generation, and enrich `npm` lockfiles in v2.0.
-- **Methodology & results (fixed):** Added `audit_prose_consistency()` and `check_fix_version_order()` to `src/04_eval_harness.py` (`0` VRAM). They automatically flagged **`9/15`** GraphRAG rows (`4` contradictory no-fix, `2` pinned vulnerable version, `2` *"latest version"*, `1` stray version `1.2.1`) and caught Rank #13 (`CVE-2026-111497`, `node@16.20.2` → `11.0.0`) as `SUSPECT_ADVISORY_DOWNGRADE`.
+### 3. Hardened `v2_final` Pipeline: CPU `Llama-3.2-3B` Leads Operator-Ready Rate (`66.67%`) *(Priority: 10/10)* `[Verified by Testing]`
+- **Problem identified:** On v1 prompts, Small Language Models (SLMs) suffered from prompt contamination (`1.2.1` leak and mixed fix/no-fix rules), late downgrade blocking (`node@16.20.2 → 11.0.0`), and three regular expression (regex) blind spots; after fixing `plc-gateway` `npm` edges (`0.8501 → 0.0095`), the Top-15 queue also shifted.
+- **Impact:** Without clean prompt separation and hard Stage 1 safety gates, small models emit noisy prose while giant models (`120B`) still break air-gap command rules.
+- **Potential fix:** Keep split Fix vs. No-Fix templates without hardcoded versions, pre-inference downgrade gating, 1-line offline CVE summaries, and `ONLINE_COMMAND_PATTERNS` blocking enabled as permanent defaults on every model size.
+- **Methodology:** I re-ran all 4 key models on the aligned `v2_final` Top-15 with hardened `src/03_graphrag_slm.py` and scored them with `evaluate_record_set()` (`outputs/v2_final_comparison.json`).
+- **Results:** CPU `Llama-3.2-3B-Instruct` (`0` VRAM) ranked **#1 in Operator-Ready Rate (ORR) at `66.67%`** (`0.9524` faithfulness, `97.78%` unique mitigations, `0` online violations, `11/15` clean prose), beating `Qwen3.8-27B-FP8` (`60.0%` ORR, `1` online violation, `100.0%` unique), `Gemma-4-E4B-it` (`53.33%` ORR, `0` online violations, `9/15` clean prose), and `openai/gpt-oss-120b` (`40.0%` ORR, **`7`** online-command violations, `12/15` raw clean prose, `100.0%` unique). All 4 models blocked the Rank #13 downgrade pre-inference.
 
-### 4. Offline Syft & Grype Data Guardrails *(Priority: 9/10 — Fixed in v1.0)*
-- **Tag:** `[Verified by Testing]` (spot checks on `bom-ref`, CVSS versions, and edge counts)
-- **Problem identified:** `syft` hash suffixes broke naive `bom-ref == purl` joins (`3/3` spot checks failed), missing distro tags broke OS matching, and older CVSS v2 scores outranked v3.x (`zlib` `8.3 → 7.4`, `sqlite-libs` `8.5 → 7.8`).
-- **Impact:** Bad join keys drop real bugs, mixed CVSS versions distort rankings, and empty `fix.versions: []` entries crash parsers.
-- **Potential fix:** Pin CycloneDX 1.5 with enrichment disabled, keep raw distro tags for `grype`, strip Package URL (`purl`) query tags only after matching, prefer CVSS v3.x, and normalise missing fixes to `"NO_FIX_AVAILABLE"`.
-- **Methodology & results (fixed):** Verified exact 1-to-1 integrity: **`2,021`** `HAS_VULN` edges match **`2,021`** unique `(package, cve_id)` pairs.
+### 4. Scaling Ladder (`3B → 7B → 9B → 27B → 120B`): Higher Prose Quality, Same Downgrade Trap *(Priority: 9/10)* `[Verified by Testing]`
+- **Problem identified:** Because my `3B` CPU model already matched larger models on structured field grounding (`15/15` in v1), I needed to isolate what `7B`, `9B`, `27B`, and `120B` open-weights models actually improve.
+- **Impact:** Separating prose gains from memory cost and safety limits shows when a zero-VRAM shop-floor model is enough and proves deterministic safety checks are needed at every scale.
+- **Potential fix:** Use `Llama-3.2-3B-Instruct` for fast zero-VRAM bulk triage, `Qwen3.5-9B-Q4_K_M` when zero-VRAM clean prose matters more than speed, and `Qwen3.8-27B-FP8` / `openai/gpt-oss-120b` as open-weights quality ceilings—always behind deterministic prose and downgrade gates.
+- **Methodology:** I benchmarked all 5 model scales offline on the same v1 Top-15 GraphRAG inputs (`temperature=0.0`, `seed=42`; `outputs/mistral7b_summary.json`, `outputs/qwen35_9b_summary.json`, `outputs/qwen38_27b_summary.json`, `outputs/gptoss120b_summary_v2.json`).
+- **Results:** Prose cleanliness rose sharply with model size, yet **all 5 scales (`3B → 120B`) blindly copied `node@16.20.2 → 11.0.0`** on Rank #13 before pre-inference gating, proving model scale alone cannot replace deterministic downgrade checks.
 
-### 5. Cycle-Safe Traversal & Sparse SBOM Fallback *(Priority: 9/10 — Fixed in v1.0)*
-- **Tag:** `[Verified by Testing]` (`NetworkX` graph construction and edge counts)
-- **Problem identified:** Shared libraries bled package versions across containers, OS packages (`libc`, `busybox`) formed cycles, and **`465`** packages lacked declared dependency edges.
-- **Impact:** Cross-container bleed invents false risks, recursive Depth-First Search (DFS) hangs on cycles, and disconnected islands score critical bugs as `0.0`.
-- **Potential fix:** Tag edges with container IDs, traverse `G.reverse()` iteratively via `nx.single_source_shortest_path_length()`, attach orphans using `edge_source="fallback_container_membership"`, and fail safe on `sparse_unknown` containers (`rho > 0.50`).
-- **Methodology & results (fixed):** All **`465`** orphans across 5 containers (`plc-gateway`: `448`, `mqtt-broker`: `1`, `vision-defect-ai`: `10`, `ts-historian`: `2`, `shopfloor-hmi`: `4`) now receive `d_eff = 1`, `LOW_SPARSE_SBOM` warnings, and an SSVC `Attend` floor with zero infinite loops.
+| Model (v1 Top-15 GraphRAG) | Hardware | Exact Fields | Clean Prose | Mean Latency (s) | Memory Footprint |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| **Llama-3.2-3B-Instruct** (`Q4_K_M`) | CPU (`0` VRAM) | 15/15 | 6/15 | 15.004 | **3.687 GB RAM** |
+| **Mistral-7B-Instruct-v0.3** | DGX GPU | 14/15 | 14/15 | **7.082** | ~15 GB VRAM |
+| **Qwen3.5-9B** (`Q4_K_M`) | CPU (`0` VRAM) | **15/15** | **15/15** | 72.440 | 8.414 GB RAM |
+| **Qwen3.8-27B-FP8** | DGX GPU | **15/15** | **15/15** | 11.107 | ~33.8 GB VRAM |
+| **openai/gpt-oss-120b** (`max_tokens=2048`) | DGX GPU | **15/15** | 14/15 raw (15/15 sem.) | 32.252 (`72.04 s` wall) | ~66.23 GiB VRAM |
 
-### 6. 8-Model CPU Benchmark & NUMA Socket Pinning *(Priority: 8/10)*
-- **Tag:** `[Verified by Testing]` (120 checklists across 8 quantised `Q4_K_M` models on Xeon CPU, `0` VRAM)
-- **Problem identified:** Launching `12` parallel workers saturated RAM bandwidth (`8.37 → 2.91 tok/s`, TTFT `33.9 → 179.9 s`), and different 3B–4B models varied sharply on `NO_FIX_AVAILABLE` honesty and grammar leaks.
-- **Impact:** I needed one fast, low-memory, rule-compliant model and clear proof that memory bandwidth — not core count — limits CPU speed.
-- **Potential fix:** Pin `1` model per Non-Uniform Memory Access (NUMA) node (`n_threads=16` each, `32` threads total) and score every model on grounding, honesty, leaks, latency, and RAM.
-- **Methodology & results (fixed):** All 6 new NUMA-pinned models (`90` checklists) finished in `770.1 s` (`12.83 min`). **`Llama-3.2-3B-Instruct`** matched **`Gemma-4-E4B`** on exact grounding (`15/15`), `NO_FIX` honesty (`7/7`), and zero leaks while running **`3.7×` faster** (`15.0 s` vs `55.8 s`) on **half the RAM** (`3.69 GB` vs `7.37 GB`). `Qwen3-4B` had `0` leaks, proving `Qwen3.5-4B`'s `16` leaks are model-specific.
+### 5. Blind Position-Swapped LLM-as-a-Judge: `Qwen3.8-27B-FP8` Hits `90.0%` Human Agreement *(Priority: 9/10)* `[Verified by Testing]` `[Cited Research]`
+- **Problem identified:** Regex checks cannot measure soft operational usefulness, yet single-pass LLM judging suffers severe order bias, and `openai/gpt-oss-120b` as a judge agreed with my manual labels on only **`8/15` (`53.3%`)** alerts with **`18/45` (`40.0%`)** position-swap washouts (including `8/15 = 53.3%` on `Llama-3B-v2` vs `Gemma-4-v2`, confirming Zheng et al., *MT-Bench*, NeurIPS 2023).
+- **Impact:** An uncalibrated or single-pass judge turns rankings into noise and misses factual flaws (such as a dropped `shopfloor-hmi` asset or stray `1.2.1` version).
+- **Potential fix:** Keep two-order **MT-Bench** position swapping mandatory, use `Qwen/Qwen3.8-27B-FP8` as the sole default Stage 2 judge behind Stage 1 deterministic gates, and always report raw human agreement alongside Cohen's Kappa ($\kappa$) plus a self-preference note when a model judges its own checklists.
+- **Methodology:** I parallelised `src/05_llm_judge_gptoss.py` (`--workers 30`, cutting a 30-call suite from `~18 min` to `<2 min`), calibrated `Qwen/Qwen3.8-27B-FP8` against 20 hand-scored alerts across 4 worksheets, and ran blind position-swapped comparisons across v1, v2, and `v2_final` (`outputs/judge_qwen27b_*_summary.json`).
+- **Results:** Switching to `Qwen/Qwen3.8-27B-FP8` lifted human agreement from `53.3%` (`8/15`) to **`90.0%` (`18/20`)** and cut washouts from `40.0%` (`18/45`) to **`15.6%` (`7/45`)**, catching both earlier factual misses. Blind win rates: on v1/v2, `Qwen-27B` beat `Llama-3B` **`14–0`**, `Qwen-9B` beat `Llama-3B` **`13–1`**, `gpt-oss-120b` beat `Qwen-9B` **`12–1`**, and `Gemma-4-v2` beat `Llama-3B-v2` **`9–1`**; on `v2_final`, `Gemma-4` beat `Llama-3B` **`11–2`** and `gpt-oss-120b` **`8–4`**, while `Llama-3B` edged `gpt-oss-120b` **`6–5`**.
 
-| Model (`Q4_K_M`) | Setup (`n_threads=16`) | Valid | Exact | `NO_FIX` | Speculative | Leaks | Mean Lat (s) | Gen tok/s | Peak RAM (GB) |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Gemma-4-E4B-it** *(baseline)* | Unpinned | 15/15 | 15/15 | **7/7** | 1/15 | 0 | 55.8 | 7.11 | 7.37 |
-| **Qwen3.5-4B** *(baseline)* | Unpinned | 15/15 | 15/15 | 5/7 | 11/15 | 15/15 (`16`) | 57.7 | 7.95 | 4.33 |
-| **Llama-3.2-3B-Instruct** | NUMA Node 1 | **15/15** | **15/15** | **7/7** | **0/15** | **0** | **15.0** | **19.17** | **3.69** |
-| **SmolLM3-3B** | NUMA Node 1 | 15/15 | 15/15 | 1/7 | 1/15 | 0 | **12.1** | **20.02** | **3.48** |
-| **Qwen3-4B-Instruct-2507** | NUMA Node 0 | 15/15 | 15/15 | 1/7 | 4/15 | 0 | 15.7 | 16.36 | 4.57 |
-| **Phi-4-Mini-Instruct** | NUMA Node 0 | 15/15 | 15/15 | 0/7 | 0/15 | 0 | 16.3 | 14.78 | 4.09 |
-| **Ministral-3-3B-Instruct** | NUMA Node 0 | 15/15 | 13/15 | 0/7 | 12/15 | 0 | 17.3 | 18.12 | 3.90 |
-| **IBM-Granite-4.0-Micro** | NUMA Node 1 | 15/15 | 15/15 | 1/7 | 8/15 | 0 | 18.3 | 19.09 | 3.80 |
+### 6. Web-Search Cloud LLMs Add Real Fixes & Root Causes (`Claude Sonnet 5.6 Med`) *(Priority: 9/10)* `[Verified by Testing]` `[Cited Research]`
+- **Problem identified:** Early offline `Llama-3.2-3B` checklists gave generic package-level impact text with `0/15` CVE-specific root causes (Recall-Oriented Understudy for Gisting Evaluation [ROUGE-L] `0.136–0.172` against `Claude Sonnet 5.6 Med`; TruLens RAG Triad Answer Relevance `6/10`, Datta et al., TruEra 2023) and missed upstream fixes on `7/15` `NO_FIX_AVAILABLE` rows.
+- **Impact:** Factory engineers need real exploit triggers, accurate upstream patch lines, and practical air-gapped workarounds rather than generic boilerplate.
+- **Potential fix:** Bundle signed offline CVE summaries and upstream release lines in v2.0 so offline SLMs capture this domain depth without leaving the air gap.
+- **Methodology:** I computed Term Frequency–Inverse Document Frequency (TF-IDF) cosine similarity and ran a manual row-by-row audit across all 15 CVEs against three web-search cloud LLMs (`outputs/websearch_semantic_analysis.json`).
+- **Results:** Low text overlap reflected real added technical depth: **`Claude Sonnet 5.6 Med`** gave the strongest factory advice (**`0.0555`** cosine overlap, **`14/15`** distinct upstream fixes, **`14/15`** strict root causes, `1/15` follow-up advisory `GHSA-hmw2-7cc7-3qxx`—vs `0/15` fixes / `8/15` root causes for `Gemini Helium-Medium`, and `0/15` / `0/15` for `GPT-6 Luna`), naming practical offline controls (disabling Brotli encoding, HTTP/2 server push, `SSL_free_buffers`, XML document type definitions, and SQLite `FTS5`).
 
-### 7. MIG Memory Parser & SHA-256 Metadata Tagger *(Priority: 8/10 — Fixed in v1.0)*
-- **Tag:** `[Verified by Testing]` (`nvidia-smi` output and JSONL verification)
-- **Problem identified:** Plain `nvidia-smi` fallback parsed a BAR1 row (`128.0 GB`) instead of the MIG slice (`91136 MiB`), and saved JSONL rows kept stale `gemma4` labels from an earlier wrapper.
-- **Impact:** Inaccurate GPU readings and wrong model tags weaken audit reproducibility even when metrics are correct.
-- **Potential fix:** Ignore BAR1 rows in `check_dgx_gpu_preflight()` and stamp exact filenames plus SHA-256 hashes without re-running inference.
-- **Methodology & results (fixed):** Fixed parser reads **`78.22 / 89.0 GB`** (`80100 / 91136 MiB`, `14` active processes). `--tag-metadata-only` (`0` VRAM) stamped `model_key: "llama32_3b"`, `Llama-3.2-3B-Instruct-Q4_K_M.gguf`, and SHA-256 `6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff` onto all **15/15** rows of both saved JSONLs.
+### 7. Consumer Laptop Benchmark: CPU vs. RTX 4050 CUDA *(Priority: 9/10)* `[Verified by Testing]`
+- **Problem identified:** Server Xeon timings (`224` threads, `2.0 TiB` RAM) are far stronger than a typical UK small-factory computer.
+- **Impact:** Without a consumer-hardware test, I could not prove how fast my offline SLM runs on an ordinary laptop with or without a GPU.
+- **Potential fix:** Benchmark the exact `Llama-3.2-3B-Instruct-Q4_K_M.gguf` weights locally on both CPU (`-ngl 0`, `n_threads=8`) and an entry-level laptop GPU (`-ngl 99`).
+- **Methodology:** I ran `src/benchmark_laptop.py` on Top-3 GraphRAG alerts (`n_ctx=2048`, `temperature=0.0`, `seed=42`) on an AMD Ryzen 7 7840HS + RTX 4050 (`outputs/laptop_benchmark.json`).
+- **Results:** Laptop CPU averaged **`26.908 s`** (`6.102 s` TTFT, `13.68` gen tok/s, `3.767 GB` RAM, `0 MiB` VRAM delta—about `6.7 min` for Top-15), while the RTX 4050 cut mean latency **`5.5×`** to **`4.871 s`** (`0.345 s` TTFT [`17.7×` faster], `61.74` gen tok/s, `2.671 GB` RAM, `2,289 MiB` VRAM delta—about `73 s` for Top-15).
 
-### 8. Sensitivity Stability & KEV Exploit Gap *(Priority: 7/10)*
-- **Tag:** `[Verified by Testing]` (4×5 parameter grid and CISA KEV overlap test)
-- **Problem identified:** I needed to check whether `R_prop` rankings collapse under different weights or align with real-world active exploits.
-- **Impact:** Brittle parameters would undermine trust, while missing exploit signals limit real-world prioritisation.
-- **Potential fix:** Sweep hop decay $\gamma$ and aggregation weight $\alpha$, and test against **`1,867`** CISA KEV entries (`8` matched).
-- **Methodology & results (fixed):** Changing $\gamma$ from `0.85` to `0.70` kept **`10/10`** Top-10 overlap (`Spearman = 0.9856`), `0.50` kept **`8/10`** (`Spearman = 0.9467`), and the 4×5 grid stayed very stable (`Spearman 0.9611–1.0000`). However, KEV `NDCG@10` trailed CVSS-only (`0.1089` vs `0.1776`), guiding my v2.0 plan to add KEV + EPSS feeds.
+### 8. Offline SBOM Ingestion, Cycle-Safe Graph & `npm` Path Recovery *(Priority: 8/10)* `[Verified by Testing]`
+- **Problem identified:** `syft` hash suffixes broke naive `bom-ref == purl` joins (`3/3` failed), mixed CVSS v2/v3 scores distorted severity (`zlib` `8.3 → 7.4`, `sqlite-libs` `8.5 → 7.8`), OS packages (`libc`, `busybox`) formed cycles, and `465` packages (`448/527` in `plc-gateway`) lacked declared dependency edges.
+- **Impact:** Bad join keys drop real bugs, recursive Depth-First Search (DFS) hangs on cycles, and orphan islands either score `0.0` or flood the top queue with blunt fallback links.
+- **Potential fix:** Pin CycloneDX 1.5 with enrichment off, strip Package URL (`purl`) query tags only after matching, prefer CVSS v3.x, traverse `G.reverse()` iteratively via `nx.single_source_shortest_path_length()`, infer `npm` `/node_modules/` edges, and attach remaining orphans safely via `fallback_container_membership`.
+- **Methodology:** I implemented all guardrails in `src/01_collect_inputs.sh` and `src/02_graph_risk.py` and ran the `pytest` suite.
+- **Results:** Verified exact 1-to-1 integrity (**`2,021`** `HAS_VULN` edges = `2,021` unique `(package, cve_id)` pairs), cut `plc-gateway`'s orphan ratio from **`0.8501` to `0.0095`** (`515` `inferred_npm_path` edges; total fallback edges dropped `465 → 22`; all `5/5` containers `ok_for_reachability`), with **`34/34`** `pytest` passing.
 
-### 9. Text-Only CPU Model Choice & Compact 2-Hop Prompt *(Priority: 7/10)*
-- **Tag:** `[Personal Opinion]` (architecture choice) · `[Verified by Testing]` (token budget checks)
-- **Problem identified:** Splunk's `Lev-3B` (`cisco-ai/lev-3b`) uses a pointer head and cannot emit free-form JSON repair checklists.
-- **Impact:** I needed text-only generative models that fit comfortably inside CPU RAM with `<500`-token contexts.
-- **Potential fix:** Keep `n_ctx=2048`, cap paths to the top 3 highest-criticality assets, and use a single strict British English `SYSTEM_PROMPT` (`max 481` tokens on `Gemma-4-E4B`, `457` on `Qwen3.5-4B`).
-- **Methodology & results (fixed):** All **`15/15`** GraphRAG contexts stayed under `500` tokens, and `Llama-3.2-3B-Instruct` (`3.687 GB`) plus `Gemma-4-E4B` (`7.37 GB`) serve as my locked v1.0 primary models.
+### 9. 8-Model CPU Screening & NUMA Socket Pinning *(Priority: 8/10)* `[Verified by Testing]` `[Personal Opinion]`
+- **Problem identified:** Launching `12` parallel CPU workers saturated RAM bandwidth (`8.37 → 2.91 tok/s`, TTFT `33.9 → 179.9 s`), pointer-head models like `cisco-ai/lev-3b` cannot emit free-form JSON checklists, and 3B–4B models varied sharply on `NO_FIX_AVAILABLE` honesty and grammar leaks.
+- **Impact:** I needed one fast, low-memory, rule-compliant CPU model and proof that memory bandwidth—not core count—limits offline CPU speed.
+- **Potential fix:** Pin `1` model per Non-Uniform Memory Access (NUMA) node (`n_threads=16` each) and select the best text-only `Q4_K_M` model on honesty, leaks, latency, and RAM.
+- **Methodology:** I generated `120` checklists across 8 quantised models (`n_ctx=2048`, `0` VRAM, all contexts `<500` tokens).
+- **Results:** **`Llama-3.2-3B-Instruct`** matched `Gemma-4-E4B-it` on exact grounding (`15/15`), `NO_FIX` honesty (`7/7`), and `0` leaks while running **`3.7×` faster** (`15.0 s` vs `55.8 s`) on **half the RAM** (`3.69 GB` vs `7.37 GB`). `Qwen3-4B` had `0` leaks, proving `Qwen3.5-4B`'s `16` leaks were model-specific.
 
-**Reference `SYSTEM_PROMPT` used in `src/03_graphrag_slm.py`:**
+| Model (`Q4_K_M`, CPU `0` VRAM) | Exact | `NO_FIX` | Speculative | Leaks | Mean Lat (s) | Gen tok/s | Peak RAM (GB) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Llama-3.2-3B-Instruct** *(NUMA 1)* | **15/15** | **7/7** | **0/15** | **0** | **15.0** | **19.17** | **3.69** |
+| **Gemma-4-E4B-it** *(unpinned)* | 15/15 | **7/7** | 1/15 | 0 | 55.8 | 7.11 | 7.37 |
+| **SmolLM3-3B** *(NUMA 1)* | 15/15 | 1/7 | 1/15 | 0 | **12.1** | **20.02** | **3.48** |
+| **Qwen3-4B-Instruct-2507** *(NUMA 0)* | 15/15 | 1/7 | 4/15 | 0 | 15.7 | 16.36 | 4.57 |
+| **Phi-4-Mini-Instruct** *(NUMA 0)* | 15/15 | 0/7 | 0/15 | 0 | 16.3 | 14.78 | 4.09 |
+| **Ministral-3-3B-Instruct** *(NUMA 0)* | 13/15 | 0/7 | 12/15 | 0 | 17.3 | 18.12 | 3.90 |
+| **IBM-Granite-4.0-Micro** *(NUMA 1)* | 15/15 | 1/7 | 8/15 | 0 | 18.3 | 19.09 | 3.80 |
+| **Qwen3.5-4B** *(unpinned)* | 15/15 | 5/7 | 11/15 | 15/15 (`16`) | 57.7 | 7.95 | 4.33 |
 
-```text
-You are an offline Operational Technology (OT) security assistant for a UK manufacturing plant.
-Return ONLY a valid JSON object matching this exact schema (all 8 fields required):
-- "cve_id": string (exact CVE/advisory ID from the context)
-- "package": string (exact package name from the context)
-- "installed_version": string (exact installed version from the context)
-- "fixed_version": string (exact fixed version from the context, or "NO_FIX_AVAILABLE" if none)
-- "affected_assets": array of strings (exact asset_id values from the context)
-- "operational_impact": string (2-3 short plain-English sentences explaining physical factory risk)
-- "offline_upgrade_steps": array of 2-3 short strings (air-gapped repair steps)
-- "airgapped_mitigation": array of 2-3 short strings (immediate OT compensating controls)
+### 10. Hardened Evaluation Gate Catches Hidden Model & Scanner Defects *(Priority: 8/10)* `[Verified by Testing]`
+- **Problem identified:** Early checks missed dropped assets in `assets_grounded`, `"newest"` wording, `airgapped_mitigation` leaks, JSON-key leaks, and extra online commands (`yum`, `dnf`, `yarn add`, `go get`, `git clone https://`), while one upstream downgrade capped all models at `14/15` ORR.
+- **Impact:** Loose checks inflated weak-model scores and blurred the line between model errors and upstream scanner bugs.
+- **Potential fix:** Keep asset-recall checks, expanded prose/offline-command regexes, and separate System vs. Model-Only ORR active in `src/04_eval_harness.py` and `src/compute_orr.py`.
+- **Methodology:** I applied all six audit upgrades, added `VCS` KEV `NDCG@10 = 0.2243`, cleaned unused imports across 4 scripts, and ran `tests/test_orr.py`.
+- **Results:** Tightened checks caught real defects (`Mistral-7B` dropped to `14/15` Field Gate, v1 `Llama-3.2-3B` rose to `3` unsafe-latest flags, `Qwen3.5-4B` hit `15/15` JSON-key leaks), with `34/34` `pytest` passing.
 
-STRICT RULES:
-1. Copy cve_id, package, installed_version, fixed_version, and affected_assets EXACTLY from the provided 2-hop subgraph. Never invent versions or asset names.
-2. The shop-floor network is 100% air-gapped. NEVER suggest running online commands (such as apt-get update, apk add, pip install, npm install, curl, wget, or docker pull) directly on the factory gateway. Always rebuild or patch on an isolated staging build host, verify cryptographic checksums, and transfer signed images offline.
-3. If fixed_version is "NO_FIX_AVAILABLE", state clearly in offline_upgrade_steps that no upstream fix exists yet and focus on vendor tracking, isolated staging tests, and compensating controls.
-4. Use clear British English. Keep every list item concise (under 25 words).
-
-Example JSON:
-{"cve_id":"CVE-2099-0001","package":"example-lib","installed_version":"1.2.0","fixed_version":"1.2.1","affected_assets":["plc-gateway"],"operational_impact":"A flaw in example-lib affects plc-gateway, which bridges shop-floor controllers. Exploitation could disrupt production lines.","offline_upgrade_steps":["Pin example-lib to 1.2.1 in the staging Dockerfile and rebuild the container image offline.","Export the signed image archive, verify its SHA-256 checksum, and transfer via approved offline media.","Load and restart the container during a planned maintenance window, then confirm version 1.2.1."],"airgapped_mitigation":["Restrict plc-gateway traffic to its dedicated OT VLAN and allowlist controller ports only.","Enable read-only root filesystem and monitor gateway logs for unexpected restarts."]}
-```
-
-### 10. Frontier Cloud LLM (GPT-6 Luna) Also Scores 0/15 Without Graph Context *(Logged: 2026-12-27)*
-- **What we saw:** Without our 2-hop Graph-Retrieval-Augmented Generation (GraphRAG) context, ChatGPT (`GPT-6 Luna`) scored **0/15** on exact ground-truth triage both with web search off (`outputs/chatgpt_nograph.json`) and with web search on (`outputs/chatgpt_nograph_websearch.json`), returning `"UNKNOWN"` for versions and `[]` for `affected_assets` (with `0` online-command violations and `15/15` clean prose).
-- **Why it matters:** Even a massive cloud Large Language Model (LLM) with live internet access cannot know which package versions or shop-floor assets sit inside private factory containers, proving that the local Software Bill of Materials (SBOM) and graph layer is essential — not just a cheap workaround.
-- **Decision / next step:** Run **Experiment B** (the same Top-15 alerts *with* the 2-hop GraphRAG context) in a fresh ChatGPT (`GPT-6 Luna`) chat next to measure the true quality ceiling against our offline Small Language Model (SLM).
-
-### 11. Local 3B SLM Matches GPT-6 Luna on Grounding with GraphRAG, Trails on Prose *(Logged: 2026-12-27)*
-- **What we saw:** With 2-hop GraphRAG context (web search off, `outputs/chatgpt_graphrag.json`), ChatGPT (`GPT-6 Luna`) scored **15/15** schema valid, **15/15** exact field match (`0.0%` field hallucinations), **0** online-command violations, and **15/15** clean prose — matching our air-gapped `Llama-3.2-3B-Instruct` on all structured fields while beating it on prose (`15/15` vs `6/15` clean). Even `GPT-6 Luna` copied `fixed_version: "11.0.0"` on Rank #13 (`node@16.20.2`), though it hedged in prose to validate that version first.
-- **Why it matters:** GraphRAG closes the field-grounding gap between a 3B offline Small Language Model (SLM) and a massive cloud Large Language Model (LLM) inside 3.69 GB of memory, while showing that prose obedience and automatic downgrade checks (`check_fix_version_order()`) are the real remaining gaps for factory safety.
-- **Decision / next step:** Keep `Llama-3.2-3B-Instruct` as the offline v1.0 baseline, cite `GPT-6 Luna`'s **15/15** prose score as the ceiling benchmark in the Warwick report, and prioritise two-template prompts plus automated prose gating in v2.0.
-
-### 12. Gemini Helium-Medium (Web Search ON) Also Scores 0/15 Without Graph Context *(Logged: 2026-12-27)*
-- **What we saw:** In Experiment A (No-Graph, web search on, `outputs/gemini_helium_medium_nograph_websearch.json`), `Gemini Helium-Medium` passed **15/15** strict schema checks using the placeholder `"INVENTORY_REQUIRED"`, scored **15/15** clean prose and **0** online-command violations, defaulted all **15** `fixed_version` values to `"NO_FIX_AVAILABLE"` (accidentally matching 7/15 unpatched rows and missing 8/15 fixable ones), and scored **0/15** on exact ground-truth triage.
-- **Why it matters:** Even when a cloud Large Language Model (LLM) retrieves accurate Common Vulnerabilities and Exposures (CVE) summaries from the web, **4 out of 4** No-Graph runs (`Llama-3.2-3B`, `GPT-6 Luna` web off/on, and `Gemini Helium-Medium` web on) still scored **0/15** without local Software Bill of Materials (SBOM) and graph context.
-- **Decision / next step:** Run **Experiment B** (2-hop GraphRAG) on `Gemini Helium-Medium` next to compare its prose obedience and downgrade handling against `GPT-6 Luna` and our offline 3B Small Language Model (SLM).
-
-### 12. Real Laptop Benchmark: CPU vs. RTX 4050 CUDA *(Priority: 9/10 — Verified on Hardware: 2026-12-27)*
-- **Tag:** `[Verified by Testing]` (local Windows laptop, exact bit-for-bit `Llama-3.2-3B-Instruct-Q4_K_M.gguf`, SHA-256 `6c1a2b41...`, `llama.cpp b13723`, Top-3 GraphRAG alerts, `n_ctx=2048`, `temperature=0.0`, `seed=42`)
-- **Laptop specs:** AMD Ryzen 7 7840HS (`8` cores / `16` threads, max `3.80 GHz`), **`15.29 GB` RAM**, NVIDIA GeForce RTX 4050 Laptop GPU (**`6,141 MiB` VRAM**, driver `610.91`), Windows 11 Home Single Language, Python `3.14.7`.
-- **Problem identified:** Earlier runtime numbers came from a dual-socket Intel Xeon server (`224` threads, `2.0 TiB` RAM), which is far stronger than a typical UK small-factory computer.
-- **Impact:** Without a consumer-hardware test, I could not prove how fast my offline Small Language Model (SLM) runs on a normal laptop with or without a Graphics Processing Unit (GPU).
-- **Potential fix:** Run the exact same model weights locally via `src/benchmark_laptop.py` on both CPU (`-ngl 0`, `n_threads=8`) and RTX 4050 CUDA (`-ngl 99`, all layers offloaded).
-- **Methodology & results (tested):** Both backends passed **`3/3` (`100.0%`)** strict schema validation.
-  - **Laptop CPU (`-ngl 0`):** startup `4.268 s` | mean TTFT **`6.102 s`** | mean latency **`26.908 s`** (`p50`: `26.228 s`, `p95`: `31.148 s`) | **`13.68` gen tok/s** (`10.90` overall) | peak RAM **`3.767 GB`** | **`0 MiB`** VRAM delta.
-  - **Laptop RTX 4050 CUDA (`-ngl 99`):** startup `3.910 s` | mean TTFT **`0.345 s`** (**`17.7×` faster**) | mean latency **`4.871 s`** (`p50`: `4.977 s`, `p95`: `5.258 s`, **`5.5×` faster**) | **`61.74` gen tok/s** (`58.84` overall, **`4.5×` faster**) | peak RAM **`2.671 GB`** | **`2,289 MiB`** VRAM delta (`354 → 2,643 MiB` of `6,141 MiB`).
-  - **Practical takeaway:** Even on a normal 16 GB laptop CPU (`0` GPU), the Top-15 triage batch finishes in ~**6.7 minutes** (`15 × 26.9 s`). With an entry-level RTX 4050 (`2.2 GB` VRAM used), the same Top-15 finishes in ~**73 seconds** (`15 × 4.9 s`).
+### 11. Parameter Sensitivity Stability & Compact Context Sweep (`k=3 → 5`) *(Priority: 7/10)* `[Verified by Testing]`
+- **Problem identified:** I needed to verify whether `R_prop` rankings hold up under different weights and whether larger context caps (`k=4, 5` / `8192` tokens) improve output quality.
+- **Impact:** Brittle parameters would weaken trust in prioritisation, while oversized context windows waste CPU RAM.
+- **Potential fix:** Keep `gamma=0.85, alpha=0.15` as stable defaults, fold offline KEV/EPSS feeds into v2.0, and raise default `MAX_CONTEXT_ASSETS` from `3` to `4` so small `3B` models never drop a 4th affected asset.
+- **Methodology:** I ran a 4×5 parameter sweep (`gamma ∈ {0.60, 0.75, 0.85, 0.95}`, `alpha ∈ {0.0, 0.1, 0.15, 0.3, 0.5}`; `outputs/sensitivity_sweep.json`) and swept `MAX_CONTEXT_ASSETS` (`3 → 4 → 5`) on `Qwen3.8-27B-FP8` (`outputs/qwen38_ctx_sweep_summary.json`).
+- **Results:** `R_prop` stayed highly stable across the full 4×5 grid (`Spearman 0.9553–1.0000`, `0` low-criticality alerts in `19/20` cells), while baseline KEV `NDCG@10 = 0.1776` (tying CVSS-only; `0.2583` at `alpha=0.0`) confirmed the value of adding offline KEV/EPSS feeds. On `Qwen3.8-27B-FP8`, `k=3` (`918.2` tok, `11.441 s`), `k=4` (`923.1` tok, `11.169 s`), and `k=5` (`923.1` tok, `11.183 s`) all scored `15/15` exact and `15/15` clean prose, proving `k=4` costs only ~`5` extra tokens.

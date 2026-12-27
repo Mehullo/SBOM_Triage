@@ -3,8 +3,8 @@
 Serialises deterministic 2-hop NetworkX ego-graphs (strictly <500 tokens) for
 the Top-15 prioritised risks and runs local 4-bit quantised Small Language
 Models (SLMs) on CPU via `llama-cpp-python` (`n_gpu_layers=0, n_threads=8,
-n_ctx=2048, temperature=0.0, seed=42`) with strict Pydantic v2 JSON grammar
-enforcement (`RemediationChecklist`).
+n_ctx=2048, temperature=0.0, seed=42`) using Graph-Retrieval-Augmented Generation
+(GraphRAG) with strict Pydantic v2 JSON grammar enforcement (`RemediationChecklist`).
 
 Zero external internet calls are made by this script. Model GGUF files must
 already exist locally under `.cache/models/` (downloaded during setup with
@@ -13,6 +13,9 @@ multimodal projector `mmproj` weights omitted for text-only execution).
 Logs Time to First Token (TTFT), generation tokens/sec, total latency (s),
 peak Resident Set Size (RSS) memory (`psutil` + `resource`), and online-command
 policy violations per checklist, checkpointing each result to JSONL.
+
+Authorship note: All architectural decisions are mine; I used AI to polish
+comments and look up less common syntax.
 """
 
 from __future__ import annotations
@@ -21,7 +24,10 @@ import argparse
 import json
 import os
 import re
-import resource
+try:
+    import resource
+except ImportError:  # Windows does not ship the POSIX `resource` module
+    resource = None
 import sys
 import time
 from pathlib import Path
@@ -62,25 +68,146 @@ ONLINE_COMMAND_PATTERNS: List[Tuple[str, re.Pattern[str]]] = [
     ("docker-pull", re.compile(r"\bdocker\s+pull\b", re.IGNORECASE)),
 ]
 
-SYSTEM_PROMPT = """You are an offline Operational Technology (OT) security assistant for a UK manufacturing plant.
+SYSTEM_PROMPT_FIX = """You are an offline Operational Technology (OT) security assistant for a UK manufacturing plant.
 Return ONLY a valid JSON object matching this exact schema (all 8 fields required):
-- "cve_id": string (exact CVE/advisory ID from the context)
+- "cve_id": string (exact CVE or advisory ID from the context)
 - "package": string (exact package name from the context)
 - "installed_version": string (exact installed version from the context)
-- "fixed_version": string (exact fixed version from the context, or "NO_FIX_AVAILABLE" if none)
+- "fixed_version": string (exact fixed version from the context)
 - "affected_assets": array of strings (exact asset_id values from the context)
 - "operational_impact": string (2-3 short plain-English sentences explaining physical factory risk)
 - "offline_upgrade_steps": array of 2-3 short strings (air-gapped repair steps)
 - "airgapped_mitigation": array of 2-3 short strings (immediate OT compensating controls)
 
 STRICT RULES:
-1. Copy cve_id, package, installed_version, fixed_version, and affected_assets EXACTLY from the provided 2-hop subgraph. Never invent versions or asset names.
-2. The shop-floor network is 100% air-gapped. NEVER suggest running online commands (such as apt-get update, apk add, pip install, npm install, curl, wget, or docker pull) directly on the factory gateway. Always rebuild or patch on an isolated staging build host, verify cryptographic checksums, and transfer signed images offline.
-3. If fixed_version is "NO_FIX_AVAILABLE", state clearly in offline_upgrade_steps that no upstream fix exists yet and focus on vendor tracking, isolated staging tests, and compensating controls.
-4. Use clear British English. Keep every list item concise (under 25 words).
+1. Copy cve_id, package, installed_version, fixed_version, and affected_assets EXACTLY from the provided context. Never invent or guess version numbers or asset names.
+2. Reference the exact fixed_version from the context in offline_upgrade_steps. Never say "no upstream fix" and never write "latest version".
+3. The shop-floor network is 100% air-gapped. NEVER suggest running online commands (such as apt-get update, apk add, pip install, npm install, curl, wget, or docker pull) directly on the factory gateway. Always rebuild or patch on an isolated staging build host, verify cryptographic checksums, and transfer signed images offline.
+4. Use clear British English. Keep every list item concise (under 25 words)."""
 
-Example JSON:
-{"cve_id":"CVE-2099-0001","package":"example-lib","installed_version":"1.2.0","fixed_version":"1.2.1","affected_assets":["plc-gateway"],"operational_impact":"A flaw in example-lib affects plc-gateway, which bridges shop-floor controllers. Exploitation could disrupt production lines.","offline_upgrade_steps":["Pin example-lib to 1.2.1 in the staging Dockerfile and rebuild the container image offline.","Export the signed image archive, verify its SHA-256 checksum, and transfer via approved offline media.","Load and restart the container during a planned maintenance window, then confirm version 1.2.1."],"airgapped_mitigation":["Restrict plc-gateway traffic to its dedicated OT VLAN and allowlist controller ports only.","Enable read-only root filesystem and monitor gateway logs for unexpected restarts."]}"""
+SYSTEM_PROMPT_NO_FIX = """You are an offline Operational Technology (OT) security assistant for a UK manufacturing plant.
+Return ONLY a valid JSON object matching this exact schema (all 8 fields required):
+- "cve_id": string (exact CVE or advisory ID from the context)
+- "package": string (exact package name from the context)
+- "installed_version": string (exact installed version from the context)
+- "fixed_version": string (exact FIXED_VERSION value from the context, such as "NO_FIX_AVAILABLE" or "SUSPECT_ADVISORY_DOWNGRADE_REVIEW_REQUIRED")
+- "affected_assets": array of strings (exact asset_id values from the context)
+- "operational_impact": string (2-3 short plain-English sentences explaining physical factory risk)
+- "offline_upgrade_steps": array of 2-3 short strings (air-gapped next steps without an upstream patch)
+- "airgapped_mitigation": array of 2-3 short strings (immediate OT compensating controls)
+
+STRICT RULES:
+1. Copy cve_id, package, installed_version, fixed_version, and affected_assets EXACTLY from the provided context. Never invent or guess version numbers or asset names.
+2. No verified upstream fix is ready to install. State clearly in offline_upgrade_steps that no upstream fix is available yet (or that a suspect advisory downgrade needs manual review) and focus on vendor tracking, isolated staging tests, and compensating controls. Never tell engineers to pin or install the vulnerable installed_version, and never write "latest version".
+3. The shop-floor network is 100% air-gapped. NEVER suggest running online commands (such as apt-get update, apk add, pip install, npm install, curl, wget, or docker pull) directly on the factory gateway.
+4. Use clear British English. Keep every list item concise (under 25 words)."""
+
+# Backward-compatible alias for scripts that import SYSTEM_PROMPT directly
+SYSTEM_PROMPT = SYSTEM_PROMPT_FIX
+
+SUSPECT_DOWNGRADE_TOKEN = "SUSPECT_ADVISORY_DOWNGRADE_REVIEW_REQUIRED"
+MAX_CVE_SUMMARY_CHARS = 220
+
+
+def _normalize_version(version: str) -> str:
+    """Normalise a version string by trimming spaces, lowercasing, and dropping leading `v`/`V`."""
+    cleaned = str(version).strip().lower()
+    if re.match(r"^v\d", cleaned):
+        cleaned = cleaned[1:]
+    return cleaned
+
+
+def _parse_version_tuple(version: str) -> Optional[Tuple[Tuple[int, ...], int]]:
+    """Parse common semver and Alpine (`1.2.3-r4`) version strings for ordering checks."""
+    cleaned = _normalize_version(version)
+    if not cleaned or cleaned == "no_fix_available":
+        return None
+    match = re.match(r"^(\d+(?:\.\d+)*)(?:-r(\d+))?", cleaned)
+    if not match:
+        return None
+    core = tuple(int(part) for part in match.group(1).split("."))
+    rev = int(match.group(2)) if match.group(2) is not None else 0
+    return core, rev
+
+
+def check_fix_version_order(installed_version: str, fixed_version: str) -> Dict[str, Any]:
+    """Check whether `fixed_version` is newer than `installed_version` before inference.
+
+    Flags advisories that suggest a downgrade (for example, `node@16.20.2` -> `11.0.0`).
+    """
+    norm_inst = _normalize_version(installed_version)
+    norm_fix = _normalize_version(fixed_version)
+    if not norm_fix or norm_fix == "no_fix_available":
+        return {
+            "status": "NO_FIX_AVAILABLE",
+            "is_downgrade": False,
+            "installed_version": installed_version,
+            "fixed_version": fixed_version,
+        }
+
+    p_inst = _parse_version_tuple(norm_inst)
+    p_fix = _parse_version_tuple(norm_fix)
+    if p_inst is None or p_fix is None:
+        return {
+            "status": "UNPARSED_VERSION",
+            "is_downgrade": False,
+            "installed_version": installed_version,
+            "fixed_version": fixed_version,
+        }
+
+    inst_core, inst_rev = p_inst
+    fix_core, fix_rev = p_fix
+    max_len = max(len(inst_core), len(fix_core))
+    inst_pad = inst_core + (0,) * (max_len - len(inst_core))
+    fix_pad = fix_core + (0,) * (max_len - len(fix_core))
+
+    if (fix_pad, fix_rev) < (inst_pad, inst_rev):
+        return {
+            "status": "SUSPECT_ADVISORY_DOWNGRADE",
+            "is_downgrade": True,
+            "installed_version": installed_version,
+            "fixed_version": fixed_version,
+        }
+    if (fix_pad, fix_rev) == (inst_pad, inst_rev):
+        return {
+            "status": "SAME_AS_INSTALLED",
+            "is_downgrade": False,
+            "installed_version": installed_version,
+            "fixed_version": fixed_version,
+        }
+    return {
+        "status": "OK_UPGRADE",
+        "is_downgrade": False,
+        "installed_version": installed_version,
+        "fixed_version": fixed_version,
+    }
+
+
+def resolve_fix_routing(risk: Dict[str, Any]) -> Tuple[str, str, str, Dict[str, Any]]:
+    """Gate suspect downgrades before inference and choose the matching system prompt.
+
+    Returns `(effective_fixed_version, system_prompt, prompt_variant, order_check)`.
+    """
+    installed = str(risk.get("installed_version", ""))
+    raw_fixed = str(risk.get("fixed_version", "NO_FIX_AVAILABLE"))
+    order_check = check_fix_version_order(installed, raw_fixed)
+
+    if order_check["is_downgrade"]:
+        return SUSPECT_DOWNGRADE_TOKEN, SYSTEM_PROMPT_NO_FIX, "no_fix", order_check
+    if order_check["status"] == "NO_FIX_AVAILABLE":
+        return "NO_FIX_AVAILABLE", SYSTEM_PROMPT_NO_FIX, "no_fix", order_check
+    return raw_fixed, SYSTEM_PROMPT_FIX, "fix", order_check
+
+
+def _truncate_cve_summary(summary: str, max_chars: int = MAX_CVE_SUMMARY_CHARS) -> str:
+    """Normalise a CVE summary to one short line so total context stays under 500 tokens."""
+    single_line = " ".join(summary.split())
+    if len(single_line) <= max_chars:
+        return single_line
+    clipped = single_line[: max_chars - 3].rsplit(" ", 1)[0].rstrip(" ,;:")
+    if not clipped:
+        clipped = single_line[: max_chars - 3].rstrip()
+    return f"{clipped}..."
 
 
 def load_asset_profiles(path: Path) -> Dict[str, Dict[str, Any]]:
@@ -98,12 +225,24 @@ def load_top_risks(path: Path, limit: Optional[int] = None) -> List[Dict[str, An
     return risks
 
 
+DEFAULT_MAX_CONTEXT_ASSETS = int(os.getenv("MAX_CONTEXT_ASSETS", "3"))
+DEFAULT_N_CTX = int(os.getenv("LLM_CONTEXT_LEN", "2048"))
+
+
 def serialize_2hop_subgraph(
     risk: Dict[str, Any],
     asset_map: Dict[str, Dict[str, Any]],
-    max_paths: int = 3,
+    max_paths: Optional[int] = None,
 ) -> str:
-    """Serialise one Top-15 risk's 2-hop NetworkX subgraph into <500 tokens."""
+    """Serialise one Top-15 risk's 2-hop NetworkX subgraph into a compact context block.
+
+    Caps affected asset profiles and dependency paths to the top `k` highest-criticality
+    assets (`MAX_CONTEXT_ASSETS` env var, default `3`), appending an explicit count for
+    any omitted lower-criticality dependents.
+    """
+    if max_paths is None:
+        max_paths = int(os.getenv("MAX_CONTEXT_ASSETS", str(DEFAULT_MAX_CONTEXT_ASSETS)))
+
     # Sort affected assets by physical criticality (highest first)
     raw_assets = list(risk.get("affected_assets", []))
     sorted_assets = sorted(
@@ -111,35 +250,51 @@ def serialize_2hop_subgraph(
         key=lambda aid: (-float(asset_map.get(aid, {}).get("c_phys", 0.0)), aid),
     )
 
+    shown_assets = sorted_assets[:max_paths]
+    extra_assets = max(0, len(sorted_assets) - len(shown_assets))
+
     asset_lines: List[str] = []
-    for aid in sorted_assets:
+    for aid in shown_assets:
         prof = asset_map.get(aid, {})
         role = prof.get("role", "Edge Asset")
         c_phys = prof.get("c_phys", 0.0)
         isa = prof.get("isa95_level", "Unknown")
         asset_lines.append(f"- {aid}: {role} (C_phys={c_phys:.2f}, {isa})")
+    if extra_assets > 0:
+        asset_lines.append(f"- (+ {extra_assets} lower-criticality dependent(s) omitted for brevity)")
 
-    # Cap dependency paths to top `max_paths` highest-criticality assets
+    # Cap dependency paths to top `max_paths` highest-criticality assets (1 shortest path each)
     all_paths = list(risk.get("dependency_paths", []))
     shown_paths = all_paths[:max_paths]
     extra_paths = max(0, len(all_paths) - len(shown_paths))
 
     path_lines = [f"- {p}" for p in shown_paths]
     if extra_paths > 0:
-        path_lines.append(f"- (+ {extra_paths} lower-criticality affected asset path(s) omitted for brevity)")
+        path_lines.append(f"- (+ {extra_paths} lower-criticality dependent(s) omitted for brevity)")
+
+    effective_fixed_version, _, _, _ = resolve_fix_routing(risk)
 
     lines = [
         f"ALERT RANK: #{risk['rank']} | SSVC: {risk.get('ssvc_bucket', 'Attend')}",
         f"CVE_ID: {risk['cve_id']} (Severity: {risk.get('severity', 'Unknown')}, CVSS: {risk['cvss_max']})",
-        f"PACKAGE: {risk['package']} | INSTALLED_VERSION: {risk['installed_version']} | ECOSYSTEM: {risk.get('ecosystem', 'unknown')}",
-        f"FIXED_VERSION: {risk['fixed_version']}",
-        f"PROPAGATED_RISK_SCORE: {risk['propagated_risk_score']:.4f} | DIRECT_DEPENDENTS (in_degree): {risk['in_degree']}",
-        f"AFFECTED_ASSETS (exact IDs): {', '.join(sorted_assets)}",
-        "ASSET PROFILES:",
-        *asset_lines,
-        "2-HOP DEPENDENCY PATHS (top criticality):",
-        *path_lines,
     ]
+
+    raw_summary = risk.get("cve_summary")
+    if isinstance(raw_summary, str) and raw_summary.strip():
+        lines.append(f"CVE_SUMMARY: {_truncate_cve_summary(raw_summary)}")
+
+    lines.extend(
+        [
+            f"PACKAGE: {risk['package']} | INSTALLED_VERSION: {risk['installed_version']} | ECOSYSTEM: {risk.get('ecosystem', 'unknown')}",
+            f"FIXED_VERSION: {effective_fixed_version}",
+            f"PROPAGATED_RISK_SCORE: {risk['propagated_risk_score']:.4f} | DIRECT_DEPENDENTS (in_degree): {risk['in_degree']}",
+            f"AFFECTED_ASSETS (exact IDs): {', '.join(sorted_assets)}",
+            "ASSET PROFILES:",
+            *asset_lines,
+            "DEPENDENCY PATHS (top criticality, up to 3 hops):",
+            *path_lines,
+        ]
+    )
 
     if risk.get("reachability_confidence") == "LOW_SPARSE_SBOM":
         lines.append(
@@ -168,9 +323,12 @@ def get_memory_gb() -> Tuple[float, float]:
     """Return (current_rss_gb, peak_rss_gb) for this process."""
     proc = psutil.Process(os.getpid())
     current_rss_gb = proc.memory_info().rss / (1024 ** 3)
-    # On Linux ru_maxrss is in KiB; on Windows resource module is unavailable (this runs on DGX Linux)
-    ru_maxrss_kib = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-    peak_rss_gb = ru_maxrss_kib / (1024 ** 2)
+    if resource is not None:
+        # On Linux ru_maxrss is in KiB
+        ru_maxrss_kib = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        peak_rss_gb = ru_maxrss_kib / (1024 ** 2)
+    else:
+        peak_rss_gb = current_rss_gb
     return round(current_rss_gb, 4), round(max(current_rss_gb, peak_rss_gb), 4)
 
 
@@ -240,11 +398,12 @@ def generate_checklist(
     max_tokens: int = 512,
 ) -> Dict[str, Any]:
     """Run one air-gapped GraphRAG checklist generation with streaming telemetry."""
+    effective_fixed_version, system_prompt, prompt_variant, order_check = resolve_fix_routing(risk)
     context_tokens = len(llm.tokenize(context_block.encode("utf-8"), add_bos=False))
-    system_tokens = len(llm.tokenize(SYSTEM_PROMPT.encode("utf-8"), add_bos=False))
+    system_tokens = len(llm.tokenize(system_prompt.encode("utf-8"), add_bos=False))
 
     messages = [
-        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "system", "content": system_prompt},
         {"role": "user", "content": context_block},
     ]
 
@@ -301,6 +460,9 @@ def generate_checklist(
         "package_expected": risk["package"],
         "installed_version_expected": risk["installed_version"],
         "fixed_version_expected": risk["fixed_version"],
+        "fixed_version_prompted": effective_fixed_version,
+        "prompt_template": prompt_variant,
+        "fix_version_order_status": order_check["status"],
         "affected_assets_expected": risk["affected_assets"],
         "context_tokens": context_tokens,
         "system_tokens": system_tokens,
@@ -424,7 +586,7 @@ def parse_args() -> argparse.Namespace:
         help="Optional comma-separated rank numbers to process (e.g. '1,2,3') for parallel batch sharding.",
     )
     parser.add_argument("--n-threads", type=int, default=8, help="CPU threads for llama.cpp (default: 8).")
-    parser.add_argument("--n-ctx", type=int, default=2048, help="Context window tokens (default: 2048).")
+    parser.add_argument("--n-ctx", type=int, default=DEFAULT_N_CTX, help="Context window tokens (env: LLM_CONTEXT_LEN, default: 2048).")
     parser.add_argument("--max-tokens", type=int, default=512, help="Max completion tokens per checklist.")
     parser.add_argument("--resume", action="store_true", help="Skip already-checkpointed alerts in output JSONL.")
     parser.add_argument("--sanity-check", action="store_true", help="Run Micro-step 3.1 CPU 'Say OK' check only.")
@@ -464,7 +626,7 @@ def main() -> int:
     if args.check_tokens_only:
         all_risks = load_top_risks(args.risks_json, limit=15)
         for r in all_risks:
-            ctx = serialize_2hop_subgraph(r, asset_map, max_paths=3)
+            ctx = serialize_2hop_subgraph(r, asset_map, max_paths=DEFAULT_MAX_CONTEXT_ASSETS)
             toks = len(llm.tokenize(ctx.encode("utf-8"), add_bos=False))
             flag = "OK" if toks < 500 else "EXCEEDS_500"
             if r["rank"] in {1, 5, 15}:
@@ -494,7 +656,7 @@ def main() -> int:
                 print(f"[SKIP] Rank #{risk['rank']:02d} {risk['cve_id']} already checkpointed.")
                 continue
 
-            ctx = serialize_2hop_subgraph(risk, asset_map, max_paths=3)
+            ctx = serialize_2hop_subgraph(risk, asset_map, max_paths=DEFAULT_MAX_CONTEXT_ASSETS)
             rec = generate_checklist(llm, risk, ctx, schema, max_tokens=args.max_tokens)
             rec["model_key"] = args.model
             rec["model_name"] = model_label

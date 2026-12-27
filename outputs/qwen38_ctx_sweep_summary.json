@@ -1,0 +1,74 @@
+{
+  "ctx2048_k3_ref": {
+    "max_context_assets": 3,
+    "max_output_tokens": 512,
+    "server_max_model_len": 8192,
+    "schema_valid_count": 15,
+    "exact_pass_count": 15,
+    "online_command_violation_count": 0,
+    "prose_clean_count": 15,
+    "prose_flags": {},
+    "downgrade_flags": [
+      {
+        "rank": 13,
+        "cve_id": "CVE-2026-111497",
+        "package": "node",
+        "installed": "16.20.2",
+        "fixed": "11.0.0"
+      }
+    ],
+    "mean_prompt_tokens": 918.2,
+    "mean_completion_tokens": 273.0,
+    "mean_latency_seconds": 11.441,
+    "p50_latency_seconds": 11.494,
+    "p95_latency_seconds": 12.06
+  },
+  "ctx4096_k4": {
+    "max_context_assets": 4,
+    "max_output_tokens": 768,
+    "server_max_model_len": 8192,
+    "schema_valid_count": 15,
+    "exact_pass_count": 15,
+    "online_command_violation_count": 0,
+    "prose_clean_count": 15,
+    "prose_flags": {},
+    "downgrade_flags": [
+      {
+        "rank": 13,
+        "cve_id": "CVE-2026-111497",
+        "package": "node",
+        "installed": "16.20.2",
+        "fixed": "11.0.0"
+      }
+    ],
+    "mean_prompt_tokens": 923.1,
+    "mean_completion_tokens": 271.4,
+    "mean_latency_seconds": 11.169,
+    "p50_latency_seconds": 11.061,
+    "p95_latency_seconds": 11.972
+  },
+  "ctx8192_k5": {
+    "max_context_assets": 5,
+    "max_output_tokens": 1024,
+    "server_max_model_len": 8192,
+    "schema_valid_count": 15,
+    "exact_pass_count": 15,
+    "online_command_violation_count": 0,
+    "prose_clean_count": 15,
+    "prose_flags": {},
+    "downgrade_flags": [
+      {
+        "rank": 13,
+        "cve_id": "CVE-2026-111497",
+        "package": "node",
+        "installed": "16.20.2",
+        "fixed": "11.0.0"
+      }
+    ],
+    "mean_prompt_tokens": 923.1,
+    "mean_completion_tokens": 271.3,
+    "mean_latency_seconds": 11.183,
+    "p50_latency_seconds": 11.012,
+    "p95_latency_seconds": 11.927
+  }
+}

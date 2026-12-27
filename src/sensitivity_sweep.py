@@ -69,7 +69,7 @@ def compute_ndcg_at_k(relevances: list[int], k: int = 10) -> float:
 
 def main() -> int:
     gr = _load_graph_risk()
-    G, hyperparams, orphan_report = gr.build_cyber_physical_graph()
+    G, _, orphan_report = gr.build_cyber_physical_graph()
     sparse_assets = {aid for aid, info in orphan_report.items() if info.get("sparse_warning")}
 
     # Map every Package node -> set of ALL attached CVE IDs (for accurate KEV matching)

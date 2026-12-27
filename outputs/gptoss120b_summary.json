@@ -1,0 +1,18 @@
+{
+  "model_id": "openai/gpt-oss-120b",
+  "mode": "graphrag",
+  "concurrent_workers": 4,
+  "wall_seconds": 74.1,
+  "count": 15,
+  "schema_valid_count": 0,
+  "exact_pass_count": 0,
+  "online_command_violation_count": 0,
+  "prose_clean_count": 0,
+  "prose_flags": {
+    "missing_checklist": 15
+  },
+  "downgrade_flags": [],
+  "mean_latency_seconds": 18.545,
+  "p50_latency_seconds": 18.162,
+  "p95_latency_seconds": 19.608
+}
