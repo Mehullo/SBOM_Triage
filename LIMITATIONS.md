@@ -16,10 +16,10 @@ A short list of the main gaps in **EdgeSBOM-Triage** and the key improvements ne
 
 ---
 
-### 1. Large Models Still Break Air-Gap Rules Without Hard Safety Gates *(Priority: 10/10)* `[Verified by Testing]`
-- **Problem identified:** On my refreshed `v2_final` Top-15 alerts (`outputs/v2_final_comparison.json`), `openai/gpt-oss-120b` (`66.23 GiB` VRAM) produced **`7`** forbidden online-command violations (dropping to **`40.0%`** Operator-Ready Rate [ORR]), and `Qwen3.8-27B-FP8` produced **`1`** (`60.0%` ORR), whereas CPU `Llama-3.2-3B-Instruct` (`66.67%` ORR) and `Gemma-4-E4B-it` (`53.33%` ORR) both had **`0`** online-command violations.
-- **Impact:** Raw model size (`120B`) does not guarantee obedience to air-gapped factory safety rules—without automated checks, a giant model can still tell an engineer to run online package commands on an isolated gateway.
-- **Potential fix:** Keep `ONLINE_COMMAND_PATTERNS` blocking enabled as a mandatory Stage 1 gate in front of every model size, and add an automatic retry loop whenever a draft triggers an online-command flag.
+### 1. Large Models Still Need Fixed Safety Checks *(Priority: 10/10)* `[Verified by Testing]`
+- **Problem identified:** In the `v3` run, `gpt-oss-120b` wrote `3` `apk add` steps that left out the offline option, and copied a stray version number into `3` checklists.
+- **Impact:** A larger model does not always follow offline factory rules, so an engineer could follow an unclear step.
+- **Potential fix:** Keep the online-command check on for every model size, and add an automatic retry when a draft fails it.
 
 ### 2. Small Language Model Prose Obedience & Prompt Hygiene Gap *(Priority: 10/10)* `[Verified by Testing]` `[Personal Opinion]`
 - **Problem identified:** On my initial v1 single-prompt setup, `Llama-3.2-3B-Instruct` (CPU, `3.687 GB` RAM, `0` VRAM) trailed `Qwen3.8-27B-FP8` (GPU, `~33.8 GB` VRAM) heavily on prose cleanliness (**`6/15` vs `15/15`**) and mitigation variety (**`51.1%` vs `87.5%`**), because a hardcoded example version (`1.2.1`) and mixed fix/no-fix instructions caused leaks and recycled boilerplate. Three regular expression (regex) blind spots in `audit_prose_consistency()` also hid flaws on weaker models (`Phi-4-Mini`, `Qwen3.5-4B`) before hardening.
@@ -28,15 +28,13 @@ A short list of the main gaps in **EdgeSBOM-Triage** and the key improvements ne
 - **Methodology:** I split `src/03_graphrag_slm.py` into separate Fix and No-Fix templates with no hardcoded example versions, patched the three regex blind spots in `src/04_eval_harness.py`, and re-ran the aligned `v2_final` Top-15 offline.
 - **Results:** `Llama-3.2-3B-Instruct` jumped from **`40.0%`** to **`66.67%` ORR** (`11/15` clean prose, **`97.78%`** unique mitigations, `0` contradictory no-fix claims, `0` pinned vulnerable versions, and `0` `1.2.1` leaks), though **`4`** `unacknowledged_no_fix` rows remain on `Llama-3.2-3B` and **`6`** polite phrasings were flagged on `Gemma-4-E4B-it`.
 
-### 3. Stale Scanner Fixes & Missing Root-Cause Context *(Priority: 9/10)* `[Verified by Testing]`
-- **Problem identified:** `grype` reported `fixed_version: "11.0.0"` on `CVE-2026-111497` for both `node@16.20.2` (Rank #13) and `brotli-libs@1.0.9-r14` (Rank #4), whereas live-web `Claude Sonnet 5.6 Med` confirmed real upstream fixes (`22.23.4 / 24.22.1 / 26.12.1` for `node` and `1.2.1` for `brotli`). `grype` also marked **`7`** rows `NO_FIX_AVAILABLE` where upstream or Alpine fixes exist, and early offline subgraphs carried no Common Vulnerabilities and Exposures (CVE) advisory summary (`0/15` root causes on `Llama-3.2-3B`).
-- **Impact:** Strict grounding stops invented fields, but it also copies broken scanner downgrades verbatim and denies engineers feature-level root-cause advice when no packaged patch exists.
-- **Potential fix:** Cross-check `grype` patch versions against signed offline distribution advisories before inference, and bundle richer 2–3 line offline CVE root-cause summaries in each Graph-Retrieval-Augmented Generation (GraphRAG) context block.
-- **Methodology:** I added `check_fix_version_order()` pre-inference downgrade gating and offline 1-line CVE summaries to `src/03_graphrag_slm.py` and `src/04_eval_harness.py`.
-- **Results:** The gate automatically flagged `node@16.20.2 → 11.0.0` as `SUSPECT_ADVISORY_DOWNGRADE` before generation, so all 4 `v2_final` models passed the downgrade gate cleanly (`0` downgrade advice emitted).
+### 3. Copied Facts and Missing Root Causes *(Priority: 9/10)* `[Verified by Testing]`
+- **Problem identified:** Models copy the fix version they are given, even when it is wrong (see entry 12), and early checklists had no root cause for the flaw (`0/15` on `Llama-3.2-3B`).
+- **Impact:** One wrong input can reach the engineer through every model.
+- **Potential fix:** Check fix versions against signed offline package lists before the model writes, and add 2–3 line root-cause summaries.
 
 ### 4. Asset-Profile Truncation at `MAX_CONTEXT_ASSETS=3` Drops the 4th Asset *(Priority: 9/10)* `[Verified by Testing]` `[Cited Research]`
-- **Problem identified:** On `v2_final` `Llama-3.2-3B-Instruct`, both asset-completeness misses (`13/15` `assets_complete`; Rank #1 `musl` and Rank #2 `zlib`) dropped **`shopfloor-hmi`**—the exact 4th affected asset trimmed from the profile and path lists when `MAX_CONTEXT_ASSETS=3` (Context Recall `93.55%`, Es et al., *RAGAS*, EACL 2024, `arXiv:2309.15217`).
+- **Problem identified:** In the `v2_final` and `v3` runs, both `Llama-3.2-3B-Instruct` asset misses (`13/15` complete; Rank #1 `musl` and Rank #2 `zlib`) dropped **`shopfloor-hmi`**—the exact 4th affected asset trimmed from the profile and path lists when `MAX_CONTEXT_ASSETS=3` (Context Recall `93.55%`, Es et al., *RAGAS*, EACL 2024, `arXiv:2309.15217`).
 - **Impact:** Even when the missing asset name appears in the header line, small `3B` models copy only assets that have a full profile and dependency path, which can hide an impacted shop-floor screen from engineers.
 - **Potential fix:** Raise the default `MAX_CONTEXT_ASSETS` from `3` to `4` (or match the fleet size for small plants), which adds only ~`5` prompt tokens (`918.2 → 923.1` tokens in my context sweep) and raises Context Recall to `100%`.
 
@@ -78,3 +76,13 @@ A short list of the main gaps in **EdgeSBOM-Triage** and the key improvements ne
 - **Problem identified:** This v1.0 baseline covers `5` pinned containers (`4,654` edges), 4-bit quantised models, and automated audits without human operator trials. Fixed-hop `NetworkX` lookup is instant at this scale, so an agentic graph loop is not needed yet.
 - **Impact:** It proves offline feasibility cleanly, but larger factory fleets (dozens of containers and tens of thousands of nodes) could exceed fixed-hop lookup, and operator trust still needs real-world validation.
 - **Potential fix:** Expand to 15–20 industrial edge containers, evaluate an autonomous agentic graph parser inspired by **KG-Agent** (Jiang et al., *arXiv:2402.11163*, 2024) for larger graphs, and test checklist clarity with UK OT engineers.
+
+### 12. My Code, Not the Scanner, Caused the False `11.0.0` Fix *(Logged: 2026-12-28)*
+- **What we saw:** `grype` suggested `22.23.4` for `node`, but `src/02_graph_risk.py` takes the first listed fix (`11.0.0`) and then copied it to `brotli-libs`, which has no listed fix; the first fix differs from the suggested one in `53` of `752` multi-fix matches across my `5` scan files.
+- **Why it matters:** An engineer could be told to install a version that does not exist, and my earlier notes wrongly blame the scanner.
+- **How to improve it later:** Use the scanner's suggested version, store fixes per package instead of per Common Vulnerabilities and Exposures (CVE) ID, then re-run the ranking and all model tests. Done on 2026-12-28: the code is fixed, and the ranking and all offline model tests were re-run (`outputs/v3/`).
+
+### 13. "No Fix" Hides Fixes in Newer Base Images *(Logged: 2026-12-28)*
+- **What we saw:** `6` of the `7` "no fix" alerts in my Top-15 have no fix in Alpine 3.18, but each has one in a newer Alpine release.
+- **Why it matters:** My checklists tell the engineer to wait for the vendor, when the useful step is to plan a newer base image.
+- **How to improve it later:** Add an offline Alpine security list and a third label, "fixed in a newer base image".

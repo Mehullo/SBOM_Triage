@@ -361,3 +361,30 @@ def test_expanded_online_command_patterns():
     )
     # Offline yarn add should not trigger a violation
     assert eh.detect_online_command_violations(_chk("Run yarn add lodash --offline."), "") == []
+
+
+def test_online_command_check_allows_warnings_and_offline_installs() -> None:
+    """Warnings and copied-file installs pass; real online commands still fail."""
+    from src.online_commands import find_online_commands
+
+    for safe in (
+        "No online package manager commands (e.g., apk update) are permitted on the air-gapped network.",
+        "Do not run apt-get update, apk add, or pip install on the gateway.",
+        "Never use docker pull on the factory floor.",
+        "Install with apk add --allow-untrusted from the approved USB.",
+        "Install using apk add --force-overwrite libssl3-3.1.6-r0.apk in the maintenance window.",
+    ):
+        assert find_online_commands(safe) == [], safe
+
+    for unsafe in (
+        "Run apk update on the gateway.",
+        "Run apk add curl.",
+        "Install it using apk add.",
+        "Do not wait, run apk add curl.",
+        "Do not use the old image; docker pull the new one.",
+        "Do not run apk update. Run apk update on the gateway.",
+        "Do not reboot. Run apt-get install openssl.",
+        "No fix is listed, so run apk upgrade.",
+        "Run apk add curl, then copy new.apk to USB.",
+    ):
+        assert find_online_commands(unsafe), unsafe

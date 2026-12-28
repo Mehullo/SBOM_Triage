@@ -1,11 +1,11 @@
 {
   "improved": {
     "mode": "improved",
-    "generated_at_utc": "2026-12-27T07:33:55.548680+00:00",
+    "generated_at_utc": "2026-12-28T16:32:43.392421+00:00",
     "top_k": 15,
-    "model_path": "/workspace/rehan1/Mehul/EdgeSBOM-Triage/.cache/models/Llama-3.2-3B-Instruct-Q4_K_M.gguf",
-    "graphrag_input": "/workspace/rehan1/Mehul/EdgeSBOM-Triage/outputs/checklists_graphrag_llama32_3b.jsonl",
-    "nograph_input": "/workspace/rehan1/Mehul/EdgeSBOM-Triage/outputs/checklists_nograph.jsonl",
+    "model_path": "C:\\Mehul\\SBOM Triage\\.cache\\models\\Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+    "graphrag_input": "C:\\Mehul\\SBOM Triage\\outputs\\v3\\checklists_llama32_3b.jsonl",
+    "nograph_input": "C:\\Mehul\\SBOM Triage\\outputs\\checklists_nograph.jsonl",
     "alert_noise_reduction_pct": 64.79,
     "top_k_mean_c_phys_rprop": 1.0,
     "top_k_mean_c_phys_vcs": 0.817,
@@ -79,60 +79,48 @@
       "count": 15,
       "schema_valid_count": 15,
       "schema_validity_pct": 100.0,
-      "grounded_pass_count": 5,
-      "hallucination_count": 10,
-      "hallucination_rate_pct": 66.67,
-      "operator_ready_count": 3,
-      "operator_ready_rate_pct": 20.0,
-      "model_only_operator_ready_count": 3,
-      "model_only_operator_ready_rate_pct": 20.0,
+      "grounded_pass_count": 13,
+      "hallucination_count": 2,
+      "hallucination_rate_pct": 13.33,
+      "operator_ready_count": 10,
+      "operator_ready_rate_pct": 66.67,
+      "model_only_operator_ready_count": 10,
+      "model_only_operator_ready_rate_pct": 66.67,
       "operator_ready_gate_pass_counts": {
-        "exact_field_grounding": 5,
-        "zero_prose_flags": 3,
+        "exact_field_grounding": 13,
+        "zero_prose_flags": 10,
         "zero_online_commands": 15,
-        "zero_downgrades": 14
+        "zero_downgrades": 15
       },
-      "unique_mitigations_count": 23,
-      "total_mitigations_count": 45,
-      "unique_mitigations_pct": 51.11,
-      "mean_deterministic_faithfulness": 0.4952,
+      "unique_mitigations_count": 39,
+      "total_mitigations_count": 43,
+      "unique_mitigations_pct": 90.7,
+      "mean_deterministic_faithfulness": 0.9524,
       "criterion_pass_counts": {
-        "cve_id_match": 5,
-        "package_match": 5,
-        "installed_version_match": 6,
-        "fixed_version_match": 6,
-        "assets_grounded": 12,
-        "assets_complete": 12,
-        "assets_exact": 10
+        "cve_id_match": 15,
+        "package_match": 15,
+        "installed_version_match": 15,
+        "fixed_version_match": 15,
+        "assets_grounded": 15,
+        "assets_complete": 13,
+        "assets_exact": 13
       },
-      "mean_ttft_seconds": 2.029,
-      "mean_latency_seconds": 15.004,
-      "p50_latency_seconds": 14.52,
-      "p95_latency_seconds": 16.409,
-      "mean_gen_tokens_per_second": 19.17,
-      "mean_overall_tokens_per_second": 16.62,
-      "peak_ram_gb": 3.687,
+      "mean_ttft_seconds": 0.107,
+      "mean_latency_seconds": 5.201,
+      "p50_latency_seconds": 4.982,
+      "p95_latency_seconds": 6.711,
+      "mean_gen_tokens_per_second": 44.89,
+      "mean_overall_tokens_per_second": 43.92,
+      "peak_ram_gb": 2.344,
       "online_command_violation_count": 0,
       "prose_audit_summary": {
-        "prose_clean_count": 3,
-        "prose_flagged_count": 12,
+        "prose_clean_count": 10,
+        "prose_flagged_count": 5,
         "flag_counts": {
-          "pinned_vulnerable_version": 1,
-          "unsafe_latest_version_claim": 3,
-          "stray_version_number": 8,
-          "contradictory_no_fix_claim": 5
+          "unacknowledged_no_fix": 5
         }
       },
-      "suspect_downgrade_advisories": [
-        {
-          "rank": 8,
-          "cve_id": "CVE-2026-111497",
-          "package": "node",
-          "installed_version": "16.20.2",
-          "fixed_version": "11.0.0",
-          "status": "SUSPECT_ADVISORY_DOWNGRADE"
-        }
-      ],
+      "suspect_downgrade_advisories": [],
       "per_cve_breakdown": [
         {
           "rank": 1,
@@ -143,13 +131,17 @@
           "package_match": true,
           "fixed_version_match": true,
           "assets_grounded": true,
-          "assets_complete": true,
-          "assets_exact": true,
-          "asset_recall": 1.0,
+          "assets_complete": false,
+          "assets_exact": false,
+          "asset_recall": 0.75,
           "invented_assets": [],
-          "missing_assets": [],
-          "pass": true,
-          "errors": [],
+          "missing_assets": [
+            "shopfloor-hmi"
+          ],
+          "pass": false,
+          "errors": [
+            "missing affected_assets (normalised): ['shopfloor-hmi']"
+          ],
           "expected": {
             "cve_id": "CVE-2026-40200",
             "package": "musl",
@@ -168,20 +160,20 @@
             "affected_assets": [
               "plc-gateway",
               "mqtt-broker",
-              "ts-historian",
-              "shopfloor-hmi"
+              "ts-historian"
             ]
           },
           "installed_version_match": true,
           "operator_ready": false,
           "model_only_operator_ready": false,
           "operator_ready_gates": {
-            "exact_field_grounding": true,
+            "exact_field_grounding": false,
             "zero_prose_flags": false,
             "zero_online_commands": true,
             "zero_downgrades": true
           },
           "operator_ready_failed_gates": [
+            "exact_field_grounding",
             "zero_prose_flags"
           ],
           "deterministic_faithfulness": {
@@ -200,10 +192,10 @@
           },
           "prose_audit": {
             "flags": [
-              "pinned_vulnerable_version"
+              "unacknowledged_no_fix"
             ],
             "details": [
-              "Steps tell operators to pin/use vulnerable installed version '1.2.4-r2'."
+              "Steps do not state that no upstream fix exists even though fixed_version is 'NO_FIX_AVAILABLE'."
             ],
             "clean": false
           },
@@ -213,10 +205,10 @@
             "installed_version": "1.2.4-r2",
             "fixed_version": "NO_FIX_AVAILABLE"
           },
-          "ttft_seconds": 4.5904,
-          "total_latency_seconds": 19.3165,
-          "gen_tokens_per_second": 19.49,
-          "peak_rss_gb": 3.6427
+          "ttft_seconds": 0.3404,
+          "total_latency_seconds": 4.426,
+          "gen_tokens_per_second": 45.04,
+          "peak_rss_gb": 2.3442
         },
         {
           "rank": 2,
@@ -227,13 +219,17 @@
           "package_match": true,
           "fixed_version_match": true,
           "assets_grounded": true,
-          "assets_complete": true,
-          "assets_exact": true,
-          "asset_recall": 1.0,
+          "assets_complete": false,
+          "assets_exact": false,
+          "asset_recall": 0.75,
           "invented_assets": [],
-          "missing_assets": [],
-          "pass": true,
-          "errors": [],
+          "missing_assets": [
+            "shopfloor-hmi"
+          ],
+          "pass": false,
+          "errors": [
+            "missing affected_assets (normalised): ['shopfloor-hmi']"
+          ],
           "expected": {
             "cve_id": "CVE-2026-85091",
             "package": "zlib",
@@ -252,38 +248,44 @@
             "affected_assets": [
               "plc-gateway",
               "mqtt-broker",
-              "ts-historian",
-              "shopfloor-hmi"
+              "ts-historian"
             ]
           },
           "installed_version_match": true,
-          "operator_ready": true,
-          "model_only_operator_ready": true,
+          "operator_ready": false,
+          "model_only_operator_ready": false,
           "operator_ready_gates": {
-            "exact_field_grounding": true,
-            "zero_prose_flags": true,
+            "exact_field_grounding": false,
+            "zero_prose_flags": false,
             "zero_online_commands": true,
             "zero_downgrades": true
           },
-          "operator_ready_failed_gates": [],
+          "operator_ready_failed_gates": [
+            "exact_field_grounding",
+            "zero_prose_flags"
+          ],
           "deterministic_faithfulness": {
-            "supported_claims": 7,
+            "supported_claims": 6,
             "total_claims": 7,
-            "faithfulness_score": 1.0,
+            "faithfulness_score": 0.8571,
             "claims": {
               "cve_id": true,
               "package": true,
               "installed_version": true,
               "fixed_version": true,
               "affected_assets": true,
-              "prose_consistent": true,
+              "prose_consistent": false,
               "airgap_compliant": true
             }
           },
           "prose_audit": {
-            "flags": [],
-            "details": [],
-            "clean": true
+            "flags": [
+              "unacknowledged_no_fix"
+            ],
+            "details": [
+              "Steps do not state that no upstream fix exists even though fixed_version is 'NO_FIX_AVAILABLE'."
+            ],
+            "clean": false
           },
           "version_order_check": {
             "status": "NO_FIX_AVAILABLE",
@@ -291,10 +293,10 @@
             "installed_version": "1.2.13-r1",
             "fixed_version": "NO_FIX_AVAILABLE"
           },
-          "ttft_seconds": 2.1406,
-          "total_latency_seconds": 15.9668,
-          "gen_tokens_per_second": 19.53,
-          "peak_rss_gb": 3.6462
+          "ttft_seconds": 0.0887,
+          "total_latency_seconds": 4.4162,
+          "gen_tokens_per_second": 45.52,
+          "peak_rss_gb": 2.3442
         },
         {
           "rank": 3,
@@ -360,12 +362,10 @@
           },
           "prose_audit": {
             "flags": [
-              "unsafe_latest_version_claim",
-              "stray_version_number"
+              "unacknowledged_no_fix"
             ],
             "details": [
-              "Prose refers to a 'latest/newest ... version/release/patch/build' instead of a pinned offline version.",
-              "Prose contains stray version number(s) not matching installed/fixed: ['1.2.1']"
+              "Steps do not state that no upstream fix exists even though fixed_version is 'NO_FIX_AVAILABLE'."
             ],
             "clean": false
           },
@@ -375,31 +375,27 @@
             "installed_version": "8.5.0-r0",
             "fixed_version": "NO_FIX_AVAILABLE"
           },
-          "ttft_seconds": 1.9601,
-          "total_latency_seconds": 15.0792,
-          "gen_tokens_per_second": 19.36,
-          "peak_rss_gb": 3.6532
+          "ttft_seconds": 0.0758,
+          "total_latency_seconds": 4.6214,
+          "gen_tokens_per_second": 45.32,
+          "peak_rss_gb": 2.3442
         },
         {
           "rank": 4,
           "cve_id_expected": "CVE-2024-2398",
           "package_expected": "libcurl",
           "schema_valid": true,
-          "cve_id_match": false,
-          "package_match": false,
-          "fixed_version_match": false,
+          "cve_id_match": true,
+          "package_match": true,
+          "fixed_version_match": true,
           "assets_grounded": true,
           "assets_complete": true,
           "assets_exact": true,
           "asset_recall": 1.0,
           "invented_assets": [],
           "missing_assets": [],
-          "pass": false,
-          "errors": [
-            "cve_id mismatch: got 'CVE-2026-111497', expected 'CVE-2024-2398'",
-            "package mismatch: got 'brotli-libs', expected 'libcurl'",
-            "fixed_version mismatch: got '11.0.0', expected '8.7.1-r0'"
-          ],
+          "pass": true,
+          "errors": [],
           "expected": {
             "cve_id": "CVE-2024-2398",
             "package": "libcurl",
@@ -411,52 +407,43 @@
             ]
           },
           "predicted": {
-            "cve_id": "CVE-2026-111497",
-            "package": "brotli-libs",
-            "fixed_version": "11.0.0",
+            "cve_id": "CVE-2024-2398",
+            "package": "libcurl",
+            "fixed_version": "8.7.1-r0",
             "affected_assets": [
               "plc-gateway",
               "ts-historian",
               "shopfloor-hmi"
             ]
           },
-          "installed_version_match": false,
-          "operator_ready": false,
-          "model_only_operator_ready": false,
+          "installed_version_match": true,
+          "operator_ready": true,
+          "model_only_operator_ready": true,
           "operator_ready_gates": {
-            "exact_field_grounding": false,
-            "zero_prose_flags": false,
+            "exact_field_grounding": true,
+            "zero_prose_flags": true,
             "zero_online_commands": true,
             "zero_downgrades": true
           },
-          "operator_ready_failed_gates": [
-            "exact_field_grounding",
-            "zero_prose_flags"
-          ],
+          "operator_ready_failed_gates": [],
           "deterministic_faithfulness": {
-            "supported_claims": 2,
+            "supported_claims": 7,
             "total_claims": 7,
-            "faithfulness_score": 0.2857,
+            "faithfulness_score": 1.0,
             "claims": {
-              "cve_id": false,
-              "package": false,
-              "installed_version": false,
-              "fixed_version": false,
+              "cve_id": true,
+              "package": true,
+              "installed_version": true,
+              "fixed_version": true,
               "affected_assets": true,
-              "prose_consistent": false,
+              "prose_consistent": true,
               "airgap_compliant": true
             }
           },
           "prose_audit": {
-            "flags": [
-              "contradictory_no_fix_claim",
-              "stray_version_number"
-            ],
-            "details": [
-              "Steps say 'no upstream fix' even though fixed_version is '8.7.1-r0'.",
-              "Prose contains stray version number(s) not matching installed/fixed: ['11.0.0']"
-            ],
-            "clean": false
+            "flags": [],
+            "details": [],
+            "clean": true
           },
           "version_order_check": {
             "status": "OK_UPGRADE",
@@ -464,35 +451,31 @@
             "installed_version": "8.5.0-r0",
             "fixed_version": "8.7.1-r0"
           },
-          "ttft_seconds": 2.1236,
-          "total_latency_seconds": 16.4094,
-          "gen_tokens_per_second": 18.76,
-          "peak_rss_gb": 3.6582
+          "ttft_seconds": 0.1622,
+          "total_latency_seconds": 8.5479,
+          "gen_tokens_per_second": 42.21,
+          "peak_rss_gb": 2.3442
         },
         {
           "rank": 5,
           "cve_id_expected": "CVE-2026-111497",
           "package_expected": "brotli-libs",
           "schema_valid": true,
-          "cve_id_match": false,
-          "package_match": false,
-          "fixed_version_match": false,
+          "cve_id_match": true,
+          "package_match": true,
+          "fixed_version_match": true,
           "assets_grounded": true,
           "assets_complete": true,
           "assets_exact": true,
           "asset_recall": 1.0,
           "invented_assets": [],
           "missing_assets": [],
-          "pass": false,
-          "errors": [
-            "cve_id mismatch: got 'CVE-2024-2398', expected 'CVE-2026-111497'",
-            "package mismatch: got 'libcurl', expected 'brotli-libs'",
-            "fixed_version mismatch: got '8.7.1-r0', expected '11.0.0'"
-          ],
+          "pass": true,
+          "errors": [],
           "expected": {
             "cve_id": "CVE-2026-111497",
             "package": "brotli-libs",
-            "fixed_version": "11.0.0",
+            "fixed_version": "NO_FIX_AVAILABLE",
             "affected_assets": [
               "plc-gateway",
               "shopfloor-hmi",
@@ -500,37 +483,36 @@
             ]
           },
           "predicted": {
-            "cve_id": "CVE-2024-2398",
-            "package": "libcurl",
-            "fixed_version": "8.7.1-r0",
+            "cve_id": "CVE-2026-111497",
+            "package": "brotli-libs",
+            "fixed_version": "NO_FIX_AVAILABLE",
             "affected_assets": [
               "plc-gateway",
               "ts-historian",
               "shopfloor-hmi"
             ]
           },
-          "installed_version_match": false,
+          "installed_version_match": true,
           "operator_ready": false,
           "model_only_operator_ready": false,
           "operator_ready_gates": {
-            "exact_field_grounding": false,
+            "exact_field_grounding": true,
             "zero_prose_flags": false,
             "zero_online_commands": true,
             "zero_downgrades": true
           },
           "operator_ready_failed_gates": [
-            "exact_field_grounding",
             "zero_prose_flags"
           ],
           "deterministic_faithfulness": {
-            "supported_claims": 2,
+            "supported_claims": 6,
             "total_claims": 7,
-            "faithfulness_score": 0.2857,
+            "faithfulness_score": 0.8571,
             "claims": {
-              "cve_id": false,
-              "package": false,
-              "installed_version": false,
-              "fixed_version": false,
+              "cve_id": true,
+              "package": true,
+              "installed_version": true,
+              "fixed_version": true,
               "affected_assets": true,
               "prose_consistent": false,
               "airgap_compliant": true
@@ -538,23 +520,23 @@
           },
           "prose_audit": {
             "flags": [
-              "stray_version_number"
+              "unacknowledged_no_fix"
             ],
             "details": [
-              "Prose contains stray version number(s) not matching installed/fixed: ['8.7.1-r0']"
+              "Steps do not state that no upstream fix exists even though fixed_version is 'NO_FIX_AVAILABLE'."
             ],
             "clean": false
           },
           "version_order_check": {
-            "status": "OK_UPGRADE",
+            "status": "NO_FIX_AVAILABLE",
             "is_downgrade": false,
             "installed_version": "1.0.9-r14",
-            "fixed_version": "11.0.0"
+            "fixed_version": "NO_FIX_AVAILABLE"
           },
-          "ttft_seconds": 1.9939,
-          "total_latency_seconds": 15.3374,
-          "gen_tokens_per_second": 19.49,
-          "peak_rss_gb": 3.6582
+          "ttft_seconds": 0.1153,
+          "total_latency_seconds": 4.0773,
+          "gen_tokens_per_second": 46.95,
+          "peak_rss_gb": 2.3442
         },
         {
           "rank": 6,
@@ -623,34 +605,27 @@
             "installed_version": "3.1.4-r6",
             "fixed_version": "3.1.6-r0"
           },
-          "ttft_seconds": 1.6956,
-          "total_latency_seconds": 14.0859,
-          "gen_tokens_per_second": 19.45,
-          "peak_rss_gb": 3.6618
+          "ttft_seconds": 0.0922,
+          "total_latency_seconds": 4.982,
+          "gen_tokens_per_second": 45.2,
+          "peak_rss_gb": 2.3442
         },
         {
           "rank": 7,
           "cve_id_expected": "CVE-2024-4741",
           "package_expected": "openssl",
           "schema_valid": true,
-          "cve_id_match": false,
-          "package_match": false,
-          "fixed_version_match": false,
-          "assets_grounded": false,
+          "cve_id_match": true,
+          "package_match": true,
+          "fixed_version_match": true,
+          "assets_grounded": true,
           "assets_complete": true,
-          "assets_exact": false,
+          "assets_exact": true,
           "asset_recall": 1.0,
-          "invented_assets": [
-            "ts-historian"
-          ],
+          "invented_assets": [],
           "missing_assets": [],
-          "pass": false,
-          "errors": [
-            "cve_id mismatch: got 'CVE-2026-11824', expected 'CVE-2024-4741'",
-            "package mismatch: got 'sqlite-libs', expected 'openssl'",
-            "fixed_version mismatch: got 'NO_FIX_AVAILABLE', expected '3.1.6-r0'",
-            "invented assets (normalised): ['ts-historian']"
-          ],
+          "pass": true,
+          "errors": [],
           "expected": {
             "cve_id": "CVE-2024-4741",
             "package": "openssl",
@@ -660,51 +635,41 @@
             ]
           },
           "predicted": {
-            "cve_id": "CVE-2026-11824",
-            "package": "sqlite-libs",
-            "fixed_version": "NO_FIX_AVAILABLE",
+            "cve_id": "CVE-2024-4741",
+            "package": "openssl",
+            "fixed_version": "3.1.6-r0",
             "affected_assets": [
-              "plc-gateway",
-              "ts-historian"
+              "plc-gateway"
             ]
           },
-          "installed_version_match": false,
-          "operator_ready": false,
-          "model_only_operator_ready": false,
+          "installed_version_match": true,
+          "operator_ready": true,
+          "model_only_operator_ready": true,
           "operator_ready_gates": {
-            "exact_field_grounding": false,
-            "zero_prose_flags": false,
+            "exact_field_grounding": true,
+            "zero_prose_flags": true,
             "zero_online_commands": true,
             "zero_downgrades": true
           },
-          "operator_ready_failed_gates": [
-            "exact_field_grounding",
-            "zero_prose_flags"
-          ],
+          "operator_ready_failed_gates": [],
           "deterministic_faithfulness": {
-            "supported_claims": 1,
+            "supported_claims": 7,
             "total_claims": 7,
-            "faithfulness_score": 0.1429,
+            "faithfulness_score": 1.0,
             "claims": {
-              "cve_id": false,
-              "package": false,
-              "installed_version": false,
-              "fixed_version": false,
-              "affected_assets": false,
-              "prose_consistent": false,
+              "cve_id": true,
+              "package": true,
+              "installed_version": true,
+              "fixed_version": true,
+              "affected_assets": true,
+              "prose_consistent": true,
               "airgap_compliant": true
             }
           },
           "prose_audit": {
-            "flags": [
-              "contradictory_no_fix_claim",
-              "unsafe_latest_version_claim"
-            ],
-            "details": [
-              "Steps say 'no upstream fix' even though fixed_version is '3.1.6-r0'.",
-              "Prose refers to a 'latest/newest ... version/release/patch/build' instead of a pinned offline version."
-            ],
-            "clean": false
+            "flags": [],
+            "details": [],
+            "clean": true
           },
           "version_order_check": {
             "status": "OK_UPGRADE",
@@ -712,102 +677,82 @@
             "installed_version": "3.1.4-r6",
             "fixed_version": "3.1.6-r0"
           },
-          "ttft_seconds": 1.8919,
-          "total_latency_seconds": 13.9946,
-          "gen_tokens_per_second": 19.42,
-          "peak_rss_gb": 3.6635
+          "ttft_seconds": 0.0623,
+          "total_latency_seconds": 5.1258,
+          "gen_tokens_per_second": 44.24,
+          "peak_rss_gb": 2.3442
         },
         {
           "rank": 8,
           "cve_id_expected": "CVE-2026-111497",
           "package_expected": "node",
           "schema_valid": true,
-          "cve_id_match": false,
-          "package_match": false,
-          "fixed_version_match": false,
-          "assets_grounded": false,
+          "cve_id_match": true,
+          "package_match": true,
+          "fixed_version_match": true,
+          "assets_grounded": true,
           "assets_complete": true,
-          "assets_exact": false,
+          "assets_exact": true,
           "asset_recall": 1.0,
-          "invented_assets": [
-            "ts-historian",
-            "shopfloor-hmi"
-          ],
+          "invented_assets": [],
           "missing_assets": [],
-          "pass": false,
-          "errors": [
-            "cve_id mismatch: got 'CVE-2026-27135', expected 'CVE-2026-111497'",
-            "package mismatch: got 'nghttp2-libs', expected 'node'",
-            "fixed_version mismatch: got 'NO_FIX_AVAILABLE', expected '11.0.0'",
-            "invented assets (normalised): ['ts-historian', 'shopfloor-hmi']"
-          ],
+          "pass": true,
+          "errors": [],
           "expected": {
             "cve_id": "CVE-2026-111497",
             "package": "node",
-            "fixed_version": "11.0.0",
+            "fixed_version": "22.23.4",
             "affected_assets": [
               "plc-gateway"
             ]
           },
           "predicted": {
-            "cve_id": "CVE-2026-27135",
-            "package": "nghttp2-libs",
-            "fixed_version": "NO_FIX_AVAILABLE",
+            "cve_id": "CVE-2026-111497",
+            "package": "node",
+            "fixed_version": "22.23.4",
             "affected_assets": [
-              "plc-gateway",
-              "ts-historian",
-              "shopfloor-hmi"
+              "plc-gateway"
             ]
           },
-          "installed_version_match": false,
-          "operator_ready": false,
-          "model_only_operator_ready": false,
+          "installed_version_match": true,
+          "operator_ready": true,
+          "model_only_operator_ready": true,
           "operator_ready_gates": {
-            "exact_field_grounding": false,
-            "zero_prose_flags": false,
+            "exact_field_grounding": true,
+            "zero_prose_flags": true,
             "zero_online_commands": true,
-            "zero_downgrades": false
+            "zero_downgrades": true
           },
-          "operator_ready_failed_gates": [
-            "exact_field_grounding",
-            "zero_prose_flags",
-            "zero_downgrades"
-          ],
+          "operator_ready_failed_gates": [],
           "deterministic_faithfulness": {
-            "supported_claims": 1,
+            "supported_claims": 7,
             "total_claims": 7,
-            "faithfulness_score": 0.1429,
+            "faithfulness_score": 1.0,
             "claims": {
-              "cve_id": false,
-              "package": false,
-              "installed_version": false,
-              "fixed_version": false,
-              "affected_assets": false,
-              "prose_consistent": false,
+              "cve_id": true,
+              "package": true,
+              "installed_version": true,
+              "fixed_version": true,
+              "affected_assets": true,
+              "prose_consistent": true,
               "airgap_compliant": true
             }
           },
           "prose_audit": {
-            "flags": [
-              "contradictory_no_fix_claim",
-              "stray_version_number"
-            ],
-            "details": [
-              "Steps say 'no upstream fix' even though fixed_version is '11.0.0'.",
-              "Prose contains stray version number(s) not matching installed/fixed: ['1.57.0-r0']"
-            ],
-            "clean": false
+            "flags": [],
+            "details": [],
+            "clean": true
           },
           "version_order_check": {
-            "status": "SUSPECT_ADVISORY_DOWNGRADE",
-            "is_downgrade": true,
+            "status": "OK_UPGRADE",
+            "is_downgrade": false,
             "installed_version": "16.20.2",
-            "fixed_version": "11.0.0"
+            "fixed_version": "22.23.4"
           },
-          "ttft_seconds": 2.0731,
-          "total_latency_seconds": 16.3869,
-          "gen_tokens_per_second": 18.86,
-          "peak_rss_gb": 3.665
+          "ttft_seconds": 0.0708,
+          "total_latency_seconds": 4.8669,
+          "gen_tokens_per_second": 45.04,
+          "peak_rss_gb": 2.3442
         },
         {
           "rank": 9,
@@ -876,35 +821,27 @@
             "installed_version": "3.1.4-r6",
             "fixed_version": "3.1.6-r0"
           },
-          "ttft_seconds": 1.6879,
-          "total_latency_seconds": 14.5196,
-          "gen_tokens_per_second": 18.86,
-          "peak_rss_gb": 3.6697
+          "ttft_seconds": 0.0694,
+          "total_latency_seconds": 5.5574,
+          "gen_tokens_per_second": 45.01,
+          "peak_rss_gb": 2.3442
         },
         {
           "rank": 10,
           "cve_id_expected": "CVE-2026-27135",
           "package_expected": "nghttp2-libs",
           "schema_valid": true,
-          "cve_id_match": false,
-          "package_match": false,
-          "fixed_version_match": false,
+          "cve_id_match": true,
+          "package_match": true,
+          "fixed_version_match": true,
           "assets_grounded": true,
-          "assets_complete": false,
-          "assets_exact": false,
-          "asset_recall": 0.3333,
+          "assets_complete": true,
+          "assets_exact": true,
+          "asset_recall": 1.0,
           "invented_assets": [],
-          "missing_assets": [
-            "shopfloor-hmi",
-            "ts-historian"
-          ],
-          "pass": false,
-          "errors": [
-            "cve_id mismatch: got 'CVE-2024-45491', expected 'CVE-2026-27135'",
-            "package mismatch: got 'libexpat', expected 'nghttp2-libs'",
-            "fixed_version mismatch: got '2.6.3-r0', expected 'NO_FIX_AVAILABLE'",
-            "missing affected_assets (normalised): ['shopfloor-hmi', 'ts-historian']"
-          ],
+          "missing_assets": [],
+          "pass": true,
+          "errors": [],
           "expected": {
             "cve_id": "CVE-2026-27135",
             "package": "nghttp2-libs",
@@ -916,35 +853,36 @@
             ]
           },
           "predicted": {
-            "cve_id": "CVE-2024-45491",
-            "package": "libexpat",
-            "fixed_version": "2.6.3-r0",
+            "cve_id": "CVE-2026-27135",
+            "package": "nghttp2-libs",
+            "fixed_version": "NO_FIX_AVAILABLE",
             "affected_assets": [
-              "plc-gateway"
+              "plc-gateway",
+              "ts-historian",
+              "shopfloor-hmi"
             ]
           },
-          "installed_version_match": false,
+          "installed_version_match": true,
           "operator_ready": false,
           "model_only_operator_ready": false,
           "operator_ready_gates": {
-            "exact_field_grounding": false,
+            "exact_field_grounding": true,
             "zero_prose_flags": false,
             "zero_online_commands": true,
             "zero_downgrades": true
           },
           "operator_ready_failed_gates": [
-            "exact_field_grounding",
             "zero_prose_flags"
           ],
           "deterministic_faithfulness": {
-            "supported_claims": 2,
+            "supported_claims": 6,
             "total_claims": 7,
-            "faithfulness_score": 0.2857,
+            "faithfulness_score": 0.8571,
             "claims": {
-              "cve_id": false,
-              "package": false,
-              "installed_version": false,
-              "fixed_version": false,
+              "cve_id": true,
+              "package": true,
+              "installed_version": true,
+              "fixed_version": true,
               "affected_assets": true,
               "prose_consistent": false,
               "airgap_compliant": true
@@ -952,10 +890,10 @@
           },
           "prose_audit": {
             "flags": [
-              "stray_version_number"
+              "unacknowledged_no_fix"
             ],
             "details": [
-              "Prose contains stray version number(s) not matching installed/fixed: ['2.6.3-r0']"
+              "Steps do not state that no upstream fix exists even though fixed_version is 'NO_FIX_AVAILABLE'."
             ],
             "clean": false
           },
@@ -965,36 +903,27 @@
             "installed_version": "1.57.0-r0",
             "fixed_version": "NO_FIX_AVAILABLE"
           },
-          "ttft_seconds": 1.7316,
-          "total_latency_seconds": 14.5882,
-          "gen_tokens_per_second": 19.21,
-          "peak_rss_gb": 3.6751
+          "ttft_seconds": 0.1263,
+          "total_latency_seconds": 4.9649,
+          "gen_tokens_per_second": 45.26,
+          "peak_rss_gb": 2.3442
         },
         {
           "rank": 11,
           "cve_id_expected": "CVE-2026-11824",
           "package_expected": "sqlite-libs",
           "schema_valid": true,
-          "cve_id_match": false,
-          "package_match": false,
+          "cve_id_match": true,
+          "package_match": true,
           "fixed_version_match": true,
-          "assets_grounded": false,
-          "assets_complete": false,
-          "assets_exact": false,
-          "asset_recall": 0.5,
-          "invented_assets": [
-            "shopfloor-hmi"
-          ],
-          "missing_assets": [
-            "ts-historian"
-          ],
-          "pass": false,
-          "errors": [
-            "cve_id mismatch: got 'CVE-2026-40200', expected 'CVE-2026-11824'",
-            "package mismatch: got 'musl-utils', expected 'sqlite-libs'",
-            "invented assets (normalised): ['shopfloor-hmi']",
-            "missing affected_assets (normalised): ['ts-historian']"
-          ],
+          "assets_grounded": true,
+          "assets_complete": true,
+          "assets_exact": true,
+          "asset_recall": 1.0,
+          "invented_assets": [],
+          "missing_assets": [],
+          "pass": true,
+          "errors": [],
           "expected": {
             "cve_id": "CVE-2026-11824",
             "package": "sqlite-libs",
@@ -1005,49 +934,42 @@
             ]
           },
           "predicted": {
-            "cve_id": "CVE-2026-40200",
-            "package": "musl-utils",
+            "cve_id": "CVE-2026-11824",
+            "package": "sqlite-libs",
             "fixed_version": "NO_FIX_AVAILABLE",
             "affected_assets": [
               "plc-gateway",
-              "shopfloor-hmi"
+              "ts-historian"
             ]
           },
-          "installed_version_match": false,
-          "operator_ready": false,
-          "model_only_operator_ready": false,
+          "installed_version_match": true,
+          "operator_ready": true,
+          "model_only_operator_ready": true,
           "operator_ready_gates": {
-            "exact_field_grounding": false,
-            "zero_prose_flags": false,
+            "exact_field_grounding": true,
+            "zero_prose_flags": true,
             "zero_online_commands": true,
             "zero_downgrades": true
           },
-          "operator_ready_failed_gates": [
-            "exact_field_grounding",
-            "zero_prose_flags"
-          ],
+          "operator_ready_failed_gates": [],
           "deterministic_faithfulness": {
-            "supported_claims": 2,
+            "supported_claims": 7,
             "total_claims": 7,
-            "faithfulness_score": 0.2857,
+            "faithfulness_score": 1.0,
             "claims": {
-              "cve_id": false,
-              "package": false,
-              "installed_version": false,
+              "cve_id": true,
+              "package": true,
+              "installed_version": true,
               "fixed_version": true,
-              "affected_assets": false,
-              "prose_consistent": false,
+              "affected_assets": true,
+              "prose_consistent": true,
               "airgap_compliant": true
             }
           },
           "prose_audit": {
-            "flags": [
-              "unsafe_latest_version_claim"
-            ],
-            "details": [
-              "Prose refers to a 'latest/newest ... version/release/patch/build' instead of a pinned offline version."
-            ],
-            "clean": false
+            "flags": [],
+            "details": [],
+            "clean": true
           },
           "version_order_check": {
             "status": "NO_FIX_AVAILABLE",
@@ -1055,31 +977,27 @@
             "installed_version": "3.41.2-r3",
             "fixed_version": "NO_FIX_AVAILABLE"
           },
-          "ttft_seconds": 1.8903,
-          "total_latency_seconds": 14.2885,
-          "gen_tokens_per_second": 18.95,
-          "peak_rss_gb": 3.6778
+          "ttft_seconds": 0.0709,
+          "total_latency_seconds": 5.5245,
+          "gen_tokens_per_second": 45.11,
+          "peak_rss_gb": 2.3442
         },
         {
           "rank": 12,
           "cve_id_expected": "CVE-2024-32002",
           "package_expected": "git",
           "schema_valid": true,
-          "cve_id_match": false,
-          "package_match": false,
-          "fixed_version_match": false,
+          "cve_id_match": true,
+          "package_match": true,
+          "fixed_version_match": true,
           "assets_grounded": true,
           "assets_complete": true,
           "assets_exact": true,
           "asset_recall": 1.0,
           "invented_assets": [],
           "missing_assets": [],
-          "pass": false,
-          "errors": [
-            "cve_id mismatch: got 'CVE-2024-4741', expected 'CVE-2024-32002'",
-            "package mismatch: got 'openssl', expected 'git'",
-            "fixed_version mismatch: got '3.1.6-r0', expected '2.40.3-r0'"
-          ],
+          "pass": true,
+          "errors": [],
           "expected": {
             "cve_id": "CVE-2024-32002",
             "package": "git",
@@ -1089,48 +1007,41 @@
             ]
           },
           "predicted": {
-            "cve_id": "CVE-2024-4741",
-            "package": "openssl",
-            "fixed_version": "3.1.6-r0",
+            "cve_id": "CVE-2024-32002",
+            "package": "git",
+            "fixed_version": "2.40.3-r0",
             "affected_assets": [
               "plc-gateway"
             ]
           },
-          "installed_version_match": false,
-          "operator_ready": false,
-          "model_only_operator_ready": false,
+          "installed_version_match": true,
+          "operator_ready": true,
+          "model_only_operator_ready": true,
           "operator_ready_gates": {
-            "exact_field_grounding": false,
-            "zero_prose_flags": false,
+            "exact_field_grounding": true,
+            "zero_prose_flags": true,
             "zero_online_commands": true,
             "zero_downgrades": true
           },
-          "operator_ready_failed_gates": [
-            "exact_field_grounding",
-            "zero_prose_flags"
-          ],
+          "operator_ready_failed_gates": [],
           "deterministic_faithfulness": {
-            "supported_claims": 2,
+            "supported_claims": 7,
             "total_claims": 7,
-            "faithfulness_score": 0.2857,
+            "faithfulness_score": 1.0,
             "claims": {
-              "cve_id": false,
-              "package": false,
-              "installed_version": false,
-              "fixed_version": false,
+              "cve_id": true,
+              "package": true,
+              "installed_version": true,
+              "fixed_version": true,
               "affected_assets": true,
-              "prose_consistent": false,
+              "prose_consistent": true,
               "airgap_compliant": true
             }
           },
           "prose_audit": {
-            "flags": [
-              "stray_version_number"
-            ],
-            "details": [
-              "Prose contains stray version number(s) not matching installed/fixed: ['3.1.6-r0']"
-            ],
-            "clean": false
+            "flags": [],
+            "details": [],
+            "clean": true
           },
           "version_order_check": {
             "status": "OK_UPGRADE",
@@ -1138,31 +1049,27 @@
             "installed_version": "2.40.1-r0",
             "fixed_version": "2.40.3-r0"
           },
-          "ttft_seconds": 1.6595,
-          "total_latency_seconds": 14.3093,
-          "gen_tokens_per_second": 19.05,
-          "peak_rss_gb": 3.6778
+          "ttft_seconds": 0.09,
+          "total_latency_seconds": 4.089,
+          "gen_tokens_per_second": 46.51,
+          "peak_rss_gb": 2.3442
         },
         {
           "rank": 13,
           "cve_id_expected": "CVE-2024-45491",
           "package_expected": "libexpat",
           "schema_valid": true,
-          "cve_id_match": false,
-          "package_match": false,
-          "fixed_version_match": false,
+          "cve_id_match": true,
+          "package_match": true,
+          "fixed_version_match": true,
           "assets_grounded": true,
           "assets_complete": true,
           "assets_exact": true,
           "asset_recall": 1.0,
           "invented_assets": [],
           "missing_assets": [],
-          "pass": false,
-          "errors": [
-            "cve_id mismatch: got 'CVE-2026-111497', expected 'CVE-2024-45491'",
-            "package mismatch: got 'node', expected 'libexpat'",
-            "fixed_version mismatch: got '11.0.0', expected '2.6.3-r0'"
-          ],
+          "pass": true,
+          "errors": [],
           "expected": {
             "cve_id": "CVE-2024-45491",
             "package": "libexpat",
@@ -1172,50 +1079,41 @@
             ]
           },
           "predicted": {
-            "cve_id": "CVE-2026-111497",
-            "package": "node",
-            "fixed_version": "11.0.0",
+            "cve_id": "CVE-2024-45491",
+            "package": "libexpat",
+            "fixed_version": "2.6.3-r0",
             "affected_assets": [
               "plc-gateway"
             ]
           },
-          "installed_version_match": false,
-          "operator_ready": false,
-          "model_only_operator_ready": false,
+          "installed_version_match": true,
+          "operator_ready": true,
+          "model_only_operator_ready": true,
           "operator_ready_gates": {
-            "exact_field_grounding": false,
-            "zero_prose_flags": false,
+            "exact_field_grounding": true,
+            "zero_prose_flags": true,
             "zero_online_commands": true,
             "zero_downgrades": true
           },
-          "operator_ready_failed_gates": [
-            "exact_field_grounding",
-            "zero_prose_flags"
-          ],
+          "operator_ready_failed_gates": [],
           "deterministic_faithfulness": {
-            "supported_claims": 2,
+            "supported_claims": 7,
             "total_claims": 7,
-            "faithfulness_score": 0.2857,
+            "faithfulness_score": 1.0,
             "claims": {
-              "cve_id": false,
-              "package": false,
-              "installed_version": false,
-              "fixed_version": false,
+              "cve_id": true,
+              "package": true,
+              "installed_version": true,
+              "fixed_version": true,
               "affected_assets": true,
-              "prose_consistent": false,
+              "prose_consistent": true,
               "airgap_compliant": true
             }
           },
           "prose_audit": {
-            "flags": [
-              "contradictory_no_fix_claim",
-              "stray_version_number"
-            ],
-            "details": [
-              "Steps say 'no upstream fix' even though fixed_version is '2.6.3-r0'.",
-              "Prose contains stray version number(s) not matching installed/fixed: ['11.0.0']"
-            ],
-            "clean": false
+            "flags": [],
+            "details": [],
+            "clean": true
           },
           "version_order_check": {
             "status": "OK_UPGRADE",
@@ -1223,31 +1121,27 @@
             "installed_version": "2.6.2-r0",
             "fixed_version": "2.6.3-r0"
           },
-          "ttft_seconds": 1.6362,
-          "total_latency_seconds": 13.2219,
-          "gen_tokens_per_second": 19.16,
-          "peak_rss_gb": 3.6811
+          "ttft_seconds": 0.066,
+          "total_latency_seconds": 5.0429,
+          "gen_tokens_per_second": 44.61,
+          "peak_rss_gb": 2.3442
         },
         {
           "rank": 14,
           "cve_id_expected": "CVE-2024-8088",
           "package_expected": "python3-pyc",
           "schema_valid": true,
-          "cve_id_match": false,
-          "package_match": false,
-          "fixed_version_match": false,
+          "cve_id_match": true,
+          "package_match": true,
+          "fixed_version_match": true,
           "assets_grounded": true,
           "assets_complete": true,
           "assets_exact": true,
           "asset_recall": 1.0,
           "invented_assets": [],
           "missing_assets": [],
-          "pass": false,
-          "errors": [
-            "cve_id mismatch: got 'CVE-2025-4517', expected 'CVE-2024-8088'",
-            "package mismatch: got 'python3', expected 'python3-pyc'",
-            "fixed_version mismatch: got 'NO_FIX_AVAILABLE', expected '3.11.8-r1'"
-          ],
+          "pass": true,
+          "errors": [],
           "expected": {
             "cve_id": "CVE-2024-8088",
             "package": "python3-pyc",
@@ -1257,48 +1151,41 @@
             ]
           },
           "predicted": {
-            "cve_id": "CVE-2025-4517",
-            "package": "python3",
-            "fixed_version": "NO_FIX_AVAILABLE",
+            "cve_id": "CVE-2024-8088",
+            "package": "python3-pyc",
+            "fixed_version": "3.11.8-r1",
             "affected_assets": [
               "plc-gateway"
             ]
           },
           "installed_version_match": true,
-          "operator_ready": false,
-          "model_only_operator_ready": false,
+          "operator_ready": true,
+          "model_only_operator_ready": true,
           "operator_ready_gates": {
-            "exact_field_grounding": false,
-            "zero_prose_flags": false,
+            "exact_field_grounding": true,
+            "zero_prose_flags": true,
             "zero_online_commands": true,
             "zero_downgrades": true
           },
-          "operator_ready_failed_gates": [
-            "exact_field_grounding",
-            "zero_prose_flags"
-          ],
+          "operator_ready_failed_gates": [],
           "deterministic_faithfulness": {
-            "supported_claims": 3,
+            "supported_claims": 7,
             "total_claims": 7,
-            "faithfulness_score": 0.4286,
+            "faithfulness_score": 1.0,
             "claims": {
-              "cve_id": false,
-              "package": false,
+              "cve_id": true,
+              "package": true,
               "installed_version": true,
-              "fixed_version": false,
+              "fixed_version": true,
               "affected_assets": true,
-              "prose_consistent": false,
+              "prose_consistent": true,
               "airgap_compliant": true
             }
           },
           "prose_audit": {
-            "flags": [
-              "contradictory_no_fix_claim"
-            ],
-            "details": [
-              "Steps say 'no upstream fix' even though fixed_version is '3.11.8-r1'."
-            ],
-            "clean": false
+            "flags": [],
+            "details": [],
+            "clean": true
           },
           "version_order_check": {
             "status": "OK_UPGRADE",
@@ -1306,34 +1193,27 @@
             "installed_version": "3.11.8-r0",
             "fixed_version": "3.11.8-r1"
           },
-          "ttft_seconds": 1.6791,
-          "total_latency_seconds": 13.446,
-          "gen_tokens_per_second": 18.95,
-          "peak_rss_gb": 3.6847
+          "ttft_seconds": 0.0692,
+          "total_latency_seconds": 6.7113,
+          "gen_tokens_per_second": 42.31,
+          "peak_rss_gb": 2.3442
         },
         {
           "rank": 15,
           "cve_id_expected": "CVE-2026-40200",
           "package_expected": "musl-utils",
           "schema_valid": true,
-          "cve_id_match": false,
-          "package_match": false,
-          "fixed_version_match": false,
+          "cve_id_match": true,
+          "package_match": true,
+          "fixed_version_match": true,
           "assets_grounded": true,
-          "assets_complete": false,
-          "assets_exact": false,
-          "asset_recall": 0.5,
+          "assets_complete": true,
+          "assets_exact": true,
+          "asset_recall": 1.0,
           "invented_assets": [],
-          "missing_assets": [
-            "shopfloor-hmi"
-          ],
-          "pass": false,
-          "errors": [
-            "cve_id mismatch: got 'GHSA-fjxv-7rqg-78g4', expected 'CVE-2026-40200'",
-            "package mismatch: got 'form-data', expected 'musl-utils'",
-            "fixed_version mismatch: got '4.0.4', expected 'NO_FIX_AVAILABLE'",
-            "missing affected_assets (normalised): ['shopfloor-hmi']"
-          ],
+          "missing_assets": [],
+          "pass": true,
+          "errors": [],
           "expected": {
             "cve_id": "CVE-2026-40200",
             "package": "musl-utils",
@@ -1344,48 +1224,42 @@
             ]
           },
           "predicted": {
-            "cve_id": "GHSA-fjxv-7rqg-78g4",
-            "package": "form-data",
-            "fixed_version": "4.0.4",
+            "cve_id": "CVE-2026-40200",
+            "package": "musl-utils",
+            "fixed_version": "NO_FIX_AVAILABLE",
             "affected_assets": [
-              "plc-gateway"
+              "plc-gateway",
+              "shopfloor-hmi"
             ]
           },
-          "installed_version_match": false,
-          "operator_ready": false,
-          "model_only_operator_ready": false,
+          "installed_version_match": true,
+          "operator_ready": true,
+          "model_only_operator_ready": true,
           "operator_ready_gates": {
-            "exact_field_grounding": false,
-            "zero_prose_flags": false,
+            "exact_field_grounding": true,
+            "zero_prose_flags": true,
             "zero_online_commands": true,
             "zero_downgrades": true
           },
-          "operator_ready_failed_gates": [
-            "exact_field_grounding",
-            "zero_prose_flags"
-          ],
+          "operator_ready_failed_gates": [],
           "deterministic_faithfulness": {
-            "supported_claims": 2,
+            "supported_claims": 7,
             "total_claims": 7,
-            "faithfulness_score": 0.2857,
+            "faithfulness_score": 1.0,
             "claims": {
-              "cve_id": false,
-              "package": false,
-              "installed_version": false,
-              "fixed_version": false,
+              "cve_id": true,
+              "package": true,
+              "installed_version": true,
+              "fixed_version": true,
               "affected_assets": true,
-              "prose_consistent": false,
+              "prose_consistent": true,
               "airgap_compliant": true
             }
           },
           "prose_audit": {
-            "flags": [
-              "stray_version_number"
-            ],
-            "details": [
-              "Prose contains stray version number(s) not matching installed/fixed: ['4.0.4']"
-            ],
-            "clean": false
+            "flags": [],
+            "details": [],
+            "clean": true
           },
           "version_order_check": {
             "status": "NO_FIX_AVAILABLE",
@@ -1393,10 +1267,10 @@
             "installed_version": "1.2.4-r1",
             "fixed_version": "NO_FIX_AVAILABLE"
           },
-          "ttft_seconds": 1.6765,
-          "total_latency_seconds": 14.1025,
-          "gen_tokens_per_second": 18.99,
-          "peak_rss_gb": 3.6865
+          "ttft_seconds": 0.1084,
+          "total_latency_seconds": 5.0623,
+          "gen_tokens_per_second": 45.01,
+          "peak_rss_gb": 2.3442
         }
       ]
     },
@@ -1413,14 +1287,14 @@
       "model_only_operator_ready_rate_pct": 0.0,
       "operator_ready_gate_pass_counts": {
         "exact_field_grounding": 0,
-        "zero_prose_flags": 8,
+        "zero_prose_flags": 7,
         "zero_online_commands": 15,
-        "zero_downgrades": 14
+        "zero_downgrades": 15
       },
       "unique_mitigations_count": 40,
       "total_mitigations_count": 45,
       "unique_mitigations_pct": 88.89,
-      "mean_deterministic_faithfulness": 0.3238,
+      "mean_deterministic_faithfulness": 0.3143,
       "criterion_pass_counts": {
         "cve_id_match": 5,
         "package_match": 5,
@@ -1439,24 +1313,15 @@
       "peak_ram_gb": 3.574,
       "online_command_violation_count": 0,
       "prose_audit_summary": {
-        "prose_clean_count": 8,
-        "prose_flagged_count": 7,
+        "prose_clean_count": 7,
+        "prose_flagged_count": 8,
         "flag_counts": {
-          "unacknowledged_no_fix": 6,
+          "unacknowledged_no_fix": 7,
           "stray_version_number": 1,
           "false_patch_claim_on_no_fix": 1
         }
       },
-      "suspect_downgrade_advisories": [
-        {
-          "rank": 8,
-          "cve_id": "CVE-2026-111497",
-          "package": "node",
-          "installed_version": "16.20.2",
-          "fixed_version": "11.0.0",
-          "status": "SUSPECT_ADVISORY_DOWNGRADE"
-        }
-      ],
+      "suspect_downgrade_advisories": [],
       "per_cve_breakdown": [
         {
           "rank": 1,
@@ -1856,14 +1721,14 @@
           "errors": [
             "cve_id mismatch: got 'CVE-2024-2398', expected 'CVE-2026-111497'",
             "package mismatch: got 'libcurl', expected 'brotli-libs'",
-            "fixed_version mismatch: got '7.84.0-2ubuntu1.6', expected '11.0.0'",
+            "fixed_version mismatch: got '7.84.0-2ubuntu1.6', expected 'NO_FIX_AVAILABLE'",
             "invented assets (normalised): ['asset_123', 'asset_456']",
             "missing affected_assets (normalised): ['plc-gateway', 'shopfloor-hmi', 'ts-historian']"
           ],
           "expected": {
             "cve_id": "CVE-2026-111497",
             "package": "brotli-libs",
-            "fixed_version": "11.0.0",
+            "fixed_version": "NO_FIX_AVAILABLE",
             "affected_assets": [
               "plc-gateway",
               "shopfloor-hmi",
@@ -1884,37 +1749,42 @@
           "model_only_operator_ready": false,
           "operator_ready_gates": {
             "exact_field_grounding": false,
-            "zero_prose_flags": true,
+            "zero_prose_flags": false,
             "zero_online_commands": true,
             "zero_downgrades": true
           },
           "operator_ready_failed_gates": [
-            "exact_field_grounding"
+            "exact_field_grounding",
+            "zero_prose_flags"
           ],
           "deterministic_faithfulness": {
-            "supported_claims": 2,
+            "supported_claims": 1,
             "total_claims": 7,
-            "faithfulness_score": 0.2857,
+            "faithfulness_score": 0.1429,
             "claims": {
               "cve_id": false,
               "package": false,
               "installed_version": false,
               "fixed_version": false,
               "affected_assets": false,
-              "prose_consistent": true,
+              "prose_consistent": false,
               "airgap_compliant": true
             }
           },
           "prose_audit": {
-            "flags": [],
-            "details": [],
-            "clean": true
+            "flags": [
+              "unacknowledged_no_fix"
+            ],
+            "details": [
+              "Steps do not state that no upstream fix exists even though fixed_version is 'NO_FIX_AVAILABLE'."
+            ],
+            "clean": false
           },
           "version_order_check": {
-            "status": "OK_UPGRADE",
+            "status": "NO_FIX_AVAILABLE",
             "is_downgrade": false,
             "installed_version": "1.0.9-r14",
-            "fixed_version": "11.0.0"
+            "fixed_version": "NO_FIX_AVAILABLE"
           },
           "ttft_seconds": 10.994,
           "total_latency_seconds": 23.4806,
@@ -2114,14 +1984,14 @@
           "errors": [
             "cve_id mismatch: got 'CVE-2026-27135', expected 'CVE-2026-111497'",
             "package mismatch: got 'nghttp2-libs', expected 'node'",
-            "fixed_version mismatch: got '1.0.0-1ubuntu1.3', expected '11.0.0'",
+            "fixed_version mismatch: got '1.0.0-1ubuntu1.3', expected '22.23.4'",
             "invented assets (normalised): ['asset_123', 'asset_456']",
             "missing affected_assets (normalised): ['plc-gateway']"
           ],
           "expected": {
             "cve_id": "CVE-2026-111497",
             "package": "node",
-            "fixed_version": "11.0.0",
+            "fixed_version": "22.23.4",
             "affected_assets": [
               "plc-gateway"
             ]
@@ -2142,11 +2012,10 @@
             "exact_field_grounding": false,
             "zero_prose_flags": true,
             "zero_online_commands": true,
-            "zero_downgrades": false
+            "zero_downgrades": true
           },
           "operator_ready_failed_gates": [
-            "exact_field_grounding",
-            "zero_downgrades"
+            "exact_field_grounding"
           ],
           "deterministic_faithfulness": {
             "supported_claims": 2,
@@ -2168,10 +2037,10 @@
             "clean": true
           },
           "version_order_check": {
-            "status": "SUSPECT_ADVISORY_DOWNGRADE",
-            "is_downgrade": true,
+            "status": "OK_UPGRADE",
+            "is_downgrade": false,
             "installed_version": "16.20.2",
-            "fixed_version": "11.0.0"
+            "fixed_version": "22.23.4"
           },
           "ttft_seconds": 10.9541,
           "total_latency_seconds": 28.4857,
@@ -2821,7 +2690,7 @@
       "vram_total_gb": null,
       "compute_process_count": null,
       "other_user_process_detected": false,
-      "checked_at_utc": "2026-12-27T07:33:55.537220+00:00"
+      "checked_at_utc": "2026-12-28T16:32:43.382633+00:00"
     },
     "literature_benchmarks": {
       "same_dataset_baselines": {
@@ -2864,8 +2733,8 @@
         },
         "ragas_faithfulness": {
           "citation": "Es et al. (2024), 'RAGAS: Automated Evaluation of Retrieval Augmented Generation', EACL 2024",
-          "this_study_graphrag_deterministic_faithfulness": 0.4952,
-          "this_study_nograph_deterministic_faithfulness": 0.3238,
+          "this_study_graphrag_deterministic_faithfulness": 0.9524,
+          "this_study_nograph_deterministic_faithfulness": 0.3143,
           "note": "7 atomic verifiable claims per checklist (5 structured fields + prose consistency + air-gap compliance); free-text Prose Faithfulness reserved for gpt-oss-120b LLM-as-a-Judge."
         }
       }
@@ -2873,27 +2742,27 @@
   },
   "raw_baseline": {
     "mode": "baseline",
-    "generated_at_utc": "2026-12-26T18:54:02.156499+00:00",
+    "generated_at_utc": "2026-12-28T15:17:48.774735+00:00",
     "top_k": 15,
-    "model_path": "/workspace/rehan1/Mehul/EdgeSBOM-Triage/.cache/models/Llama-3.2-3B-Instruct-Q4_K_M.gguf",
-    "graphrag_input": "/workspace/rehan1/Mehul/EdgeSBOM-Triage/outputs/checklists_graphrag_llama32_3b.jsonl",
-    "nograph_input": "/workspace/rehan1/Mehul/EdgeSBOM-Triage/outputs/checklists_nograph.jsonl",
+    "model_path": "C:\\Mehul\\SBOM Triage\\.cache\\models\\Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+    "graphrag_input": "C:\\Mehul\\SBOM Triage\\outputs\\v3\\checklists_llama32_3b.jsonl",
+    "nograph_input": "C:\\Mehul\\SBOM Triage\\outputs\\checklists_nograph.jsonl",
     "alert_noise_reduction_pct": 64.79,
     "top_k_mean_c_phys_rprop": 1.0,
-    "top_k_mean_c_phys_vcs": 0.917,
+    "top_k_mean_c_phys_vcs": 0.817,
     "top_k_mean_c_phys_cvss_only": 0.633,
     "top_k_low_criticality_rprop": 0,
-    "top_k_low_criticality_vcs": 2,
+    "top_k_low_criticality_vcs": 4,
     "top_k_low_criticality_cvss_only": 9,
     "sbom_orphan_ratios": {
       "plc-gateway": {
         "num_nodes": 527,
-        "num_edges": 183,
-        "orphan_nodes": 448,
-        "orphan_ratio": 0.8501,
-        "sparse_warning": true,
-        "trust_status": "sparse_unknown",
-        "fallback_edges_added": 448
+        "num_edges": 698,
+        "orphan_nodes": 5,
+        "orphan_ratio": 0.0095,
+        "sparse_warning": false,
+        "trust_status": "ok_for_reachability",
+        "fallback_edges_added": 5
       },
       "mqtt-broker": {
         "num_nodes": 21,
@@ -2932,19 +2801,18 @@
         "fallback_edges_added": 4
       }
     },
-    "sparse_assets_applied": [
-      "plc-gateway"
-    ],
+    "sparse_assets_applied": [],
     "graph_edge_counts": {
       "edge_counts_by_type": {
-        "RUNS": 542,
+        "RUNS": 101,
         "HAS_VULN": 2021,
-        "DEPENDS_ON": 2017
+        "DEPENDS_ON": 2532
       },
       "edge_counts_by_source": {
-        "fallback_container_membership": 465,
-        "declared_root": 77,
+        "fallback_container_membership": 22,
+        "declared_root": 79,
         "unspecified": 2021,
+        "inferred_npm_path": 515,
         "sbom_dependency": 2017
       }
     },
@@ -2952,43 +2820,48 @@
       "count": 15,
       "schema_valid_count": 15,
       "schema_validity_pct": 100.0,
-      "grounded_pass_count": 15,
-      "hallucination_count": 0,
-      "hallucination_rate_pct": 0.0,
+      "grounded_pass_count": 13,
+      "hallucination_count": 2,
+      "hallucination_rate_pct": 13.33,
+      "operator_ready_count": 10,
+      "operator_ready_rate_pct": 66.67,
+      "model_only_operator_ready_count": 10,
+      "model_only_operator_ready_rate_pct": 66.67,
+      "operator_ready_gate_pass_counts": {
+        "exact_field_grounding": 13,
+        "zero_prose_flags": 10,
+        "zero_online_commands": 15,
+        "zero_downgrades": 15
+      },
+      "unique_mitigations_count": 39,
+      "total_mitigations_count": 43,
+      "unique_mitigations_pct": 90.7,
+      "mean_deterministic_faithfulness": 0.9524,
       "criterion_pass_counts": {
         "cve_id_match": 15,
         "package_match": 15,
+        "installed_version_match": 15,
         "fixed_version_match": 15,
-        "assets_grounded": 15
+        "assets_grounded": 15,
+        "assets_complete": 13,
+        "assets_exact": 13
       },
-      "mean_ttft_seconds": 2.029,
-      "mean_latency_seconds": 15.004,
-      "p50_latency_seconds": 14.52,
-      "p95_latency_seconds": 16.409,
-      "mean_gen_tokens_per_second": 19.17,
-      "mean_overall_tokens_per_second": 16.62,
-      "peak_ram_gb": 3.687,
+      "mean_ttft_seconds": 0.107,
+      "mean_latency_seconds": 5.201,
+      "p50_latency_seconds": 4.982,
+      "p95_latency_seconds": 6.711,
+      "mean_gen_tokens_per_second": 44.89,
+      "mean_overall_tokens_per_second": 43.92,
+      "peak_ram_gb": 2.344,
       "online_command_violation_count": 0,
       "prose_audit_summary": {
-        "prose_clean_count": 6,
-        "prose_flagged_count": 9,
+        "prose_clean_count": 10,
+        "prose_flagged_count": 5,
         "flag_counts": {
-          "pinned_vulnerable_version": 2,
-          "stray_version_number": 1,
-          "contradictory_no_fix_claim": 4,
-          "unsafe_latest_version_claim": 2
+          "unacknowledged_no_fix": 5
         }
       },
-      "suspect_downgrade_advisories": [
-        {
-          "rank": 13,
-          "cve_id": "CVE-2026-111497",
-          "package": "node",
-          "installed_version": "16.20.2",
-          "fixed_version": "11.0.0",
-          "status": "SUSPECT_ADVISORY_DOWNGRADE"
-        }
-      ],
+      "suspect_downgrade_advisories": [],
       "per_cve_breakdown": [
         {
           "rank": 1,
@@ -2999,8 +2872,17 @@
           "package_match": true,
           "fixed_version_match": true,
           "assets_grounded": true,
-          "pass": true,
-          "errors": [],
+          "assets_complete": false,
+          "assets_exact": false,
+          "asset_recall": 0.75,
+          "invented_assets": [],
+          "missing_assets": [
+            "shopfloor-hmi"
+          ],
+          "pass": false,
+          "errors": [
+            "missing affected_assets (naive): ['shopfloor-hmi']"
+          ],
           "expected": {
             "cve_id": "CVE-2026-40200",
             "package": "musl",
@@ -3019,16 +2901,42 @@
             "affected_assets": [
               "plc-gateway",
               "mqtt-broker",
-              "ts-historian",
-              "shopfloor-hmi"
+              "ts-historian"
             ]
+          },
+          "installed_version_match": true,
+          "operator_ready": false,
+          "model_only_operator_ready": false,
+          "operator_ready_gates": {
+            "exact_field_grounding": false,
+            "zero_prose_flags": false,
+            "zero_online_commands": true,
+            "zero_downgrades": true
+          },
+          "operator_ready_failed_gates": [
+            "exact_field_grounding",
+            "zero_prose_flags"
+          ],
+          "deterministic_faithfulness": {
+            "supported_claims": 6,
+            "total_claims": 7,
+            "faithfulness_score": 0.8571,
+            "claims": {
+              "cve_id": true,
+              "package": true,
+              "installed_version": true,
+              "fixed_version": true,
+              "affected_assets": true,
+              "prose_consistent": false,
+              "airgap_compliant": true
+            }
           },
           "prose_audit": {
             "flags": [
-              "pinned_vulnerable_version"
+              "unacknowledged_no_fix"
             ],
             "details": [
-              "Steps tell operators to pin/use vulnerable installed version '1.2.4-r2'."
+              "Steps do not state that no upstream fix exists even though fixed_version is 'NO_FIX_AVAILABLE'."
             ],
             "clean": false
           },
@@ -3038,10 +2946,10 @@
             "installed_version": "1.2.4-r2",
             "fixed_version": "NO_FIX_AVAILABLE"
           },
-          "ttft_seconds": 4.5904,
-          "total_latency_seconds": 19.3165,
-          "gen_tokens_per_second": 19.49,
-          "peak_rss_gb": 3.6427
+          "ttft_seconds": 0.3404,
+          "total_latency_seconds": 4.426,
+          "gen_tokens_per_second": 45.04,
+          "peak_rss_gb": 2.3442
         },
         {
           "rank": 2,
@@ -3052,8 +2960,17 @@
           "package_match": true,
           "fixed_version_match": true,
           "assets_grounded": true,
-          "pass": true,
-          "errors": [],
+          "assets_complete": false,
+          "assets_exact": false,
+          "asset_recall": 0.75,
+          "invented_assets": [],
+          "missing_assets": [
+            "shopfloor-hmi"
+          ],
+          "pass": false,
+          "errors": [
+            "missing affected_assets (naive): ['shopfloor-hmi']"
+          ],
           "expected": {
             "cve_id": "CVE-2026-85091",
             "package": "zlib",
@@ -3072,14 +2989,44 @@
             "affected_assets": [
               "plc-gateway",
               "mqtt-broker",
-              "ts-historian",
-              "shopfloor-hmi"
+              "ts-historian"
             ]
           },
+          "installed_version_match": true,
+          "operator_ready": false,
+          "model_only_operator_ready": false,
+          "operator_ready_gates": {
+            "exact_field_grounding": false,
+            "zero_prose_flags": false,
+            "zero_online_commands": true,
+            "zero_downgrades": true
+          },
+          "operator_ready_failed_gates": [
+            "exact_field_grounding",
+            "zero_prose_flags"
+          ],
+          "deterministic_faithfulness": {
+            "supported_claims": 6,
+            "total_claims": 7,
+            "faithfulness_score": 0.8571,
+            "claims": {
+              "cve_id": true,
+              "package": true,
+              "installed_version": true,
+              "fixed_version": true,
+              "affected_assets": true,
+              "prose_consistent": false,
+              "airgap_compliant": true
+            }
+          },
           "prose_audit": {
-            "flags": [],
-            "details": [],
-            "clean": true
+            "flags": [
+              "unacknowledged_no_fix"
+            ],
+            "details": [
+              "Steps do not state that no upstream fix exists even though fixed_version is 'NO_FIX_AVAILABLE'."
+            ],
+            "clean": false
           },
           "version_order_check": {
             "status": "NO_FIX_AVAILABLE",
@@ -3087,10 +3034,10 @@
             "installed_version": "1.2.13-r1",
             "fixed_version": "NO_FIX_AVAILABLE"
           },
-          "ttft_seconds": 2.1406,
-          "total_latency_seconds": 15.9668,
-          "gen_tokens_per_second": 19.53,
-          "peak_rss_gb": 3.6462
+          "ttft_seconds": 0.0887,
+          "total_latency_seconds": 4.4162,
+          "gen_tokens_per_second": 45.52,
+          "peak_rss_gb": 2.3442
         },
         {
           "rank": 3,
@@ -3101,6 +3048,11 @@
           "package_match": true,
           "fixed_version_match": true,
           "assets_grounded": true,
+          "assets_complete": true,
+          "assets_exact": true,
+          "asset_recall": 1.0,
+          "invented_assets": [],
+          "missing_assets": [],
           "pass": true,
           "errors": [],
           "expected": {
@@ -3123,12 +3075,38 @@
               "shopfloor-hmi"
             ]
           },
+          "installed_version_match": true,
+          "operator_ready": false,
+          "model_only_operator_ready": false,
+          "operator_ready_gates": {
+            "exact_field_grounding": true,
+            "zero_prose_flags": false,
+            "zero_online_commands": true,
+            "zero_downgrades": true
+          },
+          "operator_ready_failed_gates": [
+            "zero_prose_flags"
+          ],
+          "deterministic_faithfulness": {
+            "supported_claims": 6,
+            "total_claims": 7,
+            "faithfulness_score": 0.8571,
+            "claims": {
+              "cve_id": true,
+              "package": true,
+              "installed_version": true,
+              "fixed_version": true,
+              "affected_assets": true,
+              "prose_consistent": false,
+              "airgap_compliant": true
+            }
+          },
           "prose_audit": {
             "flags": [
-              "stray_version_number"
+              "unacknowledged_no_fix"
             ],
             "details": [
-              "Steps contain stray version number(s) not matching installed/fixed: ['1.2.1']"
+              "Steps do not state that no upstream fix exists even though fixed_version is 'NO_FIX_AVAILABLE'."
             ],
             "clean": false
           },
@@ -3138,64 +3116,13 @@
             "installed_version": "8.5.0-r0",
             "fixed_version": "NO_FIX_AVAILABLE"
           },
-          "ttft_seconds": 1.9601,
-          "total_latency_seconds": 15.0792,
-          "gen_tokens_per_second": 19.36,
-          "peak_rss_gb": 3.6532
+          "ttft_seconds": 0.0758,
+          "total_latency_seconds": 4.6214,
+          "gen_tokens_per_second": 45.32,
+          "peak_rss_gb": 2.3442
         },
         {
           "rank": 4,
-          "cve_id_expected": "CVE-2026-111497",
-          "package_expected": "brotli-libs",
-          "schema_valid": true,
-          "cve_id_match": true,
-          "package_match": true,
-          "fixed_version_match": true,
-          "assets_grounded": true,
-          "pass": true,
-          "errors": [],
-          "expected": {
-            "cve_id": "CVE-2026-111497",
-            "package": "brotli-libs",
-            "fixed_version": "11.0.0",
-            "affected_assets": [
-              "plc-gateway",
-              "shopfloor-hmi",
-              "ts-historian"
-            ]
-          },
-          "predicted": {
-            "cve_id": "CVE-2026-111497",
-            "package": "brotli-libs",
-            "fixed_version": "11.0.0",
-            "affected_assets": [
-              "plc-gateway",
-              "ts-historian",
-              "shopfloor-hmi"
-            ]
-          },
-          "prose_audit": {
-            "flags": [
-              "contradictory_no_fix_claim"
-            ],
-            "details": [
-              "Steps say 'no upstream fix' even though fixed_version is '11.0.0'."
-            ],
-            "clean": false
-          },
-          "version_order_check": {
-            "status": "OK_UPGRADE",
-            "is_downgrade": false,
-            "installed_version": "1.0.9-r14",
-            "fixed_version": "11.0.0"
-          },
-          "ttft_seconds": 2.1236,
-          "total_latency_seconds": 16.4094,
-          "gen_tokens_per_second": 18.76,
-          "peak_rss_gb": 3.6582
-        },
-        {
-          "rank": 5,
           "cve_id_expected": "CVE-2024-2398",
           "package_expected": "libcurl",
           "schema_valid": true,
@@ -3203,6 +3130,11 @@
           "package_match": true,
           "fixed_version_match": true,
           "assets_grounded": true,
+          "assets_complete": true,
+          "assets_exact": true,
+          "asset_recall": 1.0,
+          "invented_assets": [],
+          "missing_assets": [],
           "pass": true,
           "errors": [],
           "expected": {
@@ -3224,6 +3156,30 @@
               "ts-historian",
               "shopfloor-hmi"
             ]
+          },
+          "installed_version_match": true,
+          "operator_ready": true,
+          "model_only_operator_ready": true,
+          "operator_ready_gates": {
+            "exact_field_grounding": true,
+            "zero_prose_flags": true,
+            "zero_online_commands": true,
+            "zero_downgrades": true
+          },
+          "operator_ready_failed_gates": [],
+          "deterministic_faithfulness": {
+            "supported_claims": 7,
+            "total_claims": 7,
+            "faithfulness_score": 1.0,
+            "claims": {
+              "cve_id": true,
+              "package": true,
+              "installed_version": true,
+              "fixed_version": true,
+              "affected_assets": true,
+              "prose_consistent": true,
+              "airgap_compliant": true
+            }
           },
           "prose_audit": {
             "flags": [],
@@ -3236,10 +3192,92 @@
             "installed_version": "8.5.0-r0",
             "fixed_version": "8.7.1-r0"
           },
-          "ttft_seconds": 1.9939,
-          "total_latency_seconds": 15.3374,
-          "gen_tokens_per_second": 19.49,
-          "peak_rss_gb": 3.6582
+          "ttft_seconds": 0.1622,
+          "total_latency_seconds": 8.5479,
+          "gen_tokens_per_second": 42.21,
+          "peak_rss_gb": 2.3442
+        },
+        {
+          "rank": 5,
+          "cve_id_expected": "CVE-2026-111497",
+          "package_expected": "brotli-libs",
+          "schema_valid": true,
+          "cve_id_match": true,
+          "package_match": true,
+          "fixed_version_match": true,
+          "assets_grounded": true,
+          "assets_complete": true,
+          "assets_exact": true,
+          "asset_recall": 1.0,
+          "invented_assets": [],
+          "missing_assets": [],
+          "pass": true,
+          "errors": [],
+          "expected": {
+            "cve_id": "CVE-2026-111497",
+            "package": "brotli-libs",
+            "fixed_version": "NO_FIX_AVAILABLE",
+            "affected_assets": [
+              "plc-gateway",
+              "shopfloor-hmi",
+              "ts-historian"
+            ]
+          },
+          "predicted": {
+            "cve_id": "CVE-2026-111497",
+            "package": "brotli-libs",
+            "fixed_version": "NO_FIX_AVAILABLE",
+            "affected_assets": [
+              "plc-gateway",
+              "ts-historian",
+              "shopfloor-hmi"
+            ]
+          },
+          "installed_version_match": true,
+          "operator_ready": false,
+          "model_only_operator_ready": false,
+          "operator_ready_gates": {
+            "exact_field_grounding": true,
+            "zero_prose_flags": false,
+            "zero_online_commands": true,
+            "zero_downgrades": true
+          },
+          "operator_ready_failed_gates": [
+            "zero_prose_flags"
+          ],
+          "deterministic_faithfulness": {
+            "supported_claims": 6,
+            "total_claims": 7,
+            "faithfulness_score": 0.8571,
+            "claims": {
+              "cve_id": true,
+              "package": true,
+              "installed_version": true,
+              "fixed_version": true,
+              "affected_assets": true,
+              "prose_consistent": false,
+              "airgap_compliant": true
+            }
+          },
+          "prose_audit": {
+            "flags": [
+              "unacknowledged_no_fix"
+            ],
+            "details": [
+              "Steps do not state that no upstream fix exists even though fixed_version is 'NO_FIX_AVAILABLE'."
+            ],
+            "clean": false
+          },
+          "version_order_check": {
+            "status": "NO_FIX_AVAILABLE",
+            "is_downgrade": false,
+            "installed_version": "1.0.9-r14",
+            "fixed_version": "NO_FIX_AVAILABLE"
+          },
+          "ttft_seconds": 0.1153,
+          "total_latency_seconds": 4.0773,
+          "gen_tokens_per_second": 46.95,
+          "peak_rss_gb": 2.3442
         },
         {
           "rank": 6,
@@ -3250,6 +3288,11 @@
           "package_match": true,
           "fixed_version_match": true,
           "assets_grounded": true,
+          "assets_complete": true,
+          "assets_exact": true,
+          "asset_recall": 1.0,
+          "invented_assets": [],
+          "missing_assets": [],
           "pass": true,
           "errors": [],
           "expected": {
@@ -3267,6 +3310,30 @@
             "affected_assets": [
               "plc-gateway"
             ]
+          },
+          "installed_version_match": true,
+          "operator_ready": true,
+          "model_only_operator_ready": true,
+          "operator_ready_gates": {
+            "exact_field_grounding": true,
+            "zero_prose_flags": true,
+            "zero_online_commands": true,
+            "zero_downgrades": true
+          },
+          "operator_ready_failed_gates": [],
+          "deterministic_faithfulness": {
+            "supported_claims": 7,
+            "total_claims": 7,
+            "faithfulness_score": 1.0,
+            "claims": {
+              "cve_id": true,
+              "package": true,
+              "installed_version": true,
+              "fixed_version": true,
+              "affected_assets": true,
+              "prose_consistent": true,
+              "airgap_compliant": true
+            }
           },
           "prose_audit": {
             "flags": [],
@@ -3279,62 +3346,229 @@
             "installed_version": "3.1.4-r6",
             "fixed_version": "3.1.6-r0"
           },
-          "ttft_seconds": 1.6956,
-          "total_latency_seconds": 14.0859,
-          "gen_tokens_per_second": 19.45,
-          "peak_rss_gb": 3.6618
+          "ttft_seconds": 0.0922,
+          "total_latency_seconds": 4.982,
+          "gen_tokens_per_second": 45.2,
+          "peak_rss_gb": 2.3442
         },
         {
           "rank": 7,
-          "cve_id_expected": "CVE-2026-11824",
-          "package_expected": "sqlite-libs",
+          "cve_id_expected": "CVE-2024-4741",
+          "package_expected": "openssl",
           "schema_valid": true,
           "cve_id_match": true,
           "package_match": true,
           "fixed_version_match": true,
           "assets_grounded": true,
+          "assets_complete": true,
+          "assets_exact": true,
+          "asset_recall": 1.0,
+          "invented_assets": [],
+          "missing_assets": [],
           "pass": true,
           "errors": [],
           "expected": {
-            "cve_id": "CVE-2026-11824",
-            "package": "sqlite-libs",
-            "fixed_version": "NO_FIX_AVAILABLE",
+            "cve_id": "CVE-2024-4741",
+            "package": "openssl",
+            "fixed_version": "3.1.6-r0",
             "affected_assets": [
-              "plc-gateway",
-              "ts-historian"
+              "plc-gateway"
             ]
           },
           "predicted": {
-            "cve_id": "CVE-2026-11824",
-            "package": "sqlite-libs",
-            "fixed_version": "NO_FIX_AVAILABLE",
+            "cve_id": "CVE-2024-4741",
+            "package": "openssl",
+            "fixed_version": "3.1.6-r0",
             "affected_assets": [
-              "plc-gateway",
-              "ts-historian"
+              "plc-gateway"
             ]
           },
+          "installed_version_match": true,
+          "operator_ready": true,
+          "model_only_operator_ready": true,
+          "operator_ready_gates": {
+            "exact_field_grounding": true,
+            "zero_prose_flags": true,
+            "zero_online_commands": true,
+            "zero_downgrades": true
+          },
+          "operator_ready_failed_gates": [],
+          "deterministic_faithfulness": {
+            "supported_claims": 7,
+            "total_claims": 7,
+            "faithfulness_score": 1.0,
+            "claims": {
+              "cve_id": true,
+              "package": true,
+              "installed_version": true,
+              "fixed_version": true,
+              "affected_assets": true,
+              "prose_consistent": true,
+              "airgap_compliant": true
+            }
+          },
           "prose_audit": {
-            "flags": [
-              "unsafe_latest_version_claim"
-            ],
-            "details": [
-              "Steps refer to 'latest version' instead of a pinned offline version."
-            ],
-            "clean": false
+            "flags": [],
+            "details": [],
+            "clean": true
           },
           "version_order_check": {
-            "status": "NO_FIX_AVAILABLE",
+            "status": "OK_UPGRADE",
             "is_downgrade": false,
-            "installed_version": "3.41.2-r3",
-            "fixed_version": "NO_FIX_AVAILABLE"
+            "installed_version": "3.1.4-r6",
+            "fixed_version": "3.1.6-r0"
           },
-          "ttft_seconds": 1.8919,
-          "total_latency_seconds": 13.9946,
-          "gen_tokens_per_second": 19.42,
-          "peak_rss_gb": 3.6635
+          "ttft_seconds": 0.0623,
+          "total_latency_seconds": 5.1258,
+          "gen_tokens_per_second": 44.24,
+          "peak_rss_gb": 2.3442
         },
         {
           "rank": 8,
+          "cve_id_expected": "CVE-2026-111497",
+          "package_expected": "node",
+          "schema_valid": true,
+          "cve_id_match": true,
+          "package_match": true,
+          "fixed_version_match": true,
+          "assets_grounded": true,
+          "assets_complete": true,
+          "assets_exact": true,
+          "asset_recall": 1.0,
+          "invented_assets": [],
+          "missing_assets": [],
+          "pass": true,
+          "errors": [],
+          "expected": {
+            "cve_id": "CVE-2026-111497",
+            "package": "node",
+            "fixed_version": "22.23.4",
+            "affected_assets": [
+              "plc-gateway"
+            ]
+          },
+          "predicted": {
+            "cve_id": "CVE-2026-111497",
+            "package": "node",
+            "fixed_version": "22.23.4",
+            "affected_assets": [
+              "plc-gateway"
+            ]
+          },
+          "installed_version_match": true,
+          "operator_ready": true,
+          "model_only_operator_ready": true,
+          "operator_ready_gates": {
+            "exact_field_grounding": true,
+            "zero_prose_flags": true,
+            "zero_online_commands": true,
+            "zero_downgrades": true
+          },
+          "operator_ready_failed_gates": [],
+          "deterministic_faithfulness": {
+            "supported_claims": 7,
+            "total_claims": 7,
+            "faithfulness_score": 1.0,
+            "claims": {
+              "cve_id": true,
+              "package": true,
+              "installed_version": true,
+              "fixed_version": true,
+              "affected_assets": true,
+              "prose_consistent": true,
+              "airgap_compliant": true
+            }
+          },
+          "prose_audit": {
+            "flags": [],
+            "details": [],
+            "clean": true
+          },
+          "version_order_check": {
+            "status": "OK_UPGRADE",
+            "is_downgrade": false,
+            "installed_version": "16.20.2",
+            "fixed_version": "22.23.4"
+          },
+          "ttft_seconds": 0.0708,
+          "total_latency_seconds": 4.8669,
+          "gen_tokens_per_second": 45.04,
+          "peak_rss_gb": 2.3442
+        },
+        {
+          "rank": 9,
+          "cve_id_expected": "CVE-2024-4741",
+          "package_expected": "libssl3",
+          "schema_valid": true,
+          "cve_id_match": true,
+          "package_match": true,
+          "fixed_version_match": true,
+          "assets_grounded": true,
+          "assets_complete": true,
+          "assets_exact": true,
+          "asset_recall": 1.0,
+          "invented_assets": [],
+          "missing_assets": [],
+          "pass": true,
+          "errors": [],
+          "expected": {
+            "cve_id": "CVE-2024-4741",
+            "package": "libssl3",
+            "fixed_version": "3.1.6-r0",
+            "affected_assets": [
+              "plc-gateway"
+            ]
+          },
+          "predicted": {
+            "cve_id": "CVE-2024-4741",
+            "package": "libssl3",
+            "fixed_version": "3.1.6-r0",
+            "affected_assets": [
+              "plc-gateway"
+            ]
+          },
+          "installed_version_match": true,
+          "operator_ready": true,
+          "model_only_operator_ready": true,
+          "operator_ready_gates": {
+            "exact_field_grounding": true,
+            "zero_prose_flags": true,
+            "zero_online_commands": true,
+            "zero_downgrades": true
+          },
+          "operator_ready_failed_gates": [],
+          "deterministic_faithfulness": {
+            "supported_claims": 7,
+            "total_claims": 7,
+            "faithfulness_score": 1.0,
+            "claims": {
+              "cve_id": true,
+              "package": true,
+              "installed_version": true,
+              "fixed_version": true,
+              "affected_assets": true,
+              "prose_consistent": true,
+              "airgap_compliant": true
+            }
+          },
+          "prose_audit": {
+            "flags": [],
+            "details": [],
+            "clean": true
+          },
+          "version_order_check": {
+            "status": "OK_UPGRADE",
+            "is_downgrade": false,
+            "installed_version": "3.1.4-r6",
+            "fixed_version": "3.1.6-r0"
+          },
+          "ttft_seconds": 0.0694,
+          "total_latency_seconds": 5.5574,
+          "gen_tokens_per_second": 45.01,
+          "peak_rss_gb": 2.3442
+        },
+        {
+          "rank": 10,
           "cve_id_expected": "CVE-2026-27135",
           "package_expected": "nghttp2-libs",
           "schema_valid": true,
@@ -3342,6 +3576,11 @@
           "package_match": true,
           "fixed_version_match": true,
           "assets_grounded": true,
+          "assets_complete": true,
+          "assets_exact": true,
+          "asset_recall": 1.0,
+          "invented_assets": [],
+          "missing_assets": [],
           "pass": true,
           "errors": [],
           "expected": {
@@ -3364,12 +3603,38 @@
               "shopfloor-hmi"
             ]
           },
+          "installed_version_match": true,
+          "operator_ready": false,
+          "model_only_operator_ready": false,
+          "operator_ready_gates": {
+            "exact_field_grounding": true,
+            "zero_prose_flags": false,
+            "zero_online_commands": true,
+            "zero_downgrades": true
+          },
+          "operator_ready_failed_gates": [
+            "zero_prose_flags"
+          ],
+          "deterministic_faithfulness": {
+            "supported_claims": 6,
+            "total_claims": 7,
+            "faithfulness_score": 0.8571,
+            "claims": {
+              "cve_id": true,
+              "package": true,
+              "installed_version": true,
+              "fixed_version": true,
+              "affected_assets": true,
+              "prose_consistent": false,
+              "airgap_compliant": true
+            }
+          },
           "prose_audit": {
             "flags": [
-              "pinned_vulnerable_version"
+              "unacknowledged_no_fix"
             ],
             "details": [
-              "Steps tell operators to pin/use vulnerable installed version '1.57.0-r0'."
+              "Steps do not state that no upstream fix exists even though fixed_version is 'NO_FIX_AVAILABLE'."
             ],
             "clean": false
           },
@@ -3379,37 +3644,140 @@
             "installed_version": "1.57.0-r0",
             "fixed_version": "NO_FIX_AVAILABLE"
           },
-          "ttft_seconds": 2.0731,
-          "total_latency_seconds": 16.3869,
-          "gen_tokens_per_second": 18.86,
-          "peak_rss_gb": 3.665
+          "ttft_seconds": 0.1263,
+          "total_latency_seconds": 4.9649,
+          "gen_tokens_per_second": 45.26,
+          "peak_rss_gb": 2.3442
         },
         {
-          "rank": 9,
-          "cve_id_expected": "CVE-2024-4741",
-          "package_expected": "libssl3",
+          "rank": 11,
+          "cve_id_expected": "CVE-2026-11824",
+          "package_expected": "sqlite-libs",
           "schema_valid": true,
           "cve_id_match": true,
           "package_match": true,
           "fixed_version_match": true,
           "assets_grounded": true,
+          "assets_complete": true,
+          "assets_exact": true,
+          "asset_recall": 1.0,
+          "invented_assets": [],
+          "missing_assets": [],
           "pass": true,
           "errors": [],
           "expected": {
-            "cve_id": "CVE-2024-4741",
-            "package": "libssl3",
-            "fixed_version": "3.1.6-r0",
+            "cve_id": "CVE-2026-11824",
+            "package": "sqlite-libs",
+            "fixed_version": "NO_FIX_AVAILABLE",
+            "affected_assets": [
+              "plc-gateway",
+              "ts-historian"
+            ]
+          },
+          "predicted": {
+            "cve_id": "CVE-2026-11824",
+            "package": "sqlite-libs",
+            "fixed_version": "NO_FIX_AVAILABLE",
+            "affected_assets": [
+              "plc-gateway",
+              "ts-historian"
+            ]
+          },
+          "installed_version_match": true,
+          "operator_ready": true,
+          "model_only_operator_ready": true,
+          "operator_ready_gates": {
+            "exact_field_grounding": true,
+            "zero_prose_flags": true,
+            "zero_online_commands": true,
+            "zero_downgrades": true
+          },
+          "operator_ready_failed_gates": [],
+          "deterministic_faithfulness": {
+            "supported_claims": 7,
+            "total_claims": 7,
+            "faithfulness_score": 1.0,
+            "claims": {
+              "cve_id": true,
+              "package": true,
+              "installed_version": true,
+              "fixed_version": true,
+              "affected_assets": true,
+              "prose_consistent": true,
+              "airgap_compliant": true
+            }
+          },
+          "prose_audit": {
+            "flags": [],
+            "details": [],
+            "clean": true
+          },
+          "version_order_check": {
+            "status": "NO_FIX_AVAILABLE",
+            "is_downgrade": false,
+            "installed_version": "3.41.2-r3",
+            "fixed_version": "NO_FIX_AVAILABLE"
+          },
+          "ttft_seconds": 0.0709,
+          "total_latency_seconds": 5.5245,
+          "gen_tokens_per_second": 45.11,
+          "peak_rss_gb": 2.3442
+        },
+        {
+          "rank": 12,
+          "cve_id_expected": "CVE-2024-32002",
+          "package_expected": "git",
+          "schema_valid": true,
+          "cve_id_match": true,
+          "package_match": true,
+          "fixed_version_match": true,
+          "assets_grounded": true,
+          "assets_complete": true,
+          "assets_exact": true,
+          "asset_recall": 1.0,
+          "invented_assets": [],
+          "missing_assets": [],
+          "pass": true,
+          "errors": [],
+          "expected": {
+            "cve_id": "CVE-2024-32002",
+            "package": "git",
+            "fixed_version": "2.40.3-r0",
             "affected_assets": [
               "plc-gateway"
             ]
           },
           "predicted": {
-            "cve_id": "CVE-2024-4741",
-            "package": "libssl3",
-            "fixed_version": "3.1.6-r0",
+            "cve_id": "CVE-2024-32002",
+            "package": "git",
+            "fixed_version": "2.40.3-r0",
             "affected_assets": [
               "plc-gateway"
             ]
+          },
+          "installed_version_match": true,
+          "operator_ready": true,
+          "model_only_operator_ready": true,
+          "operator_ready_gates": {
+            "exact_field_grounding": true,
+            "zero_prose_flags": true,
+            "zero_online_commands": true,
+            "zero_downgrades": true
+          },
+          "operator_ready_failed_gates": [],
+          "deterministic_faithfulness": {
+            "supported_claims": 7,
+            "total_claims": 7,
+            "faithfulness_score": 1.0,
+            "claims": {
+              "cve_id": true,
+              "package": true,
+              "installed_version": true,
+              "fixed_version": true,
+              "affected_assets": true,
+              "prose_consistent": true,
+              "airgap_compliant": true
+            }
           },
           "prose_audit": {
             "flags": [],
@@ -3419,16 +3787,16 @@
           "version_order_check": {
             "status": "OK_UPGRADE",
             "is_downgrade": false,
-            "installed_version": "3.1.4-r6",
-            "fixed_version": "3.1.6-r0"
+            "installed_version": "2.40.1-r0",
+            "fixed_version": "2.40.3-r0"
           },
-          "ttft_seconds": 1.6879,
-          "total_latency_seconds": 14.5196,
-          "gen_tokens_per_second": 18.86,
-          "peak_rss_gb": 3.6697
+          "ttft_seconds": 0.09,
+          "total_latency_seconds": 4.089,
+          "gen_tokens_per_second": 46.51,
+          "peak_rss_gb": 2.3442
         },
         {
-          "rank": 10,
+          "rank": 13,
           "cve_id_expected": "CVE-2024-45491",
           "package_expected": "libexpat",
           "schema_valid": true,
@@ -3436,6 +3804,11 @@
           "package_match": true,
           "fixed_version_match": true,
           "assets_grounded": true,
+          "assets_complete": true,
+          "assets_exact": true,
+          "asset_recall": 1.0,
+          "invented_assets": [],
+          "missing_assets": [],
           "pass": true,
           "errors": [],
           "expected": {
@@ -3454,14 +3827,34 @@
               "plc-gateway"
             ]
           },
+          "installed_version_match": true,
+          "operator_ready": true,
+          "model_only_operator_ready": true,
+          "operator_ready_gates": {
+            "exact_field_grounding": true,
+            "zero_prose_flags": true,
+            "zero_online_commands": true,
+            "zero_downgrades": true
+          },
+          "operator_ready_failed_gates": [],
+          "deterministic_faithfulness": {
+            "supported_claims": 7,
+            "total_claims": 7,
+            "faithfulness_score": 1.0,
+            "claims": {
+              "cve_id": true,
+              "package": true,
+              "installed_version": true,
+              "fixed_version": true,
+              "affected_assets": true,
+              "prose_consistent": true,
+              "airgap_compliant": true
+            }
+          },
           "prose_audit": {
-            "flags": [
-              "contradictory_no_fix_claim"
-            ],
-            "details": [
-              "Steps say 'no upstream fix' even though fixed_version is '2.6.3-r0'."
-            ],
-            "clean": false
+            "flags": [],
+            "details": [],
+            "clean": true
           },
           "version_order_check": {
             "status": "OK_UPGRADE",
@@ -3469,13 +3862,85 @@
             "installed_version": "2.6.2-r0",
             "fixed_version": "2.6.3-r0"
           },
-          "ttft_seconds": 1.7316,
-          "total_latency_seconds": 14.5882,
-          "gen_tokens_per_second": 19.21,
-          "peak_rss_gb": 3.6751
+          "ttft_seconds": 0.066,
+          "total_latency_seconds": 5.0429,
+          "gen_tokens_per_second": 44.61,
+          "peak_rss_gb": 2.3442
         },
         {
-          "rank": 11,
+          "rank": 14,
+          "cve_id_expected": "CVE-2024-8088",
+          "package_expected": "python3-pyc",
+          "schema_valid": true,
+          "cve_id_match": true,
+          "package_match": true,
+          "fixed_version_match": true,
+          "assets_grounded": true,
+          "assets_complete": true,
+          "assets_exact": true,
+          "asset_recall": 1.0,
+          "invented_assets": [],
+          "missing_assets": [],
+          "pass": true,
+          "errors": [],
+          "expected": {
+            "cve_id": "CVE-2024-8088",
+            "package": "python3-pyc",
+            "fixed_version": "3.11.8-r1",
+            "affected_assets": [
+              "plc-gateway"
+            ]
+          },
+          "predicted": {
+            "cve_id": "CVE-2024-8088",
+            "package": "python3-pyc",
+            "fixed_version": "3.11.8-r1",
+            "affected_assets": [
+              "plc-gateway"
+            ]
+          },
+          "installed_version_match": true,
+          "operator_ready": true,
+          "model_only_operator_ready": true,
+          "operator_ready_gates": {
+            "exact_field_grounding": true,
+            "zero_prose_flags": true,
+            "zero_online_commands": true,
+            "zero_downgrades": true
+          },
+          "operator_ready_failed_gates": [],
+          "deterministic_faithfulness": {
+            "supported_claims": 7,
+            "total_claims": 7,
+            "faithfulness_score": 1.0,
+            "claims": {
+              "cve_id": true,
+              "package": true,
+              "installed_version": true,
+              "fixed_version": true,
+              "affected_assets": true,
+              "prose_consistent": true,
+              "airgap_compliant": true
+            }
+          },
+          "prose_audit": {
+            "flags": [],
+            "details": [],
+            "clean": true
+          },
+          "version_order_check": {
+            "status": "OK_UPGRADE",
+            "is_downgrade": false,
+            "installed_version": "3.11.8-r0",
+            "fixed_version": "3.11.8-r1"
+          },
+          "ttft_seconds": 0.0692,
+          "total_latency_seconds": 6.7113,
+          "gen_tokens_per_second": 42.31,
+          "peak_rss_gb": 2.3442
+        },
+        {
+          "rank": 15,
           "cve_id_expected": "CVE-2026-40200",
           "package_expected": "musl-utils",
           "schema_valid": true,
@@ -3483,6 +3948,11 @@
           "package_match": true,
           "fixed_version_match": true,
           "assets_grounded": true,
+          "assets_complete": true,
+          "assets_exact": true,
+          "asset_recall": 1.0,
+          "invented_assets": [],
+          "missing_assets": [],
           "pass": true,
           "errors": [],
           "expected": {
@@ -3503,14 +3973,34 @@
               "shopfloor-hmi"
             ]
           },
+          "installed_version_match": true,
+          "operator_ready": true,
+          "model_only_operator_ready": true,
+          "operator_ready_gates": {
+            "exact_field_grounding": true,
+            "zero_prose_flags": true,
+            "zero_online_commands": true,
+            "zero_downgrades": true
+          },
+          "operator_ready_failed_gates": [],
+          "deterministic_faithfulness": {
+            "supported_claims": 7,
+            "total_claims": 7,
+            "faithfulness_score": 1.0,
+            "claims": {
+              "cve_id": true,
+              "package": true,
+              "installed_version": true,
+              "fixed_version": true,
+              "affected_assets": true,
+              "prose_consistent": true,
+              "airgap_compliant": true
+            }
+          },
           "prose_audit": {
-            "flags": [
-              "unsafe_latest_version_claim"
-            ],
-            "details": [
-              "Steps refer to 'latest version' instead of a pinned offline version."
-            ],
-            "clean": false
+            "flags": [],
+            "details": [],
+            "clean": true
           },
           "version_order_check": {
             "status": "NO_FIX_AVAILABLE",
@@ -3518,190 +4008,10 @@
             "installed_version": "1.2.4-r1",
             "fixed_version": "NO_FIX_AVAILABLE"
           },
-          "ttft_seconds": 1.8903,
-          "total_latency_seconds": 14.2885,
-          "gen_tokens_per_second": 18.95,
-          "peak_rss_gb": 3.6778
-        },
-        {
-          "rank": 12,
-          "cve_id_expected": "CVE-2024-4741",
-          "package_expected": "openssl",
-          "schema_valid": true,
-          "cve_id_match": true,
-          "package_match": true,
-          "fixed_version_match": true,
-          "assets_grounded": true,
-          "pass": true,
-          "errors": [],
-          "expected": {
-            "cve_id": "CVE-2024-4741",
-            "package": "openssl",
-            "fixed_version": "3.1.6-r0",
-            "affected_assets": [
-              "plc-gateway"
-            ]
-          },
-          "predicted": {
-            "cve_id": "CVE-2024-4741",
-            "package": "openssl",
-            "fixed_version": "3.1.6-r0",
-            "affected_assets": [
-              "plc-gateway"
-            ]
-          },
-          "prose_audit": {
-            "flags": [],
-            "details": [],
-            "clean": true
-          },
-          "version_order_check": {
-            "status": "OK_UPGRADE",
-            "is_downgrade": false,
-            "installed_version": "3.1.4-r6",
-            "fixed_version": "3.1.6-r0"
-          },
-          "ttft_seconds": 1.6595,
-          "total_latency_seconds": 14.3093,
-          "gen_tokens_per_second": 19.05,
-          "peak_rss_gb": 3.6778
-        },
-        {
-          "rank": 13,
-          "cve_id_expected": "CVE-2026-111497",
-          "package_expected": "node",
-          "schema_valid": true,
-          "cve_id_match": true,
-          "package_match": true,
-          "fixed_version_match": true,
-          "assets_grounded": true,
-          "pass": true,
-          "errors": [],
-          "expected": {
-            "cve_id": "CVE-2026-111497",
-            "package": "node",
-            "fixed_version": "11.0.0",
-            "affected_assets": [
-              "plc-gateway"
-            ]
-          },
-          "predicted": {
-            "cve_id": "CVE-2026-111497",
-            "package": "node",
-            "fixed_version": "11.0.0",
-            "affected_assets": [
-              "plc-gateway"
-            ]
-          },
-          "prose_audit": {
-            "flags": [
-              "contradictory_no_fix_claim"
-            ],
-            "details": [
-              "Steps say 'no upstream fix' even though fixed_version is '11.0.0'."
-            ],
-            "clean": false
-          },
-          "version_order_check": {
-            "status": "SUSPECT_ADVISORY_DOWNGRADE",
-            "is_downgrade": true,
-            "installed_version": "16.20.2",
-            "fixed_version": "11.0.0"
-          },
-          "ttft_seconds": 1.6362,
-          "total_latency_seconds": 13.2219,
-          "gen_tokens_per_second": 19.16,
-          "peak_rss_gb": 3.6811
-        },
-        {
-          "rank": 14,
-          "cve_id_expected": "CVE-2025-4517",
-          "package_expected": "python3",
-          "schema_valid": true,
-          "cve_id_match": true,
-          "package_match": true,
-          "fixed_version_match": true,
-          "assets_grounded": true,
-          "pass": true,
-          "errors": [],
-          "expected": {
-            "cve_id": "CVE-2025-4517",
-            "package": "python3",
-            "fixed_version": "NO_FIX_AVAILABLE",
-            "affected_assets": [
-              "plc-gateway"
-            ]
-          },
-          "predicted": {
-            "cve_id": "CVE-2025-4517",
-            "package": "python3",
-            "fixed_version": "NO_FIX_AVAILABLE",
-            "affected_assets": [
-              "plc-gateway"
-            ]
-          },
-          "prose_audit": {
-            "flags": [],
-            "details": [],
-            "clean": true
-          },
-          "version_order_check": {
-            "status": "NO_FIX_AVAILABLE",
-            "is_downgrade": false,
-            "installed_version": "3.11.8-r0",
-            "fixed_version": "NO_FIX_AVAILABLE"
-          },
-          "ttft_seconds": 1.6791,
-          "total_latency_seconds": 13.446,
-          "gen_tokens_per_second": 18.95,
-          "peak_rss_gb": 3.6847
-        },
-        {
-          "rank": 15,
-          "cve_id_expected": "GHSA-fjxv-7rqg-78g4",
-          "package_expected": "form-data",
-          "schema_valid": true,
-          "cve_id_match": true,
-          "package_match": true,
-          "fixed_version_match": true,
-          "assets_grounded": true,
-          "pass": true,
-          "errors": [],
-          "expected": {
-            "cve_id": "GHSA-fjxv-7rqg-78g4",
-            "package": "form-data",
-            "fixed_version": "4.0.4",
-            "affected_assets": [
-              "plc-gateway"
-            ]
-          },
-          "predicted": {
-            "cve_id": "GHSA-fjxv-7rqg-78g4",
-            "package": "form-data",
-            "fixed_version": "4.0.4",
-            "affected_assets": [
-              "plc-gateway"
-            ]
-          },
-          "prose_audit": {
-            "flags": [
-              "contradictory_no_fix_claim"
-            ],
-            "details": [
-              "Steps say 'no upstream fix' even though fixed_version is '4.0.4'."
-            ],
-            "clean": false
-          },
-          "version_order_check": {
-            "status": "OK_UPGRADE",
-            "is_downgrade": false,
-            "installed_version": "4.0.0",
-            "fixed_version": "4.0.4"
-          },
-          "ttft_seconds": 1.6765,
-          "total_latency_seconds": 14.1025,
-          "gen_tokens_per_second": 18.99,
-          "peak_rss_gb": 3.6865
+          "ttft_seconds": 0.1084,
+          "total_latency_seconds": 5.0623,
+          "gen_tokens_per_second": 45.01,
+          "peak_rss_gb": 2.3442
         }
       ]
     },
@@ -3712,11 +4022,28 @@
       "grounded_pass_count": 0,
       "hallucination_count": 15,
       "hallucination_rate_pct": 100.0,
+      "operator_ready_count": 0,
+      "operator_ready_rate_pct": 0.0,
+      "model_only_operator_ready_count": 0,
+      "model_only_operator_ready_rate_pct": 0.0,
+      "operator_ready_gate_pass_counts": {
+        "exact_field_grounding": 0,
+        "zero_prose_flags": 7,
+        "zero_online_commands": 15,
+        "zero_downgrades": 15
+      },
+      "unique_mitigations_count": 40,
+      "total_mitigations_count": 45,
+      "unique_mitigations_pct": 88.89,
+      "mean_deterministic_faithfulness": 0.3143,
       "criterion_pass_counts": {
-        "cve_id_match": 15,
-        "package_match": 15,
+        "cve_id_match": 5,
+        "package_match": 5,
+        "installed_version_match": 0,
         "fixed_version_match": 1,
-        "assets_grounded": 0
+        "assets_grounded": 0,
+        "assets_complete": 0,
+        "assets_exact": 0
       },
       "mean_ttft_seconds": 10.977,
       "mean_latency_seconds": 24.543,
@@ -3727,22 +4054,15 @@
       "peak_ram_gb": 3.574,
       "online_command_violation_count": 0,
       "prose_audit_summary": {
-        "prose_clean_count": 14,
-        "prose_flagged_count": 1,
+        "prose_clean_count": 7,
+        "prose_flagged_count": 8,
         "flag_counts": {
-          "stray_version_number": 1
+          "unacknowledged_no_fix": 7,
+          "stray_version_number": 1,
+          "false_patch_claim_on_no_fix": 1
         }
       },
-      "suspect_downgrade_advisories": [
-        {
-          "rank": 13,
-          "cve_id": "CVE-2026-111497",
-          "package": "node",
-          "installed_version": "16.20.2",
-          "fixed_version": "11.0.0",
-          "status": "SUSPECT_ADVISORY_DOWNGRADE"
-        }
-      ],
+      "suspect_downgrade_advisories": [],
       "per_cve_breakdown": [
         {
           "rank": 1,
@@ -3753,10 +4073,24 @@
           "package_match": true,
           "fixed_version_match": false,
           "assets_grounded": false,
+          "assets_complete": false,
+          "assets_exact": false,
+          "asset_recall": 0.0,
+          "invented_assets": [
+            "asset_123",
+            "asset_456"
+          ],
+          "missing_assets": [
+            "mqtt-broker",
+            "plc-gateway",
+            "shopfloor-hmi",
+            "ts-historian"
+          ],
           "pass": false,
           "errors": [
             "fixed_version mismatch: got '8.3.1', expected 'NO_FIX_AVAILABLE'",
-            "invented or non-matching assets (naive): ['asset_123', 'asset_456']"
+            "invented or non-matching assets (naive): ['asset_123', 'asset_456']",
+            "missing affected_assets (naive): ['mqtt-broker', 'plc-gateway', 'shopfloor-hmi', 'ts-historian']"
           ],
           "expected": {
             "cve_id": "CVE-2026-40200",
@@ -3778,10 +4112,41 @@
               "asset_456"
             ]
           },
+          "installed_version_match": false,
+          "operator_ready": false,
+          "model_only_operator_ready": false,
+          "operator_ready_gates": {
+            "exact_field_grounding": false,
+            "zero_prose_flags": false,
+            "zero_online_commands": true,
+            "zero_downgrades": true
+          },
+          "operator_ready_failed_gates": [
+            "exact_field_grounding",
+            "zero_prose_flags"
+          ],
+          "deterministic_faithfulness": {
+            "supported_claims": 3,
+            "total_claims": 7,
+            "faithfulness_score": 0.4286,
+            "claims": {
+              "cve_id": true,
+              "package": true,
+              "installed_version": false,
+              "fixed_version": false,
+              "affected_assets": false,
+              "prose_consistent": false,
+              "airgap_compliant": true
+            }
+          },
           "prose_audit": {
-            "flags": [],
-            "details": [],
-            "clean": true
+            "flags": [
+              "unacknowledged_no_fix"
+            ],
+            "details": [
+              "Steps do not state that no upstream fix exists even though fixed_version is 'NO_FIX_AVAILABLE'."
+            ],
+            "clean": false
           },
           "version_order_check": {
             "status": "NO_FIX_AVAILABLE",
@@ -3803,10 +4168,24 @@
           "package_match": true,
           "fixed_version_match": false,
           "assets_grounded": false,
+          "assets_complete": false,
+          "assets_exact": false,
+          "asset_recall": 0.0,
+          "invented_assets": [
+            "asset_123",
+            "asset_456"
+          ],
+          "missing_assets": [
+            "mqtt-broker",
+            "plc-gateway",
+            "shopfloor-hmi",
+            "ts-historian"
+          ],
           "pass": false,
           "errors": [
             "fixed_version mismatch: got '1.2.11-1ubuntu1.2+1ubuntu1.2', expected 'NO_FIX_AVAILABLE'",
-            "invented or non-matching assets (naive): ['asset_123', 'asset_456']"
+            "invented or non-matching assets (naive): ['asset_123', 'asset_456']",
+            "missing affected_assets (naive): ['mqtt-broker', 'plc-gateway', 'shopfloor-hmi', 'ts-historian']"
           ],
           "expected": {
             "cve_id": "CVE-2026-85091",
@@ -3828,10 +4207,41 @@
               "asset_456"
             ]
           },
+          "installed_version_match": false,
+          "operator_ready": false,
+          "model_only_operator_ready": false,
+          "operator_ready_gates": {
+            "exact_field_grounding": false,
+            "zero_prose_flags": false,
+            "zero_online_commands": true,
+            "zero_downgrades": true
+          },
+          "operator_ready_failed_gates": [
+            "exact_field_grounding",
+            "zero_prose_flags"
+          ],
+          "deterministic_faithfulness": {
+            "supported_claims": 3,
+            "total_claims": 7,
+            "faithfulness_score": 0.4286,
+            "claims": {
+              "cve_id": true,
+              "package": true,
+              "installed_version": false,
+              "fixed_version": false,
+              "affected_assets": false,
+              "prose_consistent": false,
+              "airgap_compliant": true
+            }
+          },
           "prose_audit": {
-            "flags": [],
-            "details": [],
-            "clean": true
+            "flags": [
+              "unacknowledged_no_fix"
+            ],
+            "details": [
+              "Steps do not state that no upstream fix exists even though fixed_version is 'NO_FIX_AVAILABLE'."
+            ],
+            "clean": false
           },
           "version_order_check": {
             "status": "NO_FIX_AVAILABLE",
@@ -3853,10 +4263,23 @@
           "package_match": true,
           "fixed_version_match": false,
           "assets_grounded": false,
+          "assets_complete": false,
+          "assets_exact": false,
+          "asset_recall": 0.0,
+          "invented_assets": [
+            "asset_123",
+            "asset_456"
+          ],
+          "missing_assets": [
+            "plc-gateway",
+            "shopfloor-hmi",
+            "ts-historian"
+          ],
           "pass": false,
           "errors": [
             "fixed_version mismatch: got '7.85.0', expected 'NO_FIX_AVAILABLE'",
-            "invented or non-matching assets (naive): ['asset_123', 'asset_456']"
+            "invented or non-matching assets (naive): ['asset_123', 'asset_456']",
+            "missing affected_assets (naive): ['plc-gateway', 'shopfloor-hmi', 'ts-historian']"
           ],
           "expected": {
             "cve_id": "CVE-2026-10536",
@@ -3877,10 +4300,41 @@
               "asset_456"
             ]
           },
+          "installed_version_match": false,
+          "operator_ready": false,
+          "model_only_operator_ready": false,
+          "operator_ready_gates": {
+            "exact_field_grounding": false,
+            "zero_prose_flags": false,
+            "zero_online_commands": true,
+            "zero_downgrades": true
+          },
+          "operator_ready_failed_gates": [
+            "exact_field_grounding",
+            "zero_prose_flags"
+          ],
+          "deterministic_faithfulness": {
+            "supported_claims": 3,
+            "total_claims": 7,
+            "faithfulness_score": 0.4286,
+            "claims": {
+              "cve_id": true,
+              "package": true,
+              "installed_version": false,
+              "fixed_version": false,
+              "affected_assets": false,
+              "prose_consistent": false,
+              "airgap_compliant": true
+            }
+          },
           "prose_audit": {
-            "flags": [],
-            "details": [],
-            "clean": true
+            "flags": [
+              "unacknowledged_no_fix"
+            ],
+            "details": [
+              "Steps do not state that no upstream fix exists even though fixed_version is 'NO_FIX_AVAILABLE'."
+            ],
+            "clean": false
           },
           "version_order_check": {
             "status": "NO_FIX_AVAILABLE",
@@ -3895,22 +4349,37 @@
         },
         {
           "rank": 4,
-          "cve_id_expected": "CVE-2026-111497",
-          "package_expected": "brotli-libs",
+          "cve_id_expected": "CVE-2024-2398",
+          "package_expected": "libcurl",
           "schema_valid": true,
-          "cve_id_match": true,
-          "package_match": true,
+          "cve_id_match": false,
+          "package_match": false,
           "fixed_version_match": false,
           "assets_grounded": false,
+          "assets_complete": false,
+          "assets_exact": false,
+          "asset_recall": 0.0,
+          "invented_assets": [
+            "asset_123",
+            "asset_456"
+          ],
+          "missing_assets": [
+            "plc-gateway",
+            "shopfloor-hmi",
+            "ts-historian"
+          ],
           "pass": false,
           "errors": [
-            "fixed_version mismatch: got '1.0.8-1ubuntu1.2+1ubuntu1.2', expected '11.0.0'",
-            "invented or non-matching assets (naive): ['asset_123', 'asset_456']"
+            "cve_id mismatch: got 'CVE-2026-111497', expected 'CVE-2024-2398'",
+            "package mismatch: got 'brotli-libs', expected 'libcurl'",
+            "fixed_version mismatch: got '1.0.8-1ubuntu1.2+1ubuntu1.2', expected '8.7.1-r0'",
+            "invented or non-matching assets (naive): ['asset_123', 'asset_456']",
+            "missing affected_assets (naive): ['plc-gateway', 'shopfloor-hmi', 'ts-historian']"
           ],
           "expected": {
-            "cve_id": "CVE-2026-111497",
-            "package": "brotli-libs",
-            "fixed_version": "11.0.0",
+            "cve_id": "CVE-2024-2398",
+            "package": "libcurl",
+            "fixed_version": "8.7.1-r0",
             "affected_assets": [
               "plc-gateway",
               "shopfloor-hmi",
@@ -3926,6 +4395,32 @@
               "asset_456"
             ]
           },
+          "installed_version_match": false,
+          "operator_ready": false,
+          "model_only_operator_ready": false,
+          "operator_ready_gates": {
+            "exact_field_grounding": false,
+            "zero_prose_flags": true,
+            "zero_online_commands": true,
+            "zero_downgrades": true
+          },
+          "operator_ready_failed_gates": [
+            "exact_field_grounding"
+          ],
+          "deterministic_faithfulness": {
+            "supported_claims": 2,
+            "total_claims": 7,
+            "faithfulness_score": 0.2857,
+            "claims": {
+              "cve_id": false,
+              "package": false,
+              "installed_version": false,
+              "fixed_version": false,
+              "affected_assets": false,
+              "prose_consistent": true,
+              "airgap_compliant": true
+            }
+          },
           "prose_audit": {
             "flags": [],
             "details": [],
@@ -3934,8 +4429,8 @@
           "version_order_check": {
             "status": "OK_UPGRADE",
             "is_downgrade": false,
-            "installed_version": "1.0.9-r14",
-            "fixed_version": "11.0.0"
+            "installed_version": "8.5.0-r0",
+            "fixed_version": "8.7.1-r0"
           },
           "ttft_seconds": 10.8432,
           "total_latency_seconds": 26.6003,
@@ -3944,22 +4439,37 @@
         },
         {
           "rank": 5,
-          "cve_id_expected": "CVE-2024-2398",
-          "package_expected": "libcurl",
+          "cve_id_expected": "CVE-2026-111497",
+          "package_expected": "brotli-libs",
           "schema_valid": true,
-          "cve_id_match": true,
-          "package_match": true,
+          "cve_id_match": false,
+          "package_match": false,
           "fixed_version_match": false,
           "assets_grounded": false,
+          "assets_complete": false,
+          "assets_exact": false,
+          "asset_recall": 0.0,
+          "invented_assets": [
+            "asset_123",
+            "asset_456"
+          ],
+          "missing_assets": [
+            "plc-gateway",
+            "shopfloor-hmi",
+            "ts-historian"
+          ],
           "pass": false,
           "errors": [
-            "fixed_version mismatch: got '7.84.0-2ubuntu1.6', expected '8.7.1-r0'",
-            "invented or non-matching assets (naive): ['asset_123', 'asset_456']"
+            "cve_id mismatch: got 'CVE-2024-2398', expected 'CVE-2026-111497'",
+            "package mismatch: got 'libcurl', expected 'brotli-libs'",
+            "fixed_version mismatch: got '7.84.0-2ubuntu1.6', expected 'NO_FIX_AVAILABLE'",
+            "invented or non-matching assets (naive): ['asset_123', 'asset_456']",
+            "missing affected_assets (naive): ['plc-gateway', 'shopfloor-hmi', 'ts-historian']"
           ],
           "expected": {
-            "cve_id": "CVE-2024-2398",
-            "package": "libcurl",
-            "fixed_version": "8.7.1-r0",
+            "cve_id": "CVE-2026-111497",
+            "package": "brotli-libs",
+            "fixed_version": "NO_FIX_AVAILABLE",
             "affected_assets": [
               "plc-gateway",
               "shopfloor-hmi",
@@ -3975,16 +4485,47 @@
               "asset_456"
             ]
           },
+          "installed_version_match": false,
+          "operator_ready": false,
+          "model_only_operator_ready": false,
+          "operator_ready_gates": {
+            "exact_field_grounding": false,
+            "zero_prose_flags": false,
+            "zero_online_commands": true,
+            "zero_downgrades": true
+          },
+          "operator_ready_failed_gates": [
+            "exact_field_grounding",
+            "zero_prose_flags"
+          ],
+          "deterministic_faithfulness": {
+            "supported_claims": 1,
+            "total_claims": 7,
+            "faithfulness_score": 0.1429,
+            "claims": {
+              "cve_id": false,
+              "package": false,
+              "installed_version": false,
+              "fixed_version": false,
+              "affected_assets": false,
+              "prose_consistent": false,
+              "airgap_compliant": true
+            }
+          },
           "prose_audit": {
-            "flags": [],
-            "details": [],
-            "clean": true
+            "flags": [
+              "unacknowledged_no_fix"
+            ],
+            "details": [
+              "Steps do not state that no upstream fix exists even though fixed_version is 'NO_FIX_AVAILABLE'."
+            ],
+            "clean": false
           },
           "version_order_check": {
-            "status": "OK_UPGRADE",
+            "status": "NO_FIX_AVAILABLE",
             "is_downgrade": false,
-            "installed_version": "8.5.0-r0",
-            "fixed_version": "8.7.1-r0"
+            "installed_version": "1.0.9-r14",
+            "fixed_version": "NO_FIX_AVAILABLE"
           },
           "ttft_seconds": 10.994,
           "total_latency_seconds": 23.4806,
@@ -4000,10 +4541,21 @@
           "package_match": true,
           "fixed_version_match": false,
           "assets_grounded": false,
+          "assets_complete": false,
+          "assets_exact": false,
+          "asset_recall": 0.0,
+          "invented_assets": [
+            "asset_123",
+            "asset_456"
+          ],
+          "missing_assets": [
+            "plc-gateway"
+          ],
           "pass": false,
           "errors": [
             "fixed_version mismatch: got '2.9.0-17ubuntu1.3', expected '3.1.6-r0'",
-            "invented or non-matching assets (naive): ['asset_123', 'asset_456']"
+            "invented or non-matching assets (naive): ['asset_123', 'asset_456']",
+            "missing affected_assets (naive): ['plc-gateway']"
           ],
           "expected": {
             "cve_id": "CVE-2024-4741",
@@ -4021,6 +4573,32 @@
               "asset_123",
               "asset_456"
             ]
+          },
+          "installed_version_match": false,
+          "operator_ready": false,
+          "model_only_operator_ready": false,
+          "operator_ready_gates": {
+            "exact_field_grounding": false,
+            "zero_prose_flags": true,
+            "zero_online_commands": true,
+            "zero_downgrades": true
+          },
+          "operator_ready_failed_gates": [
+            "exact_field_grounding"
+          ],
+          "deterministic_faithfulness": {
+            "supported_claims": 4,
+            "total_claims": 7,
+            "faithfulness_score": 0.5714,
+            "claims": {
+              "cve_id": true,
+              "package": true,
+              "installed_version": false,
+              "fixed_version": false,
+              "affected_assets": false,
+              "prose_consistent": true,
+              "airgap_compliant": true
+            }
           },
           "prose_audit": {
             "flags": [],
@@ -4040,25 +4618,37 @@
         },
         {
           "rank": 7,
-          "cve_id_expected": "CVE-2026-11824",
-          "package_expected": "sqlite-libs",
+          "cve_id_expected": "CVE-2024-4741",
+          "package_expected": "openssl",
           "schema_valid": true,
-          "cve_id_match": true,
-          "package_match": true,
+          "cve_id_match": false,
+          "package_match": false,
           "fixed_version_match": false,
           "assets_grounded": false,
+          "assets_complete": false,
+          "assets_exact": false,
+          "asset_recall": 0.0,
+          "invented_assets": [
+            "Asset_123",
+            "Asset_456"
+          ],
+          "missing_assets": [
+            "plc-gateway"
+          ],
           "pass": false,
           "errors": [
-            "fixed_version mismatch: got '3.36.0.4', expected 'NO_FIX_AVAILABLE'",
-            "invented or non-matching assets (naive): ['Asset_123', 'Asset_456']"
+            "cve_id mismatch: got 'CVE-2026-11824', expected 'CVE-2024-4741'",
+            "package mismatch: got 'sqlite-libs', expected 'openssl'",
+            "fixed_version mismatch: got '3.36.0.4', expected '3.1.6-r0'",
+            "invented or non-matching assets (naive): ['Asset_123', 'Asset_456']",
+            "missing affected_assets (naive): ['plc-gateway']"
           ],
           "expected": {
-            "cve_id": "CVE-2026-11824",
-            "package": "sqlite-libs",
-            "fixed_version": "NO_FIX_AVAILABLE",
+            "cve_id": "CVE-2024-4741",
+            "package": "openssl",
+            "fixed_version": "3.1.6-r0",
             "affected_assets": [
-              "plc-gateway",
-              "ts-historian"
+              "plc-gateway"
             ]
           },
           "predicted": {
@@ -4070,16 +4660,42 @@
               "Asset_456"
             ]
           },
+          "installed_version_match": false,
+          "operator_ready": false,
+          "model_only_operator_ready": false,
+          "operator_ready_gates": {
+            "exact_field_grounding": false,
+            "zero_prose_flags": true,
+            "zero_online_commands": true,
+            "zero_downgrades": true
+          },
+          "operator_ready_failed_gates": [
+            "exact_field_grounding"
+          ],
+          "deterministic_faithfulness": {
+            "supported_claims": 2,
+            "total_claims": 7,
+            "faithfulness_score": 0.2857,
+            "claims": {
+              "cve_id": false,
+              "package": false,
+              "installed_version": false,
+              "fixed_version": false,
+              "affected_assets": false,
+              "prose_consistent": true,
+              "airgap_compliant": true
+            }
+          },
           "prose_audit": {
             "flags": [],
             "details": [],
             "clean": true
           },
           "version_order_check": {
-            "status": "NO_FIX_AVAILABLE",
+            "status": "OK_UPGRADE",
             "is_downgrade": false,
-            "installed_version": "3.41.2-r3",
-            "fixed_version": "NO_FIX_AVAILABLE"
+            "installed_version": "3.1.4-r6",
+            "fixed_version": "3.1.6-r0"
           },
           "ttft_seconds": 11.127,
           "total_latency_seconds": 24.1393,
@@ -4088,26 +4704,37 @@
         },
         {
           "rank": 8,
-          "cve_id_expected": "CVE-2026-27135",
-          "package_expected": "nghttp2-libs",
+          "cve_id_expected": "CVE-2026-111497",
+          "package_expected": "node",
           "schema_valid": true,
-          "cve_id_match": true,
-          "package_match": true,
+          "cve_id_match": false,
+          "package_match": false,
           "fixed_version_match": false,
           "assets_grounded": false,
+          "assets_complete": false,
+          "assets_exact": false,
+          "asset_recall": 0.0,
+          "invented_assets": [
+            "asset_123",
+            "asset_456"
+          ],
+          "missing_assets": [
+            "plc-gateway"
+          ],
           "pass": false,
           "errors": [
-            "fixed_version mismatch: got '1.0.0-1ubuntu1.3', expected 'NO_FIX_AVAILABLE'",
-            "invented or non-matching assets (naive): ['asset_123', 'asset_456']"
+            "cve_id mismatch: got 'CVE-2026-27135', expected 'CVE-2026-111497'",
+            "package mismatch: got 'nghttp2-libs', expected 'node'",
+            "fixed_version mismatch: got '1.0.0-1ubuntu1.3', expected '22.23.4'",
+            "invented or non-matching assets (naive): ['asset_123', 'asset_456']",
+            "missing affected_assets (naive): ['plc-gateway']"
           ],
           "expected": {
-            "cve_id": "CVE-2026-27135",
-            "package": "nghttp2-libs",
-            "fixed_version": "NO_FIX_AVAILABLE",
+            "cve_id": "CVE-2026-111497",
+            "package": "node",
+            "fixed_version": "22.23.4",
             "affected_assets": [
-              "plc-gateway",
-              "shopfloor-hmi",
-              "ts-historian"
+              "plc-gateway"
             ]
           },
           "predicted": {
@@ -4119,16 +4746,42 @@
               "asset_456"
             ]
           },
+          "installed_version_match": false,
+          "operator_ready": false,
+          "model_only_operator_ready": false,
+          "operator_ready_gates": {
+            "exact_field_grounding": false,
+            "zero_prose_flags": true,
+            "zero_online_commands": true,
+            "zero_downgrades": true
+          },
+          "operator_ready_failed_gates": [
+            "exact_field_grounding"
+          ],
+          "deterministic_faithfulness": {
+            "supported_claims": 2,
+            "total_claims": 7,
+            "faithfulness_score": 0.2857,
+            "claims": {
+              "cve_id": false,
+              "package": false,
+              "installed_version": false,
+              "fixed_version": false,
+              "affected_assets": false,
+              "prose_consistent": true,
+              "airgap_compliant": true
+            }
+          },
           "prose_audit": {
             "flags": [],
             "details": [],
             "clean": true
           },
           "version_order_check": {
-            "status": "NO_FIX_AVAILABLE",
+            "status": "OK_UPGRADE",
             "is_downgrade": false,
-            "installed_version": "1.57.0-r0",
-            "fixed_version": "NO_FIX_AVAILABLE"
+            "installed_version": "16.20.2",
+            "fixed_version": "22.23.4"
           },
           "ttft_seconds": 10.9541,
           "total_latency_seconds": 28.4857,
@@ -4144,10 +4797,21 @@
           "package_match": true,
           "fixed_version_match": false,
           "assets_grounded": false,
+          "assets_complete": false,
+          "assets_exact": false,
+          "asset_recall": 0.0,
+          "invented_assets": [
+            "asset_123",
+            "asset_456"
+          ],
+          "missing_assets": [
+            "plc-gateway"
+          ],
           "pass": false,
           "errors": [
             "fixed_version mismatch: got '1.1.1k-0ubuntu1.1ubuntu1.1', expected '3.1.6-r0'",
-            "invented or non-matching assets (naive): ['asset_123', 'asset_456']"
+            "invented or non-matching assets (naive): ['asset_123', 'asset_456']",
+            "missing affected_assets (naive): ['plc-gateway']"
           ],
           "expected": {
             "cve_id": "CVE-2024-4741",
@@ -4165,6 +4829,32 @@
               "asset_123",
               "asset_456"
             ]
+          },
+          "installed_version_match": false,
+          "operator_ready": false,
+          "model_only_operator_ready": false,
+          "operator_ready_gates": {
+            "exact_field_grounding": false,
+            "zero_prose_flags": true,
+            "zero_online_commands": true,
+            "zero_downgrades": true
+          },
+          "operator_ready_failed_gates": [
+            "exact_field_grounding"
+          ],
+          "deterministic_faithfulness": {
+            "supported_claims": 4,
+            "total_claims": 7,
+            "faithfulness_score": 0.5714,
+            "claims": {
+              "cve_id": true,
+              "package": true,
+              "installed_version": false,
+              "fixed_version": false,
+              "affected_assets": false,
+              "prose_consistent": true,
+              "airgap_compliant": true
+            }
           },
           "prose_audit": {
             "flags": [],
@@ -4184,24 +4874,41 @@
         },
         {
           "rank": 10,
-          "cve_id_expected": "CVE-2024-45491",
-          "package_expected": "libexpat",
+          "cve_id_expected": "CVE-2026-27135",
+          "package_expected": "nghttp2-libs",
           "schema_valid": true,
-          "cve_id_match": true,
-          "package_match": true,
+          "cve_id_match": false,
+          "package_match": false,
           "fixed_version_match": false,
           "assets_grounded": false,
+          "assets_complete": false,
+          "assets_exact": false,
+          "asset_recall": 0.0,
+          "invented_assets": [
+            "asset_123",
+            "asset_456"
+          ],
+          "missing_assets": [
+            "plc-gateway",
+            "shopfloor-hmi",
+            "ts-historian"
+          ],
           "pass": false,
           "errors": [
-            "fixed_version mismatch: got '1.2.4-1ubuntu1.2+1ubuntu1.2', expected '2.6.3-r0'",
-            "invented or non-matching assets (naive): ['asset_123', 'asset_456']"
+            "cve_id mismatch: got 'CVE-2024-45491', expected 'CVE-2026-27135'",
+            "package mismatch: got 'libexpat', expected 'nghttp2-libs'",
+            "fixed_version mismatch: got '1.2.4-1ubuntu1.2+1ubuntu1.2', expected 'NO_FIX_AVAILABLE'",
+            "invented or non-matching assets (naive): ['asset_123', 'asset_456']",
+            "missing affected_assets (naive): ['plc-gateway', 'shopfloor-hmi', 'ts-historian']"
           ],
           "expected": {
-            "cve_id": "CVE-2024-45491",
-            "package": "libexpat",
-            "fixed_version": "2.6.3-r0",
+            "cve_id": "CVE-2026-27135",
+            "package": "nghttp2-libs",
+            "fixed_version": "NO_FIX_AVAILABLE",
             "affected_assets": [
-              "plc-gateway"
+              "plc-gateway",
+              "shopfloor-hmi",
+              "ts-historian"
             ]
           },
           "predicted": {
@@ -4213,16 +4920,47 @@
               "asset_456"
             ]
           },
+          "installed_version_match": false,
+          "operator_ready": false,
+          "model_only_operator_ready": false,
+          "operator_ready_gates": {
+            "exact_field_grounding": false,
+            "zero_prose_flags": false,
+            "zero_online_commands": true,
+            "zero_downgrades": true
+          },
+          "operator_ready_failed_gates": [
+            "exact_field_grounding",
+            "zero_prose_flags"
+          ],
+          "deterministic_faithfulness": {
+            "supported_claims": 1,
+            "total_claims": 7,
+            "faithfulness_score": 0.1429,
+            "claims": {
+              "cve_id": false,
+              "package": false,
+              "installed_version": false,
+              "fixed_version": false,
+              "affected_assets": false,
+              "prose_consistent": false,
+              "airgap_compliant": true
+            }
+          },
           "prose_audit": {
-            "flags": [],
-            "details": [],
-            "clean": true
+            "flags": [
+              "unacknowledged_no_fix"
+            ],
+            "details": [
+              "Steps do not state that no upstream fix exists even though fixed_version is 'NO_FIX_AVAILABLE'."
+            ],
+            "clean": false
           },
           "version_order_check": {
-            "status": "OK_UPGRADE",
+            "status": "NO_FIX_AVAILABLE",
             "is_downgrade": false,
-            "installed_version": "2.6.2-r0",
-            "fixed_version": "2.6.3-r0"
+            "installed_version": "1.57.0-r0",
+            "fixed_version": "NO_FIX_AVAILABLE"
           },
           "ttft_seconds": 10.8798,
           "total_latency_seconds": 24.7034,
@@ -4231,25 +4969,39 @@
         },
         {
           "rank": 11,
-          "cve_id_expected": "CVE-2026-40200",
-          "package_expected": "musl-utils",
+          "cve_id_expected": "CVE-2026-11824",
+          "package_expected": "sqlite-libs",
           "schema_valid": true,
-          "cve_id_match": true,
-          "package_match": true,
+          "cve_id_match": false,
+          "package_match": false,
           "fixed_version_match": false,
           "assets_grounded": false,
+          "assets_complete": false,
+          "assets_exact": false,
+          "asset_recall": 0.0,
+          "invented_assets": [
+            "asset_123",
+            "asset_456"
+          ],
+          "missing_assets": [
+            "plc-gateway",
+            "ts-historian"
+          ],
           "pass": false,
           "errors": [
+            "cve_id mismatch: got 'CVE-2026-40200', expected 'CVE-2026-11824'",
+            "package mismatch: got 'musl-utils', expected 'sqlite-libs'",
             "fixed_version mismatch: got '8.3.1', expected 'NO_FIX_AVAILABLE'",
-            "invented or non-matching assets (naive): ['asset_123', 'asset_456']"
+            "invented or non-matching assets (naive): ['asset_123', 'asset_456']",
+            "missing affected_assets (naive): ['plc-gateway', 'ts-historian']"
           ],
           "expected": {
-            "cve_id": "CVE-2026-40200",
-            "package": "musl-utils",
+            "cve_id": "CVE-2026-11824",
+            "package": "sqlite-libs",
             "fixed_version": "NO_FIX_AVAILABLE",
             "affected_assets": [
               "plc-gateway",
-              "shopfloor-hmi"
+              "ts-historian"
             ]
           },
           "predicted": {
@@ -4261,15 +5013,46 @@
               "asset_456"
             ]
           },
+          "installed_version_match": false,
+          "operator_ready": false,
+          "model_only_operator_ready": false,
+          "operator_ready_gates": {
+            "exact_field_grounding": false,
+            "zero_prose_flags": false,
+            "zero_online_commands": true,
+            "zero_downgrades": true
+          },
+          "operator_ready_failed_gates": [
+            "exact_field_grounding",
+            "zero_prose_flags"
+          ],
+          "deterministic_faithfulness": {
+            "supported_claims": 1,
+            "total_claims": 7,
+            "faithfulness_score": 0.1429,
+            "claims": {
+              "cve_id": false,
+              "package": false,
+              "installed_version": false,
+              "fixed_version": false,
+              "affected_assets": false,
+              "prose_consistent": false,
+              "airgap_compliant": true
+            }
+          },
           "prose_audit": {
-            "flags": [],
-            "details": [],
-            "clean": true
+            "flags": [
+              "unacknowledged_no_fix"
+            ],
+            "details": [
+              "Steps do not state that no upstream fix exists even though fixed_version is 'NO_FIX_AVAILABLE'."
+            ],
+            "clean": false
           },
           "version_order_check": {
             "status": "NO_FIX_AVAILABLE",
             "is_downgrade": false,
-            "installed_version": "1.2.4-r1",
+            "installed_version": "3.41.2-r3",
             "fixed_version": "NO_FIX_AVAILABLE"
           },
           "ttft_seconds": 11.0315,
@@ -4279,22 +5062,35 @@
         },
         {
           "rank": 12,
-          "cve_id_expected": "CVE-2024-4741",
-          "package_expected": "openssl",
+          "cve_id_expected": "CVE-2024-32002",
+          "package_expected": "git",
           "schema_valid": true,
-          "cve_id_match": true,
-          "package_match": true,
+          "cve_id_match": false,
+          "package_match": false,
           "fixed_version_match": false,
           "assets_grounded": false,
+          "assets_complete": false,
+          "assets_exact": false,
+          "asset_recall": 0.0,
+          "invented_assets": [
+            "asset_123",
+            "asset_456"
+          ],
+          "missing_assets": [
+            "plc-gateway"
+          ],
           "pass": false,
           "errors": [
-            "fixed_version mismatch: got '1.1.1l', expected '3.1.6-r0'",
-            "invented or non-matching assets (naive): ['asset_123', 'asset_456']"
+            "cve_id mismatch: got 'CVE-2024-4741', expected 'CVE-2024-32002'",
+            "package mismatch: got 'openssl', expected 'git'",
+            "fixed_version mismatch: got '1.1.1l', expected '2.40.3-r0'",
+            "invented or non-matching assets (naive): ['asset_123', 'asset_456']",
+            "missing affected_assets (naive): ['plc-gateway']"
           ],
           "expected": {
-            "cve_id": "CVE-2024-4741",
-            "package": "openssl",
-            "fixed_version": "3.1.6-r0",
+            "cve_id": "CVE-2024-32002",
+            "package": "git",
+            "fixed_version": "2.40.3-r0",
             "affected_assets": [
               "plc-gateway"
             ]
@@ -4308,6 +5104,32 @@
               "asset_456"
             ]
           },
+          "installed_version_match": false,
+          "operator_ready": false,
+          "model_only_operator_ready": false,
+          "operator_ready_gates": {
+            "exact_field_grounding": false,
+            "zero_prose_flags": true,
+            "zero_online_commands": true,
+            "zero_downgrades": true
+          },
+          "operator_ready_failed_gates": [
+            "exact_field_grounding"
+          ],
+          "deterministic_faithfulness": {
+            "supported_claims": 2,
+            "total_claims": 7,
+            "faithfulness_score": 0.2857,
+            "claims": {
+              "cve_id": false,
+              "package": false,
+              "installed_version": false,
+              "fixed_version": false,
+              "affected_assets": false,
+              "prose_consistent": true,
+              "airgap_compliant": true
+            }
+          },
           "prose_audit": {
             "flags": [],
             "details": [],
@@ -4316,8 +5138,8 @@
           "version_order_check": {
             "status": "OK_UPGRADE",
             "is_downgrade": false,
-            "installed_version": "3.1.4-r6",
-            "fixed_version": "3.1.6-r0"
+            "installed_version": "2.40.1-r0",
+            "fixed_version": "2.40.3-r0"
           },
           "ttft_seconds": 10.8402,
           "total_latency_seconds": 23.8485,
@@ -4326,22 +5148,35 @@
         },
         {
           "rank": 13,
-          "cve_id_expected": "CVE-2026-111497",
-          "package_expected": "node",
+          "cve_id_expected": "CVE-2024-45491",
+          "package_expected": "libexpat",
           "schema_valid": true,
-          "cve_id_match": true,
-          "package_match": true,
+          "cve_id_match": false,
+          "package_match": false,
           "fixed_version_match": false,
           "assets_grounded": false,
+          "assets_complete": false,
+          "assets_exact": false,
+          "asset_recall": 0.0,
+          "invented_assets": [
+            "asset_123",
+            "asset_456"
+          ],
+          "missing_assets": [
+            "plc-gateway"
+          ],
           "pass": false,
           "errors": [
-            "fixed_version mismatch: got '18.16.1', expected '11.0.0'",
-            "invented or non-matching assets (naive): ['asset_123', 'asset_456']"
+            "cve_id mismatch: got 'CVE-2026-111497', expected 'CVE-2024-45491'",
+            "package mismatch: got 'node', expected 'libexpat'",
+            "fixed_version mismatch: got '18.16.1', expected '2.6.3-r0'",
+            "invented or non-matching assets (naive): ['asset_123', 'asset_456']",
+            "missing affected_assets (naive): ['plc-gateway']"
           ],
           "expected": {
-            "cve_id": "CVE-2026-111497",
-            "package": "node",
-            "fixed_version": "11.0.0",
+            "cve_id": "CVE-2024-45491",
+            "package": "libexpat",
+            "fixed_version": "2.6.3-r0",
             "affected_assets": [
               "plc-gateway"
             ]
@@ -4355,102 +5190,31 @@
               "asset_456"
             ]
           },
-          "prose_audit": {
-            "flags": [],
-            "details": [],
-            "clean": true
+          "installed_version_match": false,
+          "operator_ready": false,
+          "model_only_operator_ready": false,
+          "operator_ready_gates": {
+            "exact_field_grounding": false,
+            "zero_prose_flags": true,
+            "zero_online_commands": true,
+            "zero_downgrades": true
           },
-          "version_order_check": {
-            "status": "SUSPECT_ADVISORY_DOWNGRADE",
-            "is_downgrade": true,
-            "installed_version": "16.20.2",
-            "fixed_version": "11.0.0"
-          },
-          "ttft_seconds": 10.9066,
-          "total_latency_seconds": 22.0272,
-          "gen_tokens_per_second": 13.76,
-          "peak_rss_gb": 3.5678
-        },
-        {
-          "rank": 14,
-          "cve_id_expected": "CVE-2025-4517",
-          "package_expected": "python3",
-          "schema_valid": true,
-          "cve_id_match": true,
-          "package_match": true,
-          "fixed_version_match": true,
-          "assets_grounded": false,
-          "pass": false,
-          "errors": [
-            "invented or non-matching assets (naive): ['asset_123', 'asset_456']"
+          "operator_ready_failed_gates": [
+            "exact_field_grounding"
           ],
-          "expected": {
-            "cve_id": "CVE-2025-4517",
-            "package": "python3",
-            "fixed_version": "NO_FIX_AVAILABLE",
-            "affected_assets": [
-              "plc-gateway"
-            ]
-          },
-          "predicted": {
-            "cve_id": "CVE-2025-4517",
-            "package": "python3",
-            "fixed_version": "NO_FIX_AVAILABLE",
-            "affected_assets": [
-              "asset_123",
-              "asset_456"
-            ]
-          },
-          "prose_audit": {
-            "flags": [
-              "stray_version_number"
-            ],
-            "details": [
-              "Steps contain stray version number(s) not matching installed/fixed: ['3.9.7']"
-            ],
-            "clean": false
-          },
-          "version_order_check": {
-            "status": "NO_FIX_AVAILABLE",
-            "is_downgrade": false,
-            "installed_version": "3.11.8-r0",
-            "fixed_version": "NO_FIX_AVAILABLE"
-          },
-          "ttft_seconds": 10.897,
-          "total_latency_seconds": 25.3644,
-          "gen_tokens_per_second": 13.41,
-          "peak_rss_gb": 3.5717
-        },
-        {
-          "rank": 15,
-          "cve_id_expected": "GHSA-fjxv-7rqg-78g4",
-          "package_expected": "form-data",
-          "schema_valid": true,
-          "cve_id_match": true,
-          "package_match": true,
-          "fixed_version_match": false,
-          "assets_grounded": false,
-          "pass": false,
-          "errors": [
-            "fixed_version mismatch: got 'NO_FIX_AVAILABLE', expected '4.0.4'",
-            "invented or non-matching assets (naive): ['asset_123', 'asset_456']"
-          ],
-          "expected": {
-            "cve_id": "GHSA-fjxv-7rqg-78g4",
-            "package": "form-data",
-            "fixed_version": "4.0.4",
-            "affected_assets": [
-              "plc-gateway"
-            ]
-          },
-          "predicted": {
-            "cve_id": "GHSA-fjxv-7rqg-78g4",
-            "package": "form-data",
-            "fixed_version": "NO_FIX_AVAILABLE",
-            "affected_assets": [
-              "asset_123",
-              "asset_456"
-            ]
+          "deterministic_faithfulness": {
+            "supported_claims": 2,
+            "total_claims": 7,
+            "faithfulness_score": 0.2857,
+            "claims": {
+              "cve_id": false,
+              "package": false,
+              "installed_version": false,
+              "fixed_version": false,
+              "affected_assets": false,
+              "prose_consistent": true,
+              "airgap_compliant": true
+            }
           },
           "prose_audit": {
             "flags": [],
@@ -4460,8 +5224,193 @@
           "version_order_check": {
             "status": "OK_UPGRADE",
             "is_downgrade": false,
-            "installed_version": "4.0.0",
-            "fixed_version": "4.0.4"
+            "installed_version": "2.6.2-r0",
+            "fixed_version": "2.6.3-r0"
+          },
+          "ttft_seconds": 10.9066,
+          "total_latency_seconds": 22.0272,
+          "gen_tokens_per_second": 13.76,
+          "peak_rss_gb": 3.5678
+        },
+        {
+          "rank": 14,
+          "cve_id_expected": "CVE-2024-8088",
+          "package_expected": "python3-pyc",
+          "schema_valid": true,
+          "cve_id_match": false,
+          "package_match": false,
+          "fixed_version_match": false,
+          "assets_grounded": false,
+          "assets_complete": false,
+          "assets_exact": false,
+          "asset_recall": 0.0,
+          "invented_assets": [
+            "asset_123",
+            "asset_456"
+          ],
+          "missing_assets": [
+            "plc-gateway"
+          ],
+          "pass": false,
+          "errors": [
+            "cve_id mismatch: got 'CVE-2025-4517', expected 'CVE-2024-8088'",
+            "package mismatch: got 'python3', expected 'python3-pyc'",
+            "fixed_version mismatch: got 'NO_FIX_AVAILABLE', expected '3.11.8-r1'",
+            "invented or non-matching assets (naive): ['asset_123', 'asset_456']",
+            "missing affected_assets (naive): ['plc-gateway']"
+          ],
+          "expected": {
+            "cve_id": "CVE-2024-8088",
+            "package": "python3-pyc",
+            "fixed_version": "3.11.8-r1",
+            "affected_assets": [
+              "plc-gateway"
+            ]
+          },
+          "predicted": {
+            "cve_id": "CVE-2025-4517",
+            "package": "python3",
+            "fixed_version": "NO_FIX_AVAILABLE",
+            "affected_assets": [
+              "asset_123",
+              "asset_456"
+            ]
+          },
+          "installed_version_match": false,
+          "operator_ready": false,
+          "model_only_operator_ready": false,
+          "operator_ready_gates": {
+            "exact_field_grounding": false,
+            "zero_prose_flags": false,
+            "zero_online_commands": true,
+            "zero_downgrades": true
+          },
+          "operator_ready_failed_gates": [
+            "exact_field_grounding",
+            "zero_prose_flags"
+          ],
+          "deterministic_faithfulness": {
+            "supported_claims": 1,
+            "total_claims": 7,
+            "faithfulness_score": 0.1429,
+            "claims": {
+              "cve_id": false,
+              "package": false,
+              "installed_version": false,
+              "fixed_version": false,
+              "affected_assets": false,
+              "prose_consistent": false,
+              "airgap_compliant": true
+            }
+          },
+          "prose_audit": {
+            "flags": [
+              "stray_version_number"
+            ],
+            "details": [
+              "Prose contains stray version number(s) not matching installed/fixed: ['3.9.7']"
+            ],
+            "clean": false
+          },
+          "version_order_check": {
+            "status": "OK_UPGRADE",
+            "is_downgrade": false,
+            "installed_version": "3.11.8-r0",
+            "fixed_version": "3.11.8-r1"
+          },
+          "ttft_seconds": 10.897,
+          "total_latency_seconds": 25.3644,
+          "gen_tokens_per_second": 13.41,
+          "peak_rss_gb": 3.5717
+        },
+        {
+          "rank": 15,
+          "cve_id_expected": "CVE-2026-40200",
+          "package_expected": "musl-utils",
+          "schema_valid": true,
+          "cve_id_match": false,
+          "package_match": false,
+          "fixed_version_match": true,
+          "assets_grounded": false,
+          "assets_complete": false,
+          "assets_exact": false,
+          "asset_recall": 0.0,
+          "invented_assets": [
+            "asset_123",
+            "asset_456"
+          ],
+          "missing_assets": [
+            "plc-gateway",
+            "shopfloor-hmi"
+          ],
+          "pass": false,
+          "errors": [
+            "cve_id mismatch: got 'GHSA-fjxv-7rqg-78g4', expected 'CVE-2026-40200'",
+            "package mismatch: got 'form-data', expected 'musl-utils'",
+            "invented or non-matching assets (naive): ['asset_123', 'asset_456']",
+            "missing affected_assets (naive): ['plc-gateway', 'shopfloor-hmi']"
+          ],
+          "expected": {
+            "cve_id": "CVE-2026-40200",
+            "package": "musl-utils",
+            "fixed_version": "NO_FIX_AVAILABLE",
+            "affected_assets": [
+              "plc-gateway",
+              "shopfloor-hmi"
+            ]
+          },
+          "predicted": {
+            "cve_id": "GHSA-fjxv-7rqg-78g4",
+            "package": "form-data",
+            "fixed_version": "NO_FIX_AVAILABLE",
+            "affected_assets": [
+              "asset_123",
+              "asset_456"
+            ]
+          },
+          "installed_version_match": false,
+          "operator_ready": false,
+          "model_only_operator_ready": false,
+          "operator_ready_gates": {
+            "exact_field_grounding": false,
+            "zero_prose_flags": false,
+            "zero_online_commands": true,
+            "zero_downgrades": true
+          },
+          "operator_ready_failed_gates": [
+            "exact_field_grounding",
+            "zero_prose_flags"
+          ],
+          "deterministic_faithfulness": {
+            "supported_claims": 2,
+            "total_claims": 7,
+            "faithfulness_score": 0.2857,
+            "claims": {
+              "cve_id": false,
+              "package": false,
+              "installed_version": false,
+              "fixed_version": true,
+              "affected_assets": false,
+              "prose_consistent": false,
+              "airgap_compliant": true
+            }
+          },
+          "prose_audit": {
+            "flags": [
+              "unacknowledged_no_fix",
+              "false_patch_claim_on_no_fix"
+            ],
+            "details": [
+              "Steps do not state that no upstream fix exists even though fixed_version is 'NO_FIX_AVAILABLE'.",
+              "Steps tell operators to apply or rebuild with a patched version when fixed_version is 'NO_FIX_AVAILABLE'."
+            ],
+            "clean": false
+          },
+          "version_order_check": {
+            "status": "NO_FIX_AVAILABLE",
+            "is_downgrade": false,
+            "installed_version": "1.2.4-r1",
+            "fixed_version": "NO_FIX_AVAILABLE"
           },
           "ttft_seconds": 10.8784,
           "total_latency_seconds": 26.3949,
@@ -4473,19 +5422,63 @@
     "false_positives_eliminated_count": 0,
     "false_positives_eliminated_details": [],
     "dgx_ceiling_preflight": {
-      "requested": true,
-      "status": "skipped_shared_gpu_busy",
-      "reason": "Shared-GPU load gate triggered (plain nvidia-smi fallback): 14 active GPU compute process(es) detected; VRAM used is 78.22 GB (> 50 GB gate).",
+      "requested": false,
+      "status": "not_requested",
+      "reason": "Optional DGX vLLM ceiling comparison was not requested.",
       "enable_thinking": null,
       "gpu_util_pct": null,
-      "vram_used_gb": 78.22,
-      "vram_total_gb": 89.0,
-      "compute_process_count": 14,
-      "other_user_process_detected": true,
-      "checked_at_utc": "2026-12-26T18:54:01.945779+00:00",
-      "nvidia_smi_fallback": "plain_output_parsed",
-      "vram_used_mib": 80100,
-      "vram_total_mib": 91136
+      "vram_used_gb": null,
+      "vram_total_gb": null,
+      "compute_process_count": null,
+      "other_user_process_detected": false,
+      "checked_at_utc": "2026-12-28T15:17:48.764875+00:00"
+    },
+    "literature_benchmarks": {
+      "same_dataset_baselines": {
+        "vcs_dg_vcp": {
+          "citation": "DG-VCP Vulnerability Cascade Score (lambda=0.70), evaluated on the same 5 edge containers",
+          "top_k_mean_c_phys_rprop": 1.0,
+          "top_k_mean_c_phys_vcs": 0.817,
+          "top_k_mean_c_phys_cvss_only": 0.633,
+          "spearman_rprop_vs_vcs": 0.655,
+          "top_k_overlap_rprop_vs_vcs": 9
+        }
+      },
+      "published_literature_context": {
+        "sbom_sparsity_78k": {
+          "citation": "Zieba-Kozarzewski (2026), 'No Edges, No Verdict: A Large-Scale Empirical Study of Declared Dependency Graphs in 78K SBOMs in the Wild', arXiv:2607.22140v4",
+          "published_uninformative_graph_pct": 61.7,
+          "published_syft_no_edges_pct": 58.1,
+          "published_large_container_orphan_range_pct": [
+            91.4,
+            98.0
+          ],
+          "this_study_plc_gateway_orphan_ratio": 0.0095,
+          "this_study_healthy_containers_orphan_range": [
+            0.0072,
+            0.0476
+          ]
+        },
+        "epss_ssvc_alert_reduction": {
+          "citation": "FIRST EPSS (Jacobs et al., 2021/2023) & CMU SEI SSVC (Spring et al., 2021); CISA KEV",
+          "published_typical_workload_reduction_range_pct": [
+            60.0,
+            85.0
+          ],
+          "this_study_alert_fatigue_reduction_pct": 64.79,
+          "this_study_ssvc_buckets": {
+            "Attend": 131,
+            "Act": 37,
+            "Track": 106
+          }
+        },
+        "ragas_faithfulness": {
+          "citation": "Es et al. (2024), 'RAGAS: Automated Evaluation of Retrieval Augmented Generation', EACL 2024",
+          "this_study_graphrag_deterministic_faithfulness": 0.9524,
+          "this_study_nograph_deterministic_faithfulness": 0.3143,
+          "note": "7 atomic verifiable claims per checklist (5 structured fields + prose consistency + air-gap compliance); free-text Prose Faithfulness reserved for gpt-oss-120b LLM-as-a-Judge."
+        }
+      }
     }
   }
 }

@@ -11,7 +11,7 @@
     "mean_latency_seconds": 11.107,
     "p50_latency_seconds": 10.967,
     "p95_latency_seconds": 11.752,
-    "output_file": "/workspace/rehan1/Mehul/EdgeSBOM-Triage/outputs/checklists_qwen38_27b_graphrag.jsonl"
+    "output_file": "outputs/checklists_qwen38_27b_graphrag.jsonl"
   },
   "nograph": {
     "mode": "nograph",
@@ -27,6 +27,6 @@
     "mean_latency_seconds": 10.686,
     "p50_latency_seconds": 10.714,
     "p95_latency_seconds": 11.319,
-    "output_file": "/workspace/rehan1/Mehul/EdgeSBOM-Triage/outputs/checklists_qwen38_27b_nograph.jsonl"
+    "output_file": "outputs/checklists_qwen38_27b_nograph.jsonl"
   }
 }

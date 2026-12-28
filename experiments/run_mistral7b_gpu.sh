@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Runs mistralai/Mistral-7B-Instruct-v0.3 GraphRAG-only Top-15 via stripped vLLM.
-# Reads cached weights read-only from /workspace/rehan1/hf_cache.
+# Reads cached weights read-only from HF_HOME, which must be set first.
 # Writes ALL logs, caches, and outputs strictly inside Mehul/EdgeSBOM-Triage/.
 # Stops only my own PID on exit — never touches any other GPU process.
 
@@ -10,13 +10,13 @@ mkdir -p logs .cache/vllm .cache/xdg outputs
 
 PARENT_DIR="$(cd .. && pwd)"
 SBOM_DIR="$(pwd)"
-export HF_HOME="/workspace/rehan1/hf_cache"
+export HF_HOME="${HF_HOME:?Set HF_HOME to the folder that holds the cached weights}"
 export VLLM_CACHE_ROOT="${SBOM_DIR}/.cache/vllm"
 export XDG_CACHE_HOME="${SBOM_DIR}/.cache/xdg"
 export HF_HUB_OFFLINE=1
 export LLM_CONTEXT_LEN="${LLM_CONTEXT_LEN:-2048}"
 
-MODEL_PATH="/workspace/rehan1/hf_cache/models--mistralai--Mistral-7B-Instruct-v0.3/snapshots/c170c708c41dac9275d15a8fff4eca08d52bab71"
+MODEL_PATH="${HF_HOME}/models--mistralai--Mistral-7B-Instruct-v0.3/snapshots/c170c708c41dac9275d15a8fff4eca08d52bab71"
 PORT=8004
 
 python -c "import socket; s=socket.socket(); s.bind(('127.0.0.1', ${PORT})); s.close(); print('PORT ${PORT} FREE')"
@@ -117,7 +117,7 @@ with out_path.open("w", encoding="utf-8") as fh:
         payload = {
             "model": "mistralai/Mistral-7B-Instruct-v0.3",
             "messages": [
-                {"role": "system", "content": m03.SYSTEM_PROMPT},
+                {"role": "system", "content": m03.resolve_fix_routing(gt)[1]},
                 {"role": "user", "content": ctx},
             ],
             "temperature": 0.0,

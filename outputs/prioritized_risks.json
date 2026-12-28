@@ -570,9 +570,9 @@
       "betweenness_norm": 0.0,
       "ssvc_bucket": "Attend",
       "dependency_paths": [
-        "plc-gateway (C_phys=1.00) -> openssh-client-default@9.3_p2-r1 -> musl@1.2.4-r2",
-        "mqtt-broker (C_phys=0.75) -> ca-certificates@20240226-r0 -> musl@1.2.4-r2",
-        "ts-historian (C_phys=0.50) -> bash@5.2.15-r5 -> musl@1.2.4-r2",
+        "plc-gateway (C_phys=1.00) -> nano@7.2-r1 -> musl@1.2.4-r2",
+        "mqtt-broker (C_phys=0.75) -> apk-tools@2.14.4-r0 -> musl@1.2.4-r2",
+        "ts-historian (C_phys=0.50) -> apk-tools@2.14.0-r2 -> musl@1.2.4-r2",
         "shopfloor-hmi (C_phys=0.25) -> apk-tools@2.14.0-r2 -> musl@1.2.4-r2"
       ],
       "cvss_rank": 74,
@@ -615,7 +615,7 @@
       "betweenness_norm": 0.0,
       "ssvc_bucket": "Attend",
       "dependency_paths": [
-        "plc-gateway (C_phys=1.00) -> openssh-client-default@9.3_p2-r1 -> zlib@1.2.13-r1",
+        "plc-gateway (C_phys=1.00) -> apk-tools@2.14.0-r2 -> zlib@1.2.13-r1",
         "mqtt-broker (C_phys=0.75) -> apk-tools@2.14.4-r0 -> zlib@1.2.13-r1",
         "ts-historian (C_phys=0.50) -> apk-tools@2.14.0-r2 -> zlib@1.2.13-r1",
         "shopfloor-hmi (C_phys=0.25) -> apk-tools@2.14.0-r2 -> zlib@1.2.13-r1"
@@ -725,7 +725,7 @@
       "cve_summary": "A buffer overflow vulnerability in the Brotli decoder (c/dec/decode.c) in Google Brotli versions 1.0.3 through 1.2.0 on all platforms allows a remote unauthenticated attacker...",
       "severity": "Critical",
       "cvss_max": 9.8,
-      "fixed_version": "11.0.0",
+      "fixed_version": "NO_FIX_AVAILABLE",
       "total_cves_on_package": 1,
       "all_cve_ids": [
         "CVE-2026-111497"
@@ -794,7 +794,7 @@
       "betweenness_norm": 0.0,
       "ssvc_bucket": "Act",
       "dependency_paths": [
-        "plc-gateway (C_phys=1.00) -> openssh-client-default@9.3_p2-r1 -> libcrypto3@3.1.4-r6"
+        "plc-gateway (C_phys=1.00) -> apk-tools@2.14.0-r2 -> libcrypto3@3.1.4-r6"
       ],
       "cvss_rank": 11,
       "vcs_rank": 11,
@@ -851,7 +851,7 @@
       "cve_summary": "A buffer overflow vulnerability in the Brotli decoder (c/dec/decode.c) in Google Brotli versions 1.0.3 through 1.2.0 on all platforms allows a remote unauthenticated attacker...",
       "severity": "Critical",
       "cvss_max": 9.8,
-      "fixed_version": "11.0.0",
+      "fixed_version": "22.23.4",
       "total_cves_on_package": 70,
       "all_cve_ids": [
         "CVE-2026-111497",
@@ -920,7 +920,7 @@
       "betweenness_norm": 0.0,
       "ssvc_bucket": "Act",
       "dependency_paths": [
-        "plc-gateway (C_phys=1.00) -> ssl_client@1.36.1-r2 -> libssl3@3.1.4-r6"
+        "plc-gateway (C_phys=1.00) -> apk-tools@2.14.0-r2 -> libssl3@3.1.4-r6"
       ],
       "cvss_rank": 15,
       "vcs_rank": 6,
@@ -1365,7 +1365,7 @@
       "cve_summary": "A buffer overflow vulnerability in the Brotli decoder (c/dec/decode.c) in Google Brotli versions 1.0.3 through 1.2.0 on all platforms allows a remote unauthenticated attacker...",
       "severity": "Critical",
       "cvss_max": 9.8,
-      "fixed_version": "11.0.0",
+      "fixed_version": "NO_FIX_AVAILABLE",
       "total_cves_on_package": 1,
       "all_cve_ids": [
         "CVE-2026-111497"
@@ -1649,7 +1649,7 @@
       "betweenness_norm": 1.0,
       "ssvc_bucket": "Attend",
       "dependency_paths": [
-        "vision-defect-ai (C_phys=0.50) -> htop@3.2.2-2 -> libc6@2.38-1ubuntu6"
+        "vision-defect-ai (C_phys=0.50) -> sed@4.9-1 -> libc6@2.38-1ubuntu6"
       ],
       "cvss_rank": 81,
       "vcs_rank": 1,
@@ -1706,7 +1706,7 @@
       "cve_summary": "A buffer overflow vulnerability in the Brotli decoder (c/dec/decode.c) in Google Brotli versions 1.0.3 through 1.2.0 on all platforms allows a remote unauthenticated attacker...",
       "severity": "Critical",
       "cvss_max": 9.8,
-      "fixed_version": "11.0.0",
+      "fixed_version": "22.23.4",
       "total_cves_on_package": 70,
       "all_cve_ids": [
         "CVE-2026-111497",
@@ -1790,7 +1790,7 @@
       "cve_summary": "A buffer overflow vulnerability in the Brotli decoder (c/dec/decode.c) in Google Brotli versions 1.0.3 through 1.2.0 on all platforms allows a remote unauthenticated attacker...",
       "severity": "Critical",
       "cvss_max": 9.8,
-      "fixed_version": "11.0.0",
+      "fixed_version": "NO_FIX_AVAILABLE",
       "total_cves_on_package": 1,
       "all_cve_ids": [
         "CVE-2026-111497"
@@ -1859,7 +1859,7 @@
       "betweenness_norm": 0.0,
       "ssvc_bucket": "Act",
       "dependency_paths": [
-        "plc-gateway (C_phys=1.00) -> ssl_client@1.36.1-r2 -> libssl3@3.1.4-r6"
+        "plc-gateway (C_phys=1.00) -> apk-tools@2.14.0-r2 -> libssl3@3.1.4-r6"
       ],
       "cvss_rank": 15,
       "vcs_rank": 6,
@@ -2077,7 +2077,7 @@
       "betweenness_norm": 0.0,
       "ssvc_bucket": "Act",
       "dependency_paths": [
-        "plc-gateway (C_phys=1.00) -> openssh-client-default@9.3_p2-r1 -> libcrypto3@3.1.4-r6"
+        "plc-gateway (C_phys=1.00) -> apk-tools@2.14.0-r2 -> libcrypto3@3.1.4-r6"
       ],
       "cvss_rank": 11,
       "vcs_rank": 11,
@@ -2175,7 +2175,7 @@
       "cve_summary": "",
       "severity": "Critical",
       "cvss_max": 9.0,
-      "fixed_version": "2.40.3-r0",
+      "fixed_version": "1:2.40.1-1ubuntu1.1",
       "total_cves_on_package": 6,
       "all_cve_ids": [
         "CVE-2024-32002",

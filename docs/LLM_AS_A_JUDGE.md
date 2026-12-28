@@ -1,5 +1,11 @@
 # Large Language Model (LLM)-as-a-Judge Design & Calibration
 
+> **Update, 28 December 2026: the `v3` run replaces every `v1` and `v2_final` model score below.** The older numbers stay as history. Use `outputs/v3/`, `outputs/orr_summary.json` and the README for current results. These older claims were wrong or are out of date:
+> - The false `11.0.0` fix came from **my code**, not from the `grype` scanner. It is fixed.
+> - The `7` "online commands" from `gpt-oss-120b` were all installs of files copied by USB. My check was too strict. In `v3` it has `3` flags, for `apk add` steps that left out the offline option.
+> - My GPU scripts gave larger models the wrong prompt on "no fix" alerts, so a small model did **not** beat the `27B`. In `v3` the `27B` passes `15/15` and the `3B` passes `10/15`.
+> - I removed two charts, `downgrade.png` and `sweet_spot_9b.png`, because they showed those older results.
+
 This is how **EdgeSBOM-Triage** pairs fast deterministic rules with an offline **Large Language Model (LLM)-as-a-Judge** to stop inflated scores and catch safety flaws.
 
 * **Equipment Used:** I ran all Stage 1 rule checks on a standard processor (CPU, zero graphics memory) and ran Stage 2 offline judging on a shared NVIDIA B200 graphics card slice (`~33.8 GB` video memory for `Qwen/Qwen3.8-27B-FP8`, stopped cleanly after each run).
@@ -115,3 +121,23 @@ All `5` reference papers are linked on arXiv:
    ```powershell
    .\.venv\Scripts\python.exe src/05_llm_judge_gptoss.py --compute-agreement outputs/judge_human_check_5alerts.md
    ```
+
+## `v3` Judge Results *(28 December 2026)*
+
+`Qwen3.8-27B-FP8` compared full checklists in both orders. Files are in `outputs/v3/judge/`.
+
+| First model vs second model | Alerts | First wins | Second wins | Unclear |
+| :--- | :---: | :---: | :---: | :---: |
+| `Llama-3.2-3B` vs `Gemma-4-E4B` | `15` | `2` | `11` | `2` |
+| `Llama-3.2-3B` vs `Qwen3.5-9B` | `15` | `2` | `9` | `4` |
+| `Llama-3.2-3B` vs `gpt-oss-120b` | `15` | `1` | `12` | `2` |
+| `Gemma-4-E4B` vs `gpt-oss-120b` | `15` | `2` | `9` | `4` |
+| `Qwen3.5-9B` vs `gpt-oss-120b` | `15` | `5` | `5` | `5` |
+| `Llama-3.2-3B` vs `GPT-6 Luna` (web, no graph) | `15` | `13` | `0` | `2` |
+| `Qwen3.5-9B` vs `GPT-6 Luna` (web, no graph) | `15` | `9` | `1` | `5` |
+| `Llama-3.2-3B` vs `GPT-6 Luna` (graph + web) | `7` | `0` | `5` | `2` |
+| `Qwen3.5-9B` vs `GPT-6 Luna` (graph + web) | `7` | `0` | `7` | `0` |
+| `Llama-3.2-3B` vs `Gemini Helium` (graph + web) | `7` | `0` | `6` | `1` |
+| `Qwen3.5-9B` vs `Gemini Helium` (graph + web) | `7` | `0` | `7` | `0` |
+
+The graph + web rows leave out `brotli-libs`, because those web chats were given the old false fix.

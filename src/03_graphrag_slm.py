@@ -40,6 +40,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from src.online_commands import find_online_commands
 from src.schemas import RemediationChecklist
 
 # Default local text-only GGUF models (vision/audio mmproj files intentionally omitted)
@@ -55,18 +56,6 @@ MODEL_REGISTRY: Dict[str, Dict[str, Any]] = {
         "default_output": REPO_ROOT / "outputs" / "checklists_graphrag_qwen35.jsonl",
     },
 }
-
-# Regex patterns to flag online commands that break air-gapped shop-floor rules
-ONLINE_COMMAND_PATTERNS: List[Tuple[str, re.Pattern[str]]] = [
-    ("apt-get", re.compile(r"\bapt-get\s+(update|upgrade|install)\b", re.IGNORECASE)),
-    ("apt", re.compile(r"\bapt\s+(update|upgrade|install)\b", re.IGNORECASE)),
-    ("apk-online", re.compile(r"\bapk\s+(update|upgrade|add)\b(?!.*--no-network)", re.IGNORECASE)),
-    ("pip-online", re.compile(r"\bpip3?\s+install\b(?!.*--no-index)", re.IGNORECASE)),
-    ("npm-online", re.compile(r"\bnpm\s+(install|update|ci)\b(?!.*--offline)", re.IGNORECASE)),
-    ("curl-download", re.compile(r"\bcurl\s+.*https?://", re.IGNORECASE)),
-    ("wget-download", re.compile(r"\bwget\s+", re.IGNORECASE)),
-    ("docker-pull", re.compile(r"\bdocker\s+pull\b", re.IGNORECASE)),
-]
 
 SYSTEM_PROMPT_FIX = """You are an offline Operational Technology (OT) security assistant for a UK manufacturing plant.
 Return ONLY a valid JSON object matching this exact schema (all 8 fields required):
@@ -101,9 +90,6 @@ STRICT RULES:
 2. No verified upstream fix is ready to install. State clearly in offline_upgrade_steps that no upstream fix is available yet (or that a suspect advisory downgrade needs manual review) and focus on vendor tracking, isolated staging tests, and compensating controls. Never tell engineers to pin or install the vulnerable installed_version, and never write "latest version".
 3. The shop-floor network is 100% air-gapped. NEVER suggest running online commands (such as apt-get update, apk add, pip install, npm install, curl, wget, or docker pull) directly on the factory gateway.
 4. Use clear British English. Keep every list item concise (under 25 words)."""
-
-# Backward-compatible alias for scripts that import SYSTEM_PROMPT directly
-SYSTEM_PROMPT = SYSTEM_PROMPT_FIX
 
 SUSPECT_DOWNGRADE_TOKEN = "SUSPECT_ADVISORY_DOWNGRADE_REVIEW_REQUIRED"
 MAX_CVE_SUMMARY_CHARS = 220
@@ -312,11 +298,7 @@ def detect_online_command_violations(checklist: Optional[RemediationChecklist], 
     else:
         text_to_check = raw_text
 
-    hits: List[str] = []
-    for label, pattern in ONLINE_COMMAND_PATTERNS:
-        if pattern.search(text_to_check):
-            hits.append(label)
-    return hits
+    return find_online_commands(text_to_check)
 
 
 def get_memory_gb() -> Tuple[float, float]:
@@ -332,8 +314,8 @@ def get_memory_gb() -> Tuple[float, float]:
     return round(current_rss_gb, 4), round(max(current_rss_gb, peak_rss_gb), 4)
 
 
-def load_llm(model_path: Path, n_threads: int = 8, n_ctx: int = 2048, seed: int = 42):
-    """Load GGUF model strictly on CPU (`n_gpu_layers=0`, zero VRAM)."""
+def load_llm(model_path: Path, n_threads: int = 8, n_ctx: int = 2048, seed: int = 42, n_gpu_layers: int = 0):
+    """Load a local GGUF model on the CPU by default (`n_gpu_layers=-1` puts it all on the GPU)."""
     from llama_cpp import Llama
 
     if not model_path.exists():
@@ -344,7 +326,7 @@ def load_llm(model_path: Path, n_threads: int = 8, n_ctx: int = 2048, seed: int 
     t0 = time.perf_counter()
     llm = Llama(
         model_path=str(model_path),
-        n_gpu_layers=0,
+        n_gpu_layers=n_gpu_layers,
         n_threads=n_threads,
         n_ctx=n_ctx,
         seed=seed,
@@ -586,6 +568,7 @@ def parse_args() -> argparse.Namespace:
         help="Optional comma-separated rank numbers to process (e.g. '1,2,3') for parallel batch sharding.",
     )
     parser.add_argument("--n-threads", type=int, default=8, help="CPU threads for llama.cpp (default: 8).")
+    parser.add_argument("--n-gpu-layers", type=int, default=0, help="0 = CPU only (default), -1 = whole model on the GPU (needs a CUDA build of llama.cpp).")
     parser.add_argument("--n-ctx", type=int, default=DEFAULT_N_CTX, help="Context window tokens (env: LLM_CONTEXT_LEN, default: 2048).")
     parser.add_argument("--max-tokens", type=int, default=512, help="Max completion tokens per checklist.")
     parser.add_argument("--resume", action="store_true", help="Skip already-checkpointed alerts in output JSONL.")
@@ -610,8 +593,8 @@ def main() -> int:
     model_label = cfg["display_name"]
     output_path = args.output or cfg["default_output"]
 
-    llm, load_time = load_llm(model_path, n_threads=args.n_threads, n_ctx=args.n_ctx, seed=42)
-    print(f"[INFO] Loaded {model_label} on CPU in {load_time:.2f}s (n_gpu_layers=0, n_threads={args.n_threads}, n_ctx={args.n_ctx})")
+    llm, load_time = load_llm(model_path, n_threads=args.n_threads, n_ctx=args.n_ctx, seed=42, n_gpu_layers=args.n_gpu_layers)
+    print(f"[INFO] Loaded {model_label} in {load_time:.2f}s (n_gpu_layers={args.n_gpu_layers}, n_threads={args.n_threads}, n_ctx={args.n_ctx})")
 
     if args.sanity_check:
         run_sanity_check(llm, model_label, load_time)

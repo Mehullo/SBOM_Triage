@@ -2,7 +2,7 @@
 
 Downloads 6 modern small open-weight GGUF (Q4_K_M) models into `.cache/models/`
 and runs each through `src/03_graphrag_slm.py` on the exact same Top-15 risks
-and `SYSTEM_PROMPT`, in batches of 4 parallel workers (`n_threads=4` per model,
+and `resolve_fix_routing` prompts, in batches of 4 parallel workers (`n_threads=4` per model,
 `n_gpu_layers=0`, `n_ctx=2048`, `temperature=0.0`, `seed=42`, 0 GPU VRAM).
 
 Produces:

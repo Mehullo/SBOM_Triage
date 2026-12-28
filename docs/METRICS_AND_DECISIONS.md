@@ -1,5 +1,11 @@
 # Key Metrics & Design Decisions
 
+> **Update, 28 December 2026: the `v3` run replaces every `v1` and `v2_final` model score below.** The older numbers stay as history. Use `outputs/v3/`, `outputs/orr_summary.json` and the README for current results. These older claims were wrong or are out of date:
+> - The false `11.0.0` fix came from **my code**, not from the `grype` scanner. It is fixed.
+> - The `7` "online commands" from `gpt-oss-120b` were all installs of files copied by USB. My check was too strict. In `v3` it has `3` flags, for `apk add` steps that left out the offline option.
+> - My GPU scripts gave larger models the wrong prompt on "no fix" alerts, so a small model did **not** beat the `27B`. In `v3` the `27B` passes `15/15` and the `3B` passes `10/15`.
+> - I removed two charts, `downgrade.png` and `sweet_spot_9b.png`, because they showed those older results.
+
 A summary of my verified results and design choices in **EdgeSBOM-Triage v1.0**.
 
 * **Equipment Used:** I ran offline processor (CPU) baselines on a remote server with dual Intel Xeon Platinum 8570 chips (zero graphics memory used) and ran larger comparison models on a shared NVIDIA B200 graphics card slice (using roughly `33.8 GB` of graphics memory, then stopped cleanly). I also ran edge speed checks on a consumer laptop with a Ryzen 7 7840HS processor, `15.29 GB` of memory, and an RTX 4050 graphics card (`6 GB` video memory).
@@ -173,3 +179,32 @@ Tested on `Qwen3.8-27B-FP8` (`server_max_model_len=8192`) by varying `MAX_CONTEX
    - **Potential fix:** Anchor $\gamma = 0.85$ (PageRank damping standard), $\alpha = 0.15$ (gentle hub boost), and $\lambda = 0.70$ (DG-VCP paper), then validate across a `20`-point sensitivity grid.
    - **Methodology:** Implemented in `src/02_graph_risk.py` and `src/sensitivity_sweep.py` (`outputs/sensitivity_sweep.json`).
    - **Results:** Spearman correlation vs. baseline stayed **`0.9553–0.9997`** across all `20` grid settings, with `0` low-criticality alerts in `19/20` runs.
+
+---
+
+## 4. Key Notes for Review
+
+### 1. Web Chat Model Declined Without Local Facts *(Logged: 2026-12-28)*
+- **What we saw:** `GPT-6 Luna`, given only CVE ID and package name, declined and completed `0/15` checklists (one run, strict prompt, no sign of web search).
+- **Why it matters:** It shows that local Software Bill of Materials (SBOM) facts are needed before any model can write a factory repair checklist.
+- **Decision / next step:** Report this beside a second run that allows `UNKNOWN`, and do not treat one run as proof about all online models.
+
+### 2. Offline Models Against `GPT-6 Luna` *(Logged: 2026-12-28)*
+- **What we saw:** On all 4 checks, `GPT-6 Luna` with web search and no graph passed `0/15`, against `10/15` for my 3B and `11/15` for my 9B; with my graph and web search it passed `8/8` on the fix alerts, the same as both of mine.
+- **Why it matters:** The graph, not the size of the model, decides whether the local facts are right.
+- **Decision / next step:** The `11.0.0` bug is now fixed and the offline models were re-run (see entry 5).
+
+### 3. I Use Only `Qwen3.8-27B` as the Judge *(Logged: 2026-12-28)*
+- **What we saw:** `gpt-oss-120b` gave biased answers in the frontier comparison: its verdict changed in `40/100` comparisons when I swapped the order of the two checklists, against `24/140` for `Qwen3.8-27B`.
+- **Why it matters:** A judge that is swayed by which answer it reads first cannot rank models fairly.
+- **Decision / next step:** I report only the `Qwen3.8-27B` results, and I note that it comes from the same family as my 9B, although the 9B still lost on advice.
+
+### 4. The `11.0.0` Fix Works on the 9B *(Logged: 2026-12-28)*
+- **What we saw:** After the code fix, `Qwen3.5-9B` gave `22.23.4` for `node`, stopped giving `11.0.0` for `brotli-libs`, and rose from `14/15` to `15/15` on exact facts, but passed all 4 checks on `10/15` against `11/15` before.
+- **Why it matters:** The local facts are now right, and the remaining failures are all in the wording of "no fix" alerts.
+- **Decision / next step:** Keep the published scores marked as provisional until I re-run every model with the fix and the right prompts.
+
+### 5. Final `v3` Scores *(Logged: 2026-12-28)*
+- **What we saw:** All 4 checks passed on `15/15` for `Qwen3.8-27B`, `10/15` for `Llama-3.2-3B`, `9/15` for `Qwen3.5-9B` and `gpt-oss-120b`, and `8/15` for `Gemma-4-E4B` (`outputs/orr_summary.json`).
+- **Why it matters:** This is the first run where every model had the corrected fixes, the right prompt for each alert and the same scoring rules.
+- **Decision / next step:** Quote only these scores in the report, with the note that `15` alerts are too few to separate close results.

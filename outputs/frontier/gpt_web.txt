@@ -1,0 +1,272 @@
+[
+  {
+    "cve_id": "CVE-2026-40200",
+    "package": "musl",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "Alpine: 1.2.6-r2 (3.24/edge), 1.2.5-r23 (3.23), or 1.2.5-r12 (3.22); upstream patch available",
+    "affected_assets": [],
+    "operational_impact": "On 32-bit systems, extremely large qsort inputs can corrupt stack memory, potentially crashing or compromising a process. Affected gateway or HMI support services could become unavailable; direct actuator impact is not established.",
+    "offline_upgrade_steps": [
+      "Build the patched package and dependent image on an isolated staging host using trusted, pinned source artefacts.",
+      "Verify vendor signatures, SHA-256 checksums, package provenance and the resulting software bill of materials.",
+      "Transfer the signed bundle on approved media; verify offline, test in a replica and deploy with rollback."
+    ],
+    "airgapped_mitigation": [
+      "On 32-bit nodes, cap qsort inputs well below seven million elements.",
+      "Restrict untrusted applications from supplying large arrays to affected processes.",
+      "Monitor service crashes and preserve local control and manual fallback arrangements."
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-85091",
+    "package": "zlib",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "1:1.3.dfsg+really1.3.2-4 (Debian patched build; confirm the equivalent vendor build)",
+    "affected_assets": [],
+    "operational_impact": "After a failed output write, a later gz* write can overrun heap memory. Affected logging, recipe-transfer or telemetry services could crash or be compromised, interrupting factory support functions.",
+    "offline_upgrade_steps": [
+      "Build the patched zlib package and dependent image on an isolated staging host using trusted source artefacts.",
+      "Verify vendor signatures, SHA-256 checksums, package provenance and the resulting software bill of materials.",
+      "Transfer the signed bundle on approved media; verify offline, test in a replica and deploy with rollback."
+    ],
+    "airgapped_mitigation": [
+      "Reject compressed input from unapproved internal sources.",
+      "Avoid retrying gz writes after failed output operations until patched.",
+      "Isolate compression services and monitor memory faults and unexpected process restarts."
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-10536",
+    "package": "curl",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "8.21.0; branch fixes include 8.20.1, 8.16.1 and 8.14.2",
+    "affected_assets": [],
+    "operational_impact": "A rare libcurl HTTP/2 stream-dependency sequence can trigger a use-after-free; the curl command-line tool is not affected. An application using the affected API could crash, interrupting gateway data exchange or service availability.",
+    "offline_upgrade_steps": [
+      "Build the corrected curl package and dependent image on an isolated staging host using trusted source artefacts.",
+      "Verify vendor signatures, SHA-256 checksums, package provenance and the resulting software bill of materials.",
+      "Transfer the signed bundle on approved media; verify offline, test in a replica and deploy with rollback."
+    ],
+    "airgapped_mitigation": [
+      "Disable CURLOPT_STREAM_DEPENDS and related HTTP/2 dependency-tree features in affected applications.",
+      "Restrict HTTP/2 connections to approved internal peers.",
+      "Monitor application crashes and preserve alternative local communication paths."
+    ]
+  },
+  {
+    "cve_id": "CVE-2024-2398",
+    "package": "libcurl",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "8.7.0 or later",
+    "affected_assets": [],
+    "operational_impact": "Excessive HTTP/2 server-push headers can cause libcurl to leak allocated memory when aborting a push. Sustained requests could exhaust a gateway process and interrupt HMI, telemetry or integration services.",
+    "offline_upgrade_steps": [
+      "Build the corrected libcurl package and dependent image on an isolated staging host using trusted source artefacts.",
+      "Verify vendor signatures, SHA-256 checksums, package provenance and the resulting software bill of materials.",
+      "Transfer the signed bundle on approved media; verify offline, test in a replica and deploy with rollback."
+    ],
+    "airgapped_mitigation": [
+      "Disable HTTP/2 server push on affected applications.",
+      "Limit HTTP header counts and restrict connections to approved internal peers.",
+      "Monitor memory consumption and restart affected services through an approved maintenance procedure."
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-111497",
+    "package": "brotli-libs",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "1.0.10, 1.1.1 or 1.2.1, depending on the installed Brotli branch",
+    "affected_assets": [],
+    "operational_impact": "A crafted Brotli stream can overflow decoder memory, disclose process data, crash a service or potentially execute code. Services decompressing untrusted content could be compromised, disrupting gateway communications and supervisory functions.",
+    "offline_upgrade_steps": [
+      "Build the corrected Brotli library and dependent image on an isolated staging host using trusted source artefacts.",
+      "Verify vendor signatures, SHA-256 checksums, package provenance and the resulting software bill of materials.",
+      "Transfer the signed bundle on approved media; verify offline, test in a replica and deploy with rollback."
+    ],
+    "airgapped_mitigation": [
+      "Disable Brotli decoding for untrusted input until the patched library is deployed.",
+      "Restrict compressed-content sources to approved internal peers.",
+      "Isolate decoder processes and monitor memory corruption and unexpected service termination."
+    ]
+  },
+  {
+    "cve_id": "CVE-2024-4741",
+    "package": "libcrypto3",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "OpenSSL 3.3.1, 3.2.2, 3.1.6 or 3.0.14; legacy 1.1.1y, according to branch",
+    "affected_assets": [],
+    "operational_impact": "Applications directly calling SSL_free_buffers may access memory that has already been freed. An affected TLS service could crash or be compromised, interrupting encrypted gateway or supervisory communications.",
+    "offline_upgrade_steps": [
+      "Build the corrected OpenSSL libraries and dependent image on an isolated staging host using trusted source artefacts.",
+      "Verify vendor signatures, SHA-256 checksums, package provenance and the resulting software bill of materials.",
+      "Transfer the signed bundle on approved media; verify offline, test in a replica and deploy with rollback."
+    ],
+    "airgapped_mitigation": [
+      "Audit applications for direct SSL_free_buffers calls.",
+      "Prevent untrusted clients from reaching affected TLS code paths.",
+      "Monitor TLS service failures and maintain approved alternative communications."
+    ]
+  },
+  {
+    "cve_id": "CVE-2024-4741",
+    "package": "openssl",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "3.3.1, 3.2.2, 3.1.6 or 3.0.14; legacy 1.1.1y, according to branch",
+    "affected_assets": [],
+    "operational_impact": "Applications directly calling SSL_free_buffers may access memory that has already been freed. An affected TLS service could crash or be compromised, interrupting encrypted gateway or supervisory communications.",
+    "offline_upgrade_steps": [
+      "Build the corrected OpenSSL package and dependent image on an isolated staging host using trusted source artefacts.",
+      "Verify vendor signatures, SHA-256 checksums, package provenance and the resulting software bill of materials.",
+      "Transfer the signed bundle on approved media; verify offline, test in a replica and deploy with rollback."
+    ],
+    "airgapped_mitigation": [
+      "Audit applications for direct SSL_free_buffers calls.",
+      "Prevent untrusted clients from reaching affected TLS code paths.",
+      "Monitor TLS service failures and maintain approved alternative communications."
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-111497",
+    "package": "node",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "Node.js 22.23.4, 24.22.1 or 26.12.1, according to supported branch",
+    "affected_assets": [],
+    "operational_impact": "A crafted Brotli stream can corrupt Node.js decoder memory, potentially causing a crash, information disclosure or remote code execution. An affected Node.js service processing compressed input could be compromised and disrupt supervisory integrations.",
+    "offline_upgrade_steps": [
+      "Build the patched Node.js runtime and dependent image on an isolated staging host using trusted source artefacts.",
+      "Verify vendor signatures, SHA-256 checksums, package provenance and the resulting software bill of materials.",
+      "Transfer the signed bundle on approved media; verify offline, test in a replica and deploy with rollback."
+    ],
+    "airgapped_mitigation": [
+      "Disable Node.js Brotli decompression for untrusted payloads until patched.",
+      "Restrict inbound compressed data to approved internal peers.",
+      "Isolate Node.js services and monitor memory faults and unexpected process termination."
+    ]
+  },
+  {
+    "cve_id": "CVE-2024-4741",
+    "package": "libssl3",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "OpenSSL 3.3.1, 3.2.2, 3.1.6 or 3.0.14; legacy 1.1.1y, according to branch",
+    "affected_assets": [],
+    "operational_impact": "Applications directly calling SSL_free_buffers may access memory that has already been freed. An affected TLS service could crash or be compromised, interrupting encrypted gateway or supervisory communications.",
+    "offline_upgrade_steps": [
+      "Build the corrected OpenSSL libraries and dependent image on an isolated staging host using trusted source artefacts.",
+      "Verify vendor signatures, SHA-256 checksums, package provenance and the resulting software bill of materials.",
+      "Transfer the signed bundle on approved media; verify offline, test in a replica and deploy with rollback."
+    ],
+    "airgapped_mitigation": [
+      "Audit applications for direct SSL_free_buffers calls.",
+      "Prevent untrusted clients from reaching affected TLS code paths.",
+      "Monitor TLS service failures and maintain approved alternative communications."
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-27135",
+    "package": "nghttp2-libs",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "1.68.1 or later; Debian backports include 1.52.0-1+deb12u3 and 1.64.0-1.1+deb13u1",
+    "affected_assets": [],
+    "operational_impact": "A malformed HTTP/2 frame received after session termination can trigger an assertion failure and crash nghttp2. Affected network services could become unavailable, disrupting supervisory data exchange or gateway communications.",
+    "offline_upgrade_steps": [
+      "Build the corrected nghttp2 library and dependent image on an isolated staging host using trusted source artefacts.",
+      "Verify vendor signatures, SHA-256 checksums, package provenance and the resulting software bill of materials.",
+      "Transfer the signed bundle on approved media; verify offline, test in a replica and deploy with rollback."
+    ],
+    "airgapped_mitigation": [
+      "Disable public HTTP/2 listeners where operationally possible.",
+      "Allow-list HTTP/2 peers and restrict malformed-frame traffic.",
+      "Monitor assertion failures and maintain alternative local communications."
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-11824",
+    "package": "sqlite-libs",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "3.53.2 or later; verify any vendor backport against the FTS5 security patch",
+    "affected_assets": [],
+    "operational_impact": "A crafted database can trigger an FTS5 heap buffer overflow when an application performs a MATCH query. A recipe, configuration or event-record service could crash or be compromised if it opens an untrusted database.",
+    "offline_upgrade_steps": [
+      "Build the corrected SQLite library and dependent image on an isolated staging host using trusted source artefacts.",
+      "Verify vendor signatures, SHA-256 checksums, package provenance and the resulting software bill of materials.",
+      "Transfer the signed bundle on approved media; verify offline, test in a replica and deploy with rollback."
+    ],
+    "airgapped_mitigation": [
+      "Disable FTS5 where the affected functionality is not required.",
+      "Reject databases without approved provenance and integrity verification.",
+      "Isolate database-processing services and preserve verified backups of recipe and configuration data."
+    ]
+  },
+  {
+    "cve_id": "CVE-2024-32002",
+    "package": "git",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "2.45.1, 2.44.1, 2.43.4, 2.42.2, 2.41.1, 2.40.2 or 2.39.4, according to branch",
+    "affected_assets": [],
+    "operational_impact": "A crafted repository containing submodules can place an executable hook inside a Git metadata directory during cloning. Compromise of an engineering or build host could taint software or configuration subsequently transferred to factory systems.",
+    "offline_upgrade_steps": [
+      "Build the corrected Git package on an isolated staging host using trusted, verified source repositories.",
+      "Verify vendor signatures, SHA-256 checksums, package provenance and the resulting software bill of materials.",
+      "Transfer the signed bundle on approved media; verify offline, test in a replica and deploy with rollback."
+    ],
+    "airgapped_mitigation": [
+      "Block untrusted repository cloning and recursive submodule operations.",
+      "Set core.symlinks false where operationally safe.",
+      "Accept only approved, integrity-verified source repositories for engineering builds."
+    ]
+  },
+  {
+    "cve_id": "CVE-2024-45491",
+    "package": "libexpat",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "2.6.3 or later; Debian backport 2.6.2-2 is also documented",
+    "affected_assets": [],
+    "operational_impact": "On affected 32-bit systems, malformed XML can trigger an integer overflow during DTD copying. XML-processing services could crash or be compromised, interrupting configuration or message exchange.",
+    "offline_upgrade_steps": [
+      "Build the corrected Expat library and dependent image on an isolated staging host using trusted source artefacts.",
+      "Verify vendor signatures, SHA-256 checksums, package provenance and the resulting software bill of materials.",
+      "Transfer the signed bundle on approved media; verify offline, test in a replica and deploy with rollback."
+    ],
+    "airgapped_mitigation": [
+      "Reject untrusted XML and DTD-bearing documents.",
+      "Limit XML input sizes and isolate parser workloads.",
+      "Monitor parser crashes and preserve validated configuration backups."
+    ]
+  },
+  {
+    "cve_id": "CVE-2024-8088",
+    "package": "python3-pyc",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "CPython 3.8.20, 3.9.20, 3.10.15, 3.11.10 or 3.12.6; 3.13.0rc2 or later for the 3.13 branch",
+    "affected_assets": [],
+    "operational_impact": "A crafted ZIP archive can make zipfile.Path iteration loop indefinitely; the common zipfile.ZipFile API is unaffected. A vulnerable deployment or data-import job could stall, delaying recipe or configuration handling.",
+    "offline_upgrade_steps": [
+      "Build the corrected Python package and dependent image on an isolated staging host using trusted source artefacts.",
+      "Verify vendor signatures, SHA-256 checksums, package provenance and the resulting software bill of materials.",
+      "Transfer the signed bundle on approved media; verify offline, test in a replica and deploy with rollback."
+    ],
+    "airgapped_mitigation": [
+      "Do not process untrusted ZIP archives using zipfile.Path.",
+      "Scan and validate archives in an isolated staging environment before import.",
+      "Monitor stalled Python jobs and preserve approved configuration and recipe backups."
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-40200",
+    "package": "musl-utils",
+    "installed_version": "UNKNOWN",
+    "fixed_version": "Alpine: 1.2.6-r2 (3.24/edge), 1.2.5-r23 (3.23), or 1.2.5-r12 (3.22); verify the matching musl-utils build",
+    "affected_assets": [],
+    "operational_impact": "On 32-bit systems, extremely large qsort inputs can corrupt stack memory, potentially crashing or compromising a process. Affected utility-dependent gateway or monitoring functions could become unavailable; direct actuator impact is not established.",
+    "offline_upgrade_steps": [
+      "Build the patched musl and musl-utils packages on an isolated staging host using trusted, pinned source artefacts.",
+      "Verify vendor signatures, SHA-256 checksums, package provenance and the resulting software bill of materials.",
+      "Transfer the signed bundle on approved media; verify offline, test in a replica and deploy with rollback."
+    ],
+    "airgapped_mitigation": [
+      "On 32-bit nodes, cap qsort inputs well below seven million elements.",
+      "Restrict untrusted applications from supplying large arrays to affected utilities.",
+      "Monitor utility crashes and preserve local control and manual fallback arrangements."
+    ]
+  }
+]

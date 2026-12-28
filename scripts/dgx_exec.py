@@ -31,7 +31,7 @@ def get_dgx_config() -> tuple[str, str, str]:
     load_dotenv(REPO_ROOT / ".env")
     base_url = os.getenv("DGX_JUPYTER_URL", "").rstrip("/")
     token = os.getenv("DGX_JUPYTER_TOKEN", "")
-    remote_root = os.getenv("DGX_REMOTE_ROOT", "rehan1/Mehul/EdgeSBOM-Triage").strip("/")
+    remote_root = os.getenv("DGX_REMOTE_ROOT", "Mehul/EdgeSBOM-Triage").strip("/")
     if not base_url or not token:
         raise RuntimeError("Missing DGX_JUPYTER_URL or DGX_JUPYTER_TOKEN in .env.")
     if "Mehul/EdgeSBOM-Triage" not in remote_root:

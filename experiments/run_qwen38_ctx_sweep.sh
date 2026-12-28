@@ -119,7 +119,7 @@ for label, k_assets, max_toks in configs:
             res = rq.call_vllm(
                 "http://127.0.0.1:8003/v1",
                 "Qwen/Qwen3.8-27B-FP8",
-                m03.SYSTEM_PROMPT,
+                m03.resolve_fix_routing(gt)[1],
                 ctx,
                 schema,
                 max_tokens=max_toks,

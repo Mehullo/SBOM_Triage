@@ -41,3 +41,8 @@ Things to do.txt
 Reference Research/
 PROGRESS.md
 RESEARCH_FINDINGS_SUMMARY.md
+.claude/
+outputs/_shards/
+outputs/smoke_*
+outputs/charts/report/downgrade.png
+outputs/charts/report/sweet_spot_9b.png

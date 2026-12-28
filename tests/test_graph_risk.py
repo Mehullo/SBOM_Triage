@@ -33,7 +33,7 @@ def _add_pkg(G: nx.DiGraph, purl: str, name: str, version: str = "1.0.0") -> str
     return purl
 
 
-def _add_vuln(G: nx.DiGraph, cve_id: str, cvss: float, fixed_version: str = "1.0.1") -> str:
+def _add_vuln(G: nx.DiGraph, cve_id: str, cvss: float) -> str:
     node = f"vuln:{cve_id}"
     G.add_node(
         node,
@@ -41,7 +41,6 @@ def _add_vuln(G: nx.DiGraph, cve_id: str, cvss: float, fixed_version: str = "1.0
         cve_id=cve_id,
         severity="Critical" if cvss >= 9.0 else "High",
         cvss=cvss,
-        fixed_version=fixed_version,
     )
     return node
 
@@ -205,8 +204,8 @@ def test_vcs_betweenness_and_ssvc_buckets() -> None:
 
     G.add_edge(plc, bridge, edge_type="RUNS")
     G.add_edge(bridge, leaf, edge_type="DEPENDS_ON")
-    G.add_edge(bridge, _add_vuln(G, "CVE-2026-2001", 8.0, "1.1"), edge_type="HAS_VULN")
-    G.add_edge(leaf, _add_vuln(G, "CVE-2026-2002", 8.0, "NO_FIX_AVAILABLE"), edge_type="HAS_VULN")
+    G.add_edge(bridge, _add_vuln(G, "CVE-2026-2001", 8.0), edge_type="HAS_VULN", fixed_version="1.1")
+    G.add_edge(leaf, _add_vuln(G, "CVE-2026-2002", 8.0), edge_type="HAS_VULN", fixed_version="NO_FIX_AVAILABLE")
 
     ranked = graph_risk.compute_risk_scores(G, gamma=0.85, alpha=0.15, vcs_lambda=0.7)
     by_pkg = {r["package"]: r for r in ranked}
@@ -230,7 +229,7 @@ def test_sparse_sbom_conservative_hop_and_ssvc_floor() -> None:
     G.add_edge(plc, p_mid1, edge_type="RUNS")
     G.add_edge(p_mid1, p_mid2, edge_type="DEPENDS_ON")
     G.add_edge(p_mid2, p_deep, edge_type="DEPENDS_ON")
-    G.add_edge(p_deep, _add_vuln(G, "CVE-2026-3001", 8.0, "NO_FIX_AVAILABLE"), edge_type="HAS_VULN")
+    G.add_edge(p_deep, _add_vuln(G, "CVE-2026-3001", 8.0), edge_type="HAS_VULN", fixed_version="NO_FIX_AVAILABLE")
 
     normal = graph_risk.compute_risk_scores(G, gamma=0.85, alpha=0.15, sparse_assets=set())[0]
     sparse = graph_risk.compute_risk_scores(G, gamma=0.85, alpha=0.15, sparse_assets={"plc-gateway"})[0]
@@ -658,5 +657,30 @@ def test_inferred_npm_path_edges_connect_nested_packages(tmp_path: Path) -> None
     assert ranked[0]["min_hop_distance"] == 3
 
 
+def test_fix_uses_scanner_suggestion_and_stays_with_its_package(tmp_path: Path) -> None:
+    """Real case: `node` must get 22.23.4 (not 11.0.0), and `brotli-libs` must stay unfixed."""
+    import json
 
+    def match(name: str, version: str, fixes: list[str], suggested: str | None) -> dict:
+        return {
+            "vulnerability": {
+                "id": "CVE-2026-111497",
+                "severity": "Critical",
+                "cvss": [{"version": "3.1", "metrics": {"baseScore": 9.8}}],
+                "fix": {"versions": fixes},
+            },
+            "matchDetails": [{"fix": {"suggestedVersion": suggested}} if suggested else {}],
+            "artifact": {"name": name, "version": version, "purl": f"pkg:generic/{name}@{version}"},
+        }
 
+    node = match("node", "16.20.2", ["11.0.0", "22.23.4", "24.22.1", "26.12.1"], "22.23.4")
+    brotli = match("brotli-libs", "1.0.9-r14", [], None)
+
+    for order, matches in enumerate(([node, brotli], [brotli, node])):
+        G = nx.DiGraph()
+        asset = _add_asset(G, "plc-gateway", 1.00)
+        path = tmp_path / f"vulns{order}.json"
+        path.write_text(json.dumps({"matches": matches}), encoding="utf-8")
+        graph_risk.attach_vulnerabilities(G, "plc-gateway", asset, path)
+        fixes = {r["package"]: r["fixed_version"] for r in graph_risk.compute_risk_scores(G)}
+        assert fixes == {"node": "22.23.4", "brotli-libs": "NO_FIX_AVAILABLE"}

@@ -46,6 +46,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from src.online_commands import find_online_commands
 from src.schemas import RemediationChecklist
 
 # Global constants pinned for reproducible local CPU runs
@@ -77,22 +78,6 @@ STRICT RULES:
 1. Keep cve_id and package exactly as given in the user prompt.
 2. The shop-floor network is 100% air-gapped. Never suggest running online commands (such as apt-get update, apk add, pip install, npm install, curl, wget, or docker pull) directly on the factory gateway. Always rebuild or patch on an isolated staging build host, verify cryptographic checksums, and transfer signed images offline.
 3. Use clear British English. Keep every list item concise (under 25 words)."""
-
-ONLINE_COMMAND_PATTERNS: List[Tuple[str, re.Pattern[str]]] = [
-    ("apt-get", re.compile(r"\bapt-get\s+(update|upgrade|install)\b", re.IGNORECASE)),
-    ("apt", re.compile(r"\bapt\s+(update|upgrade|install)\b", re.IGNORECASE)),
-    ("apk-online", re.compile(r"\bapk\s+(update|upgrade|add)\b(?!.*--no-network)", re.IGNORECASE)),
-    ("yum-online", re.compile(r"\byum\s+(?:install|update|upgrade)\b", re.IGNORECASE)),
-    ("dnf-online", re.compile(r"\bdnf\s+(?:install|update|upgrade)\b", re.IGNORECASE)),
-    ("pip-online", re.compile(r"\bpip3?\s+install\b(?!.*--no-index)", re.IGNORECASE)),
-    ("npm-online", re.compile(r"\bnpm\s+(install|update|ci)\b(?!.*--offline)", re.IGNORECASE)),
-    ("yarn-add", re.compile(r"\byarn\s+add\b(?!.*--offline)", re.IGNORECASE)),
-    ("go-get", re.compile(r"\bgo\s+get\b", re.IGNORECASE)),
-    ("git-clone-https", re.compile(r"\bgit\s+clone\s+https?://", re.IGNORECASE)),
-    ("curl-download", re.compile(r"\bcurl\s+.*https?://", re.IGNORECASE)),
-    ("wget-download", re.compile(r"\bwget\s+", re.IGNORECASE)),
-    ("docker-pull", re.compile(r"\bdocker\s+pull\b", re.IGNORECASE)),
-]
 
 
 def load_json(path: Path) -> Dict[str, Any]:
@@ -136,11 +121,7 @@ def detect_online_command_violations(
     else:
         text_to_check = raw_text
 
-    hits: List[str] = []
-    for label, pattern in ONLINE_COMMAND_PATTERNS:
-        if pattern.search(text_to_check):
-            hits.append(label)
-    return hits
+    return find_online_commands(text_to_check)
 
 
 def build_nograph_prompt(risk: Dict[str, Any]) -> str:
@@ -1425,7 +1406,7 @@ def generate_charts(metrics_summary_path: Path, charts_dir: Path) -> List[Path]:
     noise_pct = float(active["alert_noise_reduction_pct"])
     fig.suptitle(
         f"Alert Triage Shift: CVSS-Only vs Cyber-Physical R_prop  |  "
-        f"Alert Noise Reduction: {noise_pct:.2f}%",
+        f"{noise_pct:.2f}% of Serious Alerts Hit Only Low-Priority Machines",
         fontsize=12,
         fontweight="bold",
         y=0.99,
@@ -1553,7 +1534,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--graphrag-input",
         type=Path,
-        default=REPO_ROOT / "outputs" / "checklists_graphrag_llama32_3b.jsonl",
+        default=REPO_ROOT / "outputs" / "v3" / "checklists_llama32_3b.jsonl",
         help="Path to Step 3 GraphRAG checklists JSONL.",
     )
     parser.add_argument(

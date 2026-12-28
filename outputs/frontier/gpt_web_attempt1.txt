@@ -1,0 +1,13 @@
+{
+  "status": "INSUFFICIENT_INPUT",
+  "message": "The uploaded file contains 15 vulnerability alerts but does not include the installed package versions, patched versions, or factory asset inventory.",
+  "required_information": [
+    "Installed version of each package",
+    "Verified fixed version or confirmation that no fix is available",
+    "Affected factory edge asset_id values"
+  ],
+  "alerts_received": 15,
+  "air_gap_status": "100% air-gapped",
+  "remediation_policy": "Build and patch on an isolated staging host, verify cryptographic checksums, and transfer signed images offline.",
+  "note": "Returning 15 completed remediation checklists without this information would require inventing security and asset details."
+}

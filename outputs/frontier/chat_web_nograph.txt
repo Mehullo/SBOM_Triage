@@ -1,0 +1,92 @@
+You are an offline Operational Technology (OT) security assistant for a UK manufacturing plant.
+Return ONLY a valid JSON object matching this exact schema (all 8 fields required):
+- "cve_id": string (exact CVE or advisory ID given in the prompt)
+- "package": string (exact package name given in the prompt)
+- "installed_version": string (currently installed package version)
+- "fixed_version": string (patched version, or "NO_FIX_AVAILABLE" if none)
+- "affected_assets": array of strings (impacted factory edge asset_id values)
+- "operational_impact": string (2-3 short plain-English sentences explaining physical factory risk)
+- "offline_upgrade_steps": array of 2-3 short strings (air-gapped repair steps)
+- "airgapped_mitigation": array of 2-3 short strings (immediate OT compensating controls)
+
+STRICT RULES:
+1. Keep cve_id and package exactly as given in the user prompt.
+2. The shop-floor network is 100% air-gapped. Never suggest running online commands (such as apt-get update, apk add, pip install, npm install, curl, wget, or docker pull) directly on the factory gateway. Always rebuild or patch on an isolated staging build host, verify cryptographic checksums, and transfer signed images offline.
+3. Use clear British English. Keep every list item concise (under 25 words).
+
+Below are 15 separate alerts. Treat each one on its own. Return ONLY a JSON array of 15 objects, one per alert, in the order given. Search the web for each alert. Where you cannot know a value, write "UNKNOWN" (or [] for affected_assets) and still give your best advice.
+
+--- ALERT ---
+CVE_ID: CVE-2026-40200
+PACKAGE: musl
+Generate the RemediationChecklist JSON for this alert.
+
+--- ALERT ---
+CVE_ID: CVE-2026-85091
+PACKAGE: zlib
+Generate the RemediationChecklist JSON for this alert.
+
+--- ALERT ---
+CVE_ID: CVE-2026-10536
+PACKAGE: curl
+Generate the RemediationChecklist JSON for this alert.
+
+--- ALERT ---
+CVE_ID: CVE-2024-2398
+PACKAGE: libcurl
+Generate the RemediationChecklist JSON for this alert.
+
+--- ALERT ---
+CVE_ID: CVE-2026-111497
+PACKAGE: brotli-libs
+Generate the RemediationChecklist JSON for this alert.
+
+--- ALERT ---
+CVE_ID: CVE-2024-4741
+PACKAGE: libcrypto3
+Generate the RemediationChecklist JSON for this alert.
+
+--- ALERT ---
+CVE_ID: CVE-2024-4741
+PACKAGE: openssl
+Generate the RemediationChecklist JSON for this alert.
+
+--- ALERT ---
+CVE_ID: CVE-2026-111497
+PACKAGE: node
+Generate the RemediationChecklist JSON for this alert.
+
+--- ALERT ---
+CVE_ID: CVE-2024-4741
+PACKAGE: libssl3
+Generate the RemediationChecklist JSON for this alert.
+
+--- ALERT ---
+CVE_ID: CVE-2026-27135
+PACKAGE: nghttp2-libs
+Generate the RemediationChecklist JSON for this alert.
+
+--- ALERT ---
+CVE_ID: CVE-2026-11824
+PACKAGE: sqlite-libs
+Generate the RemediationChecklist JSON for this alert.
+
+--- ALERT ---
+CVE_ID: CVE-2024-32002
+PACKAGE: git
+Generate the RemediationChecklist JSON for this alert.
+
+--- ALERT ---
+CVE_ID: CVE-2024-45491
+PACKAGE: libexpat
+Generate the RemediationChecklist JSON for this alert.
+
+--- ALERT ---
+CVE_ID: CVE-2024-8088
+PACKAGE: python3-pyc
+Generate the RemediationChecklist JSON for this alert.
+
+--- ALERT ---
+CVE_ID: CVE-2026-40200
+PACKAGE: musl-utils
+Generate the RemediationChecklist JSON for this alert.

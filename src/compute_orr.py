@@ -14,9 +14,7 @@ Reports both:
   - Model-Only ORR (Gates 1-3 only, excluding the upstream downgrade gate)
   - Unique Mitigations (%) to show distinct vs. repeated advice
 
-Note: Duplicate context-sweep files (`checklists_qwen38_27b_graphrag_ctx*.jsonl`)
-and the alias copy (`checklists_graphrag.jsonl`) are skipped from the main
-table so each model setup is counted once.
+Note: The context-size sweep files are skipped so each model setup is counted once.
 
 Saves `outputs/orr_summary.json` and prints a Markdown summary table.
 """
@@ -73,21 +71,19 @@ def _normalise_json_array(items: List[Dict[str, Any]], top_risks: List[Dict[str,
     return records
 
 
+# Older `v1`/`v2_final` graph runs are left out: they used the false `11.0.0` fix.
 MODELS: List[tuple[str, str, str]] = [
-    ("Qwen3.8-27B-FP8 (GraphRAG, DGX)", "outputs/checklists_qwen38_27b_graphrag.jsonl", "jsonl"),
-    ("GPT-OSS-120B (GraphRAG v2, DGX)", "outputs/checklists_gptoss120b_graphrag_v2.jsonl", "jsonl"),
-    ("GPT-OSS-120B (GraphRAG v1 truncated, DGX)", "outputs/checklists_gptoss120b_graphrag.jsonl", "jsonl"),
-    ("Qwen3.5-9B (GraphRAG, CPU)", "outputs/checklists_qwen35_9b_graphrag.jsonl", "jsonl"),
-    ("GPT-6 Luna (GraphRAG, Web OFF)", "outputs/chatgpt_graphrag.json", "json"),
-    ("Llama-3.2-3B-Instruct (GraphRAG, CPU)", "outputs/checklists_graphrag_llama32_3b.jsonl", "jsonl"),
-    ("Gemma-4-E4B-it (GraphRAG, CPU)", "outputs/checklists_graphrag_gemma4.jsonl", "jsonl"),
-    ("Qwen3.5-4B (GraphRAG, CPU)", "outputs/checklists_graphrag_qwen35.jsonl", "jsonl"),
-    ("Qwen3-4B-Instruct-2507 (GraphRAG, CPU)", "outputs/checklists_graphrag_qwen3_4b.jsonl", "jsonl"),
-    ("SmolLM3-3B (GraphRAG, CPU)", "outputs/checklists_graphrag_smollm3_3b.jsonl", "jsonl"),
-    ("Phi-4-Mini-Instruct (GraphRAG, CPU)", "outputs/checklists_graphrag_phi4_mini.jsonl", "jsonl"),
-    ("Ministral-3-3B-Instruct (GraphRAG, CPU)", "outputs/checklists_graphrag_ministral3_3b.jsonl", "jsonl"),
-    ("Granite-4.0-Micro (GraphRAG, CPU)", "outputs/checklists_graphrag_granite4_micro.jsonl", "jsonl"),
-    ("Mistral-7B (GraphRAG)", "outputs/checklists_mistral7b_graphrag.jsonl", "jsonl"),
+    ("Llama-3.2-3B-Instruct (GraphRAG v3, GPU)", "outputs/v3/checklists_llama32_3b.jsonl", "jsonl"),
+    ("Qwen3.5-9B (GraphRAG v3, GPU)", "outputs/v3/checklists_qwen35_9b.jsonl", "jsonl"),
+    ("Qwen3.8-27B-FP8 (GraphRAG v3, GPU)", "outputs/v3/checklists_qwen38_27b.jsonl", "jsonl"),
+    ("Gemma-4-E4B-it (GraphRAG v3, GPU)", "outputs/v3/checklists_gemma4.jsonl", "jsonl"),
+    ("gpt-oss-120b (GraphRAG v3, GPU)", "outputs/v3/checklists_gptoss120b.jsonl", "jsonl"),
+    ("Qwen3.5-4B (GraphRAG v3, GPU)", "outputs/v3/checklists_qwen35_4b.jsonl", "jsonl"),
+    ("Qwen3-4B-Instruct-2507 (GraphRAG v3, GPU)", "outputs/v3/checklists_qwen3_4b.jsonl", "jsonl"),
+    ("SmolLM3-3B (GraphRAG v3, GPU)", "outputs/v3/checklists_smollm3_3b.jsonl", "jsonl"),
+    ("Phi-4-Mini-Instruct (GraphRAG v3, GPU)", "outputs/v3/checklists_phi4_mini.jsonl", "jsonl"),
+    ("Ministral-3-3B-Instruct (GraphRAG v3, GPU)", "outputs/v3/checklists_ministral3_3b.jsonl", "jsonl"),
+    ("Granite-4.0-Micro (GraphRAG v3, GPU)", "outputs/v3/checklists_granite4_micro.jsonl", "jsonl"),
     ("Qwen3.8-27B-FP8 (No-Graph, DGX)", "outputs/checklists_qwen38_27b_nograph.jsonl", "jsonl"),
     ("Llama-3.2-3B-Instruct (No-Graph, CPU)", "outputs/checklists_nograph.jsonl", "jsonl"),
     ("GPT-6 Luna (No-Graph, Web OFF)", "outputs/chatgpt_nograph.json", "json"),

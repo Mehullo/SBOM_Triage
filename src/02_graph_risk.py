@@ -120,7 +120,12 @@ def _extract_cvss_score(vuln: dict[str, Any]) -> float:
     return SEVERITY_CVSS_FALLBACK.get(vuln.get("severity", "Unknown"), 1.0)
 
 
-def _extract_fixed_version(vuln: dict[str, Any]) -> str:
+def _extract_fixed_version(vuln: dict[str, Any], match_details: list[dict[str, Any]] | None = None) -> str:
+    # Grype lists one fix per release branch; its suggested version suits the installed one.
+    for detail in match_details or []:
+        suggested = (detail.get("fix") or {}).get("suggestedVersion")
+        if suggested:
+            return str(suggested)
     versions = (vuln.get("fix") or {}).get("versions") or []
     return str(versions[0]) if versions else "NO_FIX_AVAILABLE"
 
@@ -271,7 +276,7 @@ def attach_vulnerabilities(
 
         vuln_node = f"vuln:{cve_id}"
         cvss_score = _extract_cvss_score(vuln)
-        fixed_ver = _extract_fixed_version(vuln)
+        fixed_ver = _extract_fixed_version(vuln, match.get("matchDetails"))
         severity = str(vuln.get("severity") or "Unknown")
         cve_summary = _extract_cve_summary(vuln)
 
@@ -282,22 +287,21 @@ def attach_vulnerabilities(
                 cve_id=cve_id,
                 severity=severity,
                 cvss=cvss_score,
-                fixed_version=fixed_ver,
                 cve_summary=cve_summary,
             )
         else:
-            # Keep highest CVSS and prefer a concrete fix version if seen
+            # Keep highest CVSS
             if cvss_score > G.nodes[vuln_node]["cvss"]:
                 G.nodes[vuln_node]["cvss"] = cvss_score
-            if (
-                G.nodes[vuln_node]["fixed_version"] == "NO_FIX_AVAILABLE"
-                and fixed_ver != "NO_FIX_AVAILABLE"
-            ):
-                G.nodes[vuln_node]["fixed_version"] = fixed_ver
             if not G.nodes[vuln_node].get("cve_summary") and cve_summary:
                 G.nodes[vuln_node]["cve_summary"] = cve_summary
 
-        G.add_edge(pkg_key, vuln_node, edge_type="HAS_VULN")
+        # The fix belongs to this package, not the CVE: two packages can share a CVE but not a fix.
+        if (
+            not G.has_edge(pkg_key, vuln_node)
+            or G.edges[pkg_key, vuln_node]["fixed_version"] == "NO_FIX_AVAILABLE"
+        ):
+            G.add_edge(pkg_key, vuln_node, edge_type="HAS_VULN", fixed_version=fixed_ver)
         unique_pairs.add((pkg_key, cve_id))
         if fixed_ver == "NO_FIX_AVAILABLE" and len(missing_fix_examples) < 5:
             missing_fix_examples.append(
@@ -790,7 +794,7 @@ def compute_risk_scores(
         vuln_nodes.sort(
             key=lambda vn: (
                 -float(G.nodes[vn].get("cvss", 0.0)),
-                G.nodes[vn].get("fixed_version", "NO_FIX_AVAILABLE") == "NO_FIX_AVAILABLE",
+                G.edges[node, vn].get("fixed_version", "NO_FIX_AVAILABLE") == "NO_FIX_AVAILABLE",
                 G.nodes[vn].get("cve_id", vn),
             )
         )
@@ -833,7 +837,7 @@ def compute_risk_scores(
         centrality_mult = 1.0 + alpha * math.log(1.0 + in_deg)
         r_prop = (cvss_max / 10.0) * reach_impact * centrality_mult
         vcs_info = vcs_map.get(node, {})
-        fixed_ver = str(top_vuln.get("fixed_version", "NO_FIX_AVAILABLE"))
+        fixed_ver = str(G.edges[node, vuln_nodes[0]].get("fixed_version", "NO_FIX_AVAILABLE"))
         in_sparse = bool(hit_sparse_assets)
         ssvc_bucket = assign_ssvc_bucket(cvss_max, max_c_phys, fixed_ver, in_sparse_asset=in_sparse)
         reach_conf = "LOW_SPARSE_SBOM" if in_sparse else "HIGH_DECLARED_GRAPH"

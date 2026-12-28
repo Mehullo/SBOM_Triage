@@ -37,7 +37,7 @@ def run_one(gt):
     payload = {
         "model": "openai/gpt-oss-120b",
         "messages": [
-            {"role": "system", "content": m03.SYSTEM_PROMPT},
+            {"role": "system", "content": m03.resolve_fix_routing(gt)[1]},
             {"role": "user", "content": ctx},
         ],
         "temperature": 0.0,

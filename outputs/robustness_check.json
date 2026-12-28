@@ -1,0 +1,429 @@
+{
+  "seed": 42,
+  "draws": 1000,
+  "ranking": {
+    "total_packages": 274,
+    "known_exploited": [
+      {
+        "package": "brotli-libs",
+        "machines": [
+          "plc-gateway",
+          "shopfloor-hmi",
+          "ts-historian"
+        ],
+        "cves": [
+          "CVE-2026-111497"
+        ],
+        "my_rank": 5,
+        "severity_rank": 5,
+        "vcs_rank": 5
+      },
+      {
+        "package": "node",
+        "machines": [
+          "plc-gateway"
+        ],
+        "cves": [
+          "CVE-2023-44487",
+          "CVE-2026-111497"
+        ],
+        "my_rank": 8,
+        "severity_rank": 20,
+        "vcs_rank": 3
+      },
+      {
+        "package": "git",
+        "machines": [
+          "plc-gateway"
+        ],
+        "cves": [
+          "CVE-2025-48384"
+        ],
+        "my_rank": 12,
+        "severity_rank": 37,
+        "vcs_rank": 8
+      },
+      {
+        "package": "openssh-client-default",
+        "machines": [
+          "plc-gateway"
+        ],
+        "cves": [
+          "CVE-2026-123158"
+        ],
+        "my_rank": 18,
+        "severity_rank": 76,
+        "vcs_rank": 22
+      },
+      {
+        "package": "openssh-client-common",
+        "machines": [
+          "plc-gateway"
+        ],
+        "cves": [
+          "CVE-2026-123158"
+        ],
+        "my_rank": 33,
+        "severity_rank": 75,
+        "vcs_rank": 36
+      },
+      {
+        "package": "openssh-keygen",
+        "machines": [
+          "plc-gateway"
+        ],
+        "cves": [
+          "CVE-2026-123158"
+        ],
+        "my_rank": 34,
+        "severity_rank": 77,
+        "vcs_rank": 20
+      },
+      {
+        "package": "grafana",
+        "machines": [
+          "shopfloor-hmi"
+        ],
+        "cves": [
+          "CVE-2025-4123"
+        ],
+        "my_rank": 183,
+        "severity_rank": 43,
+        "vcs_rank": 84
+      },
+      {
+        "package": "glibc",
+        "machines": [
+          "shopfloor-hmi"
+        ],
+        "cves": [
+          "CVE-2023-4911"
+        ],
+        "my_rank": 191,
+        "severity_rank": 8,
+        "vcs_rank": 81
+      }
+    ],
+    "top15_kept_without": {
+      "machine_weights": 7,
+      "distance": 13,
+      "package_links": 14
+    },
+    "top15_kept_if_weights_wrong": [
+      {
+        "weight_error_pct": 10,
+        "median": 14,
+        "p5": 13,
+        "p95": 15,
+        "min": 13
+      },
+      {
+        "weight_error_pct": 20,
+        "median": 14,
+        "p5": 12,
+        "p95": 15,
+        "min": 11
+      },
+      {
+        "weight_error_pct": 30,
+        "median": 14,
+        "p5": 11,
+        "p95": 15,
+        "min": 8
+      },
+      {
+        "weight_error_pct": 50,
+        "median": 13,
+        "p5": 7,
+        "p95": 15,
+        "min": 5
+      }
+    ]
+  },
+  "model_scores": {
+    "has_fix": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false
+    ],
+    "models": {
+      "qwen38_27b": {
+        "passed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "failed_checks": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "count": 15,
+        "ci95_pct": [
+          79.6,
+          100.0
+        ],
+        "p_vs_27b": 1.0
+      },
+      "llama32_3b": {
+        "passed": [
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "failed_checks": [
+          [
+            "exact_field_grounding",
+            "zero_prose_flags"
+          ],
+          [
+            "exact_field_grounding",
+            "zero_prose_flags"
+          ],
+          [
+            "zero_prose_flags"
+          ],
+          [],
+          [
+            "zero_prose_flags"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [
+            "zero_prose_flags"
+          ],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "count": 10,
+        "ci95_pct": [
+          41.7,
+          84.8
+        ],
+        "p_vs_27b": 0.0625
+      },
+      "qwen35_9b": {
+        "passed": [
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false
+        ],
+        "failed_checks": [
+          [
+            "zero_prose_flags"
+          ],
+          [
+            "zero_prose_flags"
+          ],
+          [],
+          [],
+          [
+            "zero_prose_flags"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [
+            "zero_prose_flags"
+          ],
+          [
+            "zero_prose_flags"
+          ],
+          [],
+          [],
+          [],
+          [
+            "zero_prose_flags"
+          ]
+        ],
+        "count": 9,
+        "ci95_pct": [
+          35.7,
+          80.2
+        ],
+        "p_vs_27b": 0.0312
+      },
+      "gptoss120b": {
+        "passed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "failed_checks": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "zero_online_commands"
+          ],
+          [],
+          [],
+          [
+            "zero_online_commands"
+          ],
+          [],
+          [],
+          [
+            "zero_prose_flags"
+          ],
+          [
+            "zero_prose_flags"
+          ],
+          [
+            "zero_prose_flags",
+            "zero_online_commands"
+          ],
+          [
+            "zero_prose_flags"
+          ]
+        ],
+        "count": 9,
+        "ci95_pct": [
+          35.7,
+          80.2
+        ],
+        "p_vs_27b": 0.0312
+      },
+      "gemma4": {
+        "passed": [
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false
+        ],
+        "failed_checks": [
+          [
+            "zero_prose_flags"
+          ],
+          [
+            "zero_prose_flags"
+          ],
+          [
+            "zero_prose_flags"
+          ],
+          [],
+          [
+            "zero_prose_flags"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [
+            "zero_prose_flags"
+          ],
+          [
+            "zero_prose_flags"
+          ],
+          [],
+          [],
+          [],
+          [
+            "zero_prose_flags"
+          ]
+        ],
+        "count": 8,
+        "ci95_pct": [
+          30.1,
+          75.2
+        ],
+        "p_vs_27b": 0.0156
+      }
+    },
+    "judge_agreement_ci95_pct": [
+      69.9,
+      97.2
+    ]
+  }
+}

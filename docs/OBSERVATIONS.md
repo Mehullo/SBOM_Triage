@@ -1,5 +1,11 @@
 # Observations & Key Decisions
 
+> **Update, 28 December 2026: the `v3` run replaces every `v1` and `v2_final` model score below.** The older numbers stay as history. Use `outputs/v3/`, `outputs/orr_summary.json` and the README for current results. These older claims were wrong or are out of date:
+> - The false `11.0.0` fix came from **my code**, not from the `grype` scanner. It is fixed.
+> - The `7` "online commands" from `gpt-oss-120b` were all installs of files copied by USB. My check was too strict. In `v3` it has `3` flags, for `apk add` steps that left out the offline option.
+> - My GPU scripts gave larger models the wrong prompt on "no fix" alerts, so a small model did **not** beat the `27B`. In `v3` the `27B` passes `15/15` and the `3B` passes `10/15`.
+> - I removed two charts, `downgrade.png` and `sweet_spot_9b.png`, because they showed those older results.
+
 My notes on the main findings and design choices in **EdgeSBOM-Triage v1.0**.
 
 ## Equipment Used
@@ -123,3 +129,43 @@ My notes on the main findings and design choices in **EdgeSBOM-Triage v1.0**.
 - **What we saw:** Even with live web search turned ON and no local graph, frontier cloud Large Language Models (LLMs) scored `0/15` (`0.0%`) on exact local Software Bill of Materials (SBOM) facts and Operator-Ready Rate (ORR) (`Gemini Helium-Medium`: `0.3714` faithfulness, `GPT-6 Luna`: `0.2286`, `Claude Sonnet 5.6 Med`: `0.2095`), compared with `11/15` (`73.3%`, `0.9619` faithfulness) for offline `Qwen3.5-9B`.
 - **Why it matters:** This proves that factory floor security cannot be solved by paying for bigger online models alone—the real industry gap is private local dependency context and automated offline safety checks.
 - **Decision / next step:** Reframed the entire repository around this growing industrial edge security problem and production-readiness improvements, moved Key Results above `[Personal Opinion]` sections, added higher/lower-is-better metric directions plus a brief small-font metric guide, and limited the main results table to `v2_final` outputs (keeping `v1` mentions only when explaining challenges faced and how they were fixed).
+
+### 14. Web Chat Model Declined Without Local Facts *(Logged: 2026-12-28)*
+- **What we saw:** Given only the Common Vulnerabilities and Exposures (CVE) ID and package name for my current Top-15, `GPT-6 Luna` returned `INSUFFICIENT_INPUT` and completed `0/15` checklists (one run, strict prompt, web search meant to be on but no sign it was used; `outputs/frontier/gpt_web_attempt1.txt`).
+- **Why it matters:** A strong online model could not fill in installed versions or affected factory machines without the local graph, which is the gap my project works on.
+- **Decision / next step:** Run it once more with `UNKNOWN` allowed, so I can compare the quality of its advice with my offline model and report both runs.
+
+### 15. My Fixes and Web-Search Fixes Are Each Better on Seven Alerts *(Logged: 2026-12-28)*
+- **What we saw:** An LLM-as-a-judge check (Claude Opus 5.6, not blind, checked against official package lists) rated my fix better on `7/15` alerts, `GPT-6 Luna` with web search better on `7/15`, and neither on `1/15` (`outputs/frontier/gpt_web_manual_check.md`).
+- **Why it matters:** My offline system names the exact package an engineer can install, but web search finds fixes in newer releases that my system reports as "no fix".
+- **Decision / next step:** Add an offline copy of the Alpine security list, so I gain most of this without going online.
+
+### 16. With My Graph, Frontier Models Give Better Advice *(Logged: 2026-12-28)*
+- **What we saw:** On `8` alerts, `GPT-6 Luna` and `Gemini Helium` with my graph and web search on got the same `8/8` pass on all 4 checks as my 3B and 9B, but the `Qwen3.8-27B` judge preferred their advice text (`GPT-6 Luna` `8–0` and `7–1`, `Gemini Helium` `7–0` and `7–0` with `1` unclear each).
+- **Why it matters:** The facts are the same, so the gap is in the advice.
+- **Decision / next step:** Improve the advice prompt for my small models, and do not call these runs a gold standard, because both copied the false `11.0.0` Brotli fix from my graph.
+
+### 17. Without My Graph, `GPT-6 Luna` Loses on the Full Checklist *(Logged: 2026-12-28)*
+- **What we saw:** With web search but no graph, `GPT-6 Luna` lost `0–11` to my 3B and `3–10` to my 9B on full checklists (the rest were unclear), although the same `Qwen3.8-27B` judge preferred its advice text alone (`13–2` and `8–3`).
+- **Why it matters:** General advice is not enough for a factory, because an engineer also needs the installed version and the affected machines, which only my graph supplies.
+- **Decision / next step:** Lead the report with this result, and show the advice-only scores beside it so the comparison stays fair.
+
+### 18. Safety Is the Biggest Gap for My Small Models *(Logged: 2026-12-28)*
+- **What we saw:** On advice text, the `Qwen3.8-27B` judge marked my 3B and 9B safe in `38–50%` of judgements, against `94–100%` for the frontier models with my graph.
+- **Why it matters:** Unsafe advice, such as rebooting a live gateway, could stop a production line.
+- **Decision / next step:** Work on safety first when I improve the prompt, then check the same alerts by hand.
+
+### 19. I Cannot Yet Say Whether Web Search Helps *(Logged: 2026-12-28)*
+- **What we saw:** The frontier models with my graph were much larger than mine and also had web search on, and neither cited a web source.
+- **Why it matters:** I cannot tell if their better advice comes from web search or from model size, and an air-gapped factory can only copy one of these.
+- **Decision / next step:** Run the same graph prompt in `GPT-6 Luna` with web search off; if it scores about the same, the gap comes from model size.
+
+### 20. The `27B` Passes Everything After the Fixes *(Logged: 2026-12-28)*
+- **What we saw:** In the `v3` run, `Qwen3.8-27B` passed all 4 checks on `15/15`, `Llama-3.2-3B` on `10/15`, `Qwen3.5-9B` and `gpt-oss-120b` on `9/15`, and `Gemma-4-E4B` on `8/15`.
+- **Why it matters:** My graph gives every model size the right facts, but clear "no fix" wording still needs a stronger model or a retry step.
+- **Decision / next step:** Use the `27B` where a factory has a server, keep the `3B` for laptops, and add an automatic retry for "no fix" alerts.
+
+### 21. The `v3` Judge Results Agree With Entries 16 to 18 *(Logged: 2026-12-28)*
+- **What we saw:** On full checklists, `GPT-6 Luna` without my graph lost `0–13` to the 3B and `1–9` to the 9B, but with my graph it won `5–0` and `7–0` on `7` alerts.
+- **Why it matters:** Local facts decide who wins, and once both sides have them, the larger online model writes better and safer advice.
+- **Decision / next step:** Report both halves of this result together, and test `GPT-6 Luna` with web search off to find the cause.

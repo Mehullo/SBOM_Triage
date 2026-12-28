@@ -1,0 +1,166 @@
+[
+  {
+    "cve_id": "CVE-2024-2398",
+    "package": "libcurl",
+    "installed_version": "8.5.0-r0",
+    "fixed_version": "8.7.1-r0",
+    "affected_assets": [
+      "plc-gateway",
+      "ts-historian",
+      "shopfloor-hmi"
+    ],
+    "operational_impact": "A vulnerability in the shared network transfer library could disrupt communications between the PLC gateway and dependent services. Loss of historian or HMI updates could reduce process visibility and delay operational decisions.",
+    "offline_upgrade_steps": [
+      "On an isolated staging build host, prepare the libcurl package at version 8.7.1-r0 and rebuild affected dependencies.",
+      "Verify package checksums and signatures, then create and sign the updated deployment image.",
+      "Transfer the signed image offline, install during an approved maintenance window, and verify gateway communications and dependent services."
+    ],
+    "airgapped_mitigation": [
+      "Restrict gateway and dependent-service communications to explicitly approved OT network paths.",
+      "Block unnecessary management access and inspect all removable media before importing files.",
+      "Monitor gateway connectivity, historian updates and HMI data freshness; maintain a tested safe-state and rollback procedure."
+    ]
+  },
+  {
+    "cve_id": "CVE-2026-111497",
+    "package": "brotli-libs",
+    "installed_version": "1.0.9-r14",
+    "fixed_version": "11.0.0",
+    "affected_assets": [
+      "plc-gateway",
+      "ts-historian",
+      "shopfloor-hmi"
+    ],
+    "operational_impact": "Malformed compressed data reaching the vulnerable decoder could cause dependent software to fail or become compromised. Disruption to the PLC gateway could affect control communications, while historian and HMI updates could become unavailable.",
+    "offline_upgrade_steps": [
+      "On an isolated staging build host, prepare brotli-libs version 11.0.0 and rebuild affected dependent packages.",
+      "Verify package checksums and signatures, then create and sign the updated deployment image.",
+      "Transfer the signed image offline, install during an approved maintenance window, and verify decoder operation and dependent services."
+    ],
+    "airgapped_mitigation": [
+      "Restrict compressed-data inputs to approved internal sources and trusted OT services.",
+      "Inspect and scan removable media and imported files before they reach affected systems.",
+      "Monitor gateway, historian and HMI service health; maintain a tested safe-state and rollback procedure."
+    ]
+  },
+  {
+    "cve_id": "CVE-2024-4741",
+    "package": "libcrypto3",
+    "installed_version": "3.1.4-r6",
+    "fixed_version": "3.1.6-r0",
+    "affected_assets": [
+      "plc-gateway"
+    ],
+    "operational_impact": "The vulnerable cryptographic library is a dependency of the gateway's SSH client. A security failure could undermine trusted management communications or disrupt maintenance access to the control gateway.",
+    "offline_upgrade_steps": [
+      "On an isolated staging build host, prepare libcrypto3 version 3.1.6-r0 and rebuild affected dependent packages.",
+      "Verify package checksums and signatures, then create and sign the updated deployment image.",
+      "Transfer the signed image offline, install during an approved maintenance window, and verify SSH operation and gateway services."
+    ],
+    "airgapped_mitigation": [
+      "Restrict SSH access to approved engineering workstations and authorised personnel.",
+      "Disable unnecessary remote management paths and monitor authentication and connection logs.",
+      "Maintain approved local console access and a tested rollback and safe-state procedure."
+    ]
+  },
+  {
+    "cve_id": "CVE-2024-4741",
+    "package": "openssl",
+    "installed_version": "3.1.4-r6",
+    "fixed_version": "3.1.6-r0",
+    "affected_assets": [
+      "plc-gateway"
+    ],
+    "operational_impact": "The vulnerable OpenSSL component could affect software relying on secure cryptographic operations on the PLC gateway. Failure of trusted communications could delay engineering access or disrupt dependent gateway functions.",
+    "offline_upgrade_steps": [
+      "On an isolated staging build host, prepare openssl version 3.1.6-r0 and rebuild affected dependent packages.",
+      "Verify package checksums and signatures, then create and sign the updated deployment image.",
+      "Transfer the signed image offline, install during an approved maintenance window, and verify cryptographic functions and gateway services."
+    ],
+    "airgapped_mitigation": [
+      "Restrict secure management connections to approved engineering workstations.",
+      "Disable unnecessary remote access and monitor authentication and cryptographic service logs.",
+      "Maintain local console access and a tested rollback and safe-state procedure."
+    ]
+  },
+  {
+    "cve_id": "CVE-2024-4741",
+    "package": "libssl3",
+    "installed_version": "3.1.4-r6",
+    "fixed_version": "3.1.6-r0",
+    "affected_assets": [
+      "plc-gateway"
+    ],
+    "operational_impact": "The vulnerable SSL library supports secure communications used by gateway software. Failure of these functions could disrupt trusted service connections and delay engineering or operational access.",
+    "offline_upgrade_steps": [
+      "On an isolated staging build host, prepare libssl3 version 3.1.6-r0 and rebuild affected dependent packages.",
+      "Verify package checksums and signatures, then create and sign the updated deployment image.",
+      "Transfer the signed image offline, install during an approved maintenance window, and verify secure connections and gateway services."
+    ],
+    "airgapped_mitigation": [
+      "Restrict secure service connections to explicitly approved OT network paths.",
+      "Disable unnecessary remote access and monitor connection failures and service health.",
+      "Maintain local console access and a tested rollback and safe-state procedure."
+    ]
+  },
+  {
+    "cve_id": "CVE-2024-32002",
+    "package": "git",
+    "installed_version": "2.40.1-r0",
+    "fixed_version": "2.40.3-r0",
+    "affected_assets": [
+      "plc-gateway"
+    ],
+    "operational_impact": "A vulnerability in Git could compromise the integrity of repository operations performed on the PLC gateway. Untrusted repository content could affect gateway software or configuration and potentially disrupt control services.",
+    "offline_upgrade_steps": [
+      "On an isolated staging build host, prepare git version 2.40.3-r0 and rebuild affected dependent packages.",
+      "Verify package checksums and signatures, then create and sign the updated deployment image.",
+      "Transfer the signed image offline, install during an approved maintenance window, and verify repository operations and gateway services."
+    ],
+    "airgapped_mitigation": [
+      "Allow repository operations only against approved, access-controlled internal repositories.",
+      "Validate repository provenance and inspect imported source code before use on the gateway.",
+      "Restrict Git execution to authorised personnel and maintain a tested rollback and safe-state procedure."
+    ]
+  },
+  {
+    "cve_id": "CVE-2024-45491",
+    "package": "libexpat",
+    "installed_version": "2.6.2-r0",
+    "fixed_version": "2.6.3-r0",
+    "affected_assets": [
+      "plc-gateway"
+    ],
+    "operational_impact": "The vulnerable XML parsing library could affect gateway software processing XML data or configuration. Parser failure could interrupt dependent services or make operational information unavailable.",
+    "offline_upgrade_steps": [
+      "On an isolated staging build host, prepare libexpat version 2.6.3-r0 and rebuild affected dependent packages.",
+      "Verify package checksums and signatures, then create and sign the updated deployment image.",
+      "Transfer the signed image offline, install during an approved maintenance window, and verify XML processing and gateway services."
+    ],
+    "airgapped_mitigation": [
+      "Accept XML inputs only from approved internal sources and validated configuration workflows.",
+      "Inspect imported files and removable media before processing them on the gateway.",
+      "Monitor XML-dependent services and maintain a tested configuration backup and rollback procedure."
+    ]
+  },
+  {
+    "cve_id": "CVE-2024-8088",
+    "package": "python3-pyc",
+    "installed_version": "3.11.8-r0",
+    "fixed_version": "3.11.8-r1",
+    "affected_assets": [
+      "plc-gateway"
+    ],
+    "operational_impact": "A vulnerability in the Python bytecode-related package could affect Python utilities running on the PLC gateway. Failure of dependent tooling could disrupt maintenance or monitoring functions and reduce operational visibility.",
+    "offline_upgrade_steps": [
+      "On an isolated staging build host, prepare python3-pyc version 3.11.8-r1 and rebuild affected dependent packages.",
+      "Verify package checksums and signatures, then create and sign the updated deployment image.",
+      "Transfer the signed image offline, install during an approved maintenance window, and verify Python utilities and gateway services."
+    ],
+    "airgapped_mitigation": [
+      "Restrict Python script execution to approved, integrity-checked utilities.",
+      "Inspect imported scripts and removable media before use on the gateway.",
+      "Monitor Python-dependent services and maintain tested backups and a safe-state recovery procedure."
+    ]
+  }
+]

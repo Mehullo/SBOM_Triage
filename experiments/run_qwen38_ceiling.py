@@ -1,6 +1,6 @@
 """Run stripped-down Qwen3.8-27B-FP8 ceiling comparison via local vLLM server.
 
-Uses the exact same `SYSTEM_PROMPT`, `NOGRAPH_SYSTEM_PROMPT`, `RemediationChecklist`
+Uses the exact same `resolve_fix_routing` prompts, `NOGRAPH_SYSTEM_PROMPT`, `RemediationChecklist`
 Pydantic v2 schema, and Top-15 2-hop Graph-Retrieval-Augmented Generation (GraphRAG)
 context blocks as my local CPU `llama.cpp` runs so the comparison is strictly
 apples-to-apples.
@@ -14,7 +14,7 @@ import json
 import sys
 import time
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Callable, Dict, List
 
 import requests
 from pydantic import ValidationError
@@ -86,7 +86,7 @@ def run_mode(
     base_url: str,
     model_id: str,
     rows: List[Dict[str, Any]],
-    system_prompt: str,
+    prompt_for: Callable[[Dict[str, Any]], str],
     output_path: Path,
     eh: Any,
     top15: List[Dict[str, Any]],
@@ -109,7 +109,7 @@ def run_mode(
             rank = int(row["rank"])
             gt = gt_by_rank[rank]
             ctx = row["context_block"]
-            res = call_vllm(base_url, model_id, system_prompt, ctx, schema)
+            res = call_vllm(base_url, model_id, prompt_for(gt), ctx, schema)
 
             chk_obj = None
             schema_valid = False
@@ -228,7 +228,7 @@ def main() -> int:
             args.base_url,
             args.model_id,
             gr_rows,
-            mod03.SYSTEM_PROMPT,
+            lambda gt: mod03.resolve_fix_routing(gt)[1],
             REPO_ROOT / "outputs/checklists_qwen38_27b_graphrag.jsonl",
             eh,
             top15,
@@ -240,7 +240,7 @@ def main() -> int:
             args.base_url,
             args.model_id,
             ng_rows,
-            eh.NOGRAPH_SYSTEM_PROMPT,
+            lambda _gt: eh.NOGRAPH_SYSTEM_PROMPT,
             REPO_ROOT / "outputs/checklists_qwen38_27b_nograph.jsonl",
             eh,
             top15,

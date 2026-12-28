@@ -85,7 +85,7 @@ schema = RemediationChecklist.model_json_schema()
 
 def run_one(r):
     ctx = m03.serialize_2hop_subgraph(r, asset_map, max_paths=3)
-    sys_p = m03.get_system_prompt(r) if hasattr(m03, "get_system_prompt") else m03.SYSTEM_PROMPT
+    sys_p = m03.resolve_fix_routing(r)[1]
     payload = {
         "model": "Qwen/Qwen3.5-9B",
         "messages": [{"role": "system", "content": sys_p}, {"role": "user", "content": ctx}],
