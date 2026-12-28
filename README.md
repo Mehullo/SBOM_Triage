@@ -7,7 +7,7 @@ Modern factories run small computers on the shop floor that rely on hundreds of 
 ## Equipment Used
 
 - **Server Central Processing Unit (CPU):** Dual-socket Intel Xeon server processor (used for all air-gapped SLM runs with `0` GPU memory).
-- **Server GPU:** Shared NVIDIA B200 GPU slice (used only for the `9B`, `27B`, and `120B` comparison runs and LLM-as-a-judge scoring; stopped cleanly afterwards).
+- **Server GPU:** Shared NVIDIA B200 GPU slice (used only for the `9B`, `27B`, and `120B` comparison runs and LLM-as-a-judge scoring).
 - **Consumer Laptop:** Ryzen 7 laptop (`15.29 GB` Random Access Memory [RAM], RTX 4050 with `6,141 MiB` GPU memory) used to test local shop-floor speed.
 
 ## AI-Use Disclosure & Evidence Labels
