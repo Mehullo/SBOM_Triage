@@ -6,7 +6,7 @@ This is how **EdgeSBOM-Triage** pairs fast deterministic rules with an offline *
 * **AI-Use Disclosure:** I used the help of AI to document my chain of thoughts in a clean manner and to write syntax of not commonly used code. The architectural decisions were up to me.
 * **Evidence Tags Used Below:**
   * `[Verified by Testing]` — Directly measured by running my judge scripts, unit tests, and saved files in `outputs/`.
-  * `[Cited Research]` — Taken from a published peer-reviewed paper (PDFs saved locally in `Reference Research/`).
+  * `[Cited Research]` — Taken from a published peer-reviewed paper (linked on arXiv below).
   * `[Personal Opinion]` — My own engineering judgement or design priority.
 * **Code & Tests:** Implemented in [04_eval_harness.py](../src/04_eval_harness.py) (Stage 1) and [05_llm_judge_gptoss.py](../src/05_llm_judge_gptoss.py) (Stage 2), verified by [test_orr.py](../tests/test_orr.py) and [test_llm_judge.py](../tests/test_llm_judge.py).
 
@@ -53,16 +53,16 @@ This is how **EdgeSBOM-Triage** pairs fast deterministic rules with an offline *
 
 ## 2. Published Methods Implemented `[Cited Research]`
 
-All `5` reference papers are saved locally in `Reference Research/` so they remain readable offline:
+All `5` reference papers are linked on arXiv:
 
-| Method | Paper & Citation | Saved PDF | How It Works in My Code |
+| Method | Paper & Citation | Link | How It Works in My Code |
 | :--- | :--- | :--- | :--- |
-| **Position-Swapped Pairwise Judging** | Zheng et al., *Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena* (**NeurIPS 2023**, `arXiv:2306.05685`) | [Zheng_2023_MT-Bench_LLM-as-a-Judge.pdf](../Reference%20Research/Zheng_2023_MT-Bench_LLM-as-a-Judge.pdf) | Runs every alert pair twice as `(A, B)` and `(B, A)`; `resolve_position_swapped_winner()` turns flips into `INCONSISTENT_TIE`. |
-| **Rubric-Guided Chain-of-Thought** | Liu et al., *G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment* (**EMNLP 2023**, `arXiv:2303.16634`) | [Liu_2023_G-Eval.pdf](../Reference%20Research/Liu_2023_G-Eval.pdf) | `JudgeVerdict` writes `reasoning_steps` before scoring Actionability (`1–5`), Specificity (`0–2`), and Zero-Harm (`true/false`). |
-| **Atomic Claim Verification** | Min et al., *FActScore* (**EMNLP 2023**, `arXiv:2305.14251`); Es et al., *RAGAS* (**EACL 2024**, `arXiv:2309.15217`) | [Min_2023_FActScore.pdf](../Reference%20Research/Min_2023_FActScore.pdf), [Es_2024_RAGAS.pdf](../Reference%20Research/Es_2024_RAGAS.pdf) | `verify_atomic_claims()` checks each single fact (CVE ID, package, installed version, fixed version, affected assets) against the retrieved subgraph and logs unsupported free-text claims. |
-| **Human–Judge Calibration** | Zheng et al., *MT-Bench* (**NeurIPS 2023**, `arXiv:2306.05685`) | [Zheng_2023_MT-Bench_LLM-as-a-Judge.pdf](../Reference%20Research/Zheng_2023_MT-Bench_LLM-as-a-Judge.pdf) | `compute_human_judge_agreement()` parses the `5`-alert worksheet (`#1, #3, #5, #10, #13`) and reports percentage agreement and Cohen's $\kappa$. |
+| **Position-Swapped Pairwise Judging** | Zheng et al., *Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena* (**NeurIPS 2023**, `arXiv:2306.05685`) | [arXiv:2306.05685](https://arxiv.org/abs/2306.05685) | Runs every alert pair twice as `(A, B)` and `(B, A)`; `resolve_position_swapped_winner()` turns flips into `INCONSISTENT_TIE`. |
+| **Rubric-Guided Chain-of-Thought** | Liu et al., *G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment* (**EMNLP 2023**, `arXiv:2303.16634`) | [arXiv:2303.16634](https://arxiv.org/abs/2303.16634) | `JudgeVerdict` writes `reasoning_steps` before scoring Actionability (`1–5`), Specificity (`0–2`), and Zero-Harm (`true/false`). |
+| **Atomic Claim Verification** | Min et al., *FActScore* (**EMNLP 2023**, `arXiv:2305.14251`); Es et al., *RAGAS* (**EACL 2024**, `arXiv:2309.15217`) | [arXiv:2305.14251](https://arxiv.org/abs/2305.14251), [arXiv:2309.15217](https://arxiv.org/abs/2309.15217) | `verify_atomic_claims()` checks each single fact (CVE ID, package, installed version, fixed version, affected assets) against the retrieved subgraph and logs unsupported free-text claims. |
+| **Human–Judge Calibration** | Zheng et al., *MT-Bench* (**NeurIPS 2023**, `arXiv:2306.05685`) | [arXiv:2306.05685](https://arxiv.org/abs/2306.05685) | `compute_human_judge_agreement()` parses the `5`-alert worksheet (`#1, #3, #5, #10, #13`) and reports percentage agreement and Cohen's $\kappa$. |
 
-*(I also saved [Jiang_2024_KG-Agent.pdf](../Reference%20Research/Jiang_2024_KG-Agent.pdf) (`arXiv:2402.11163`) for future large-graph reasoning — tracked in [LIMITATIONS.md](../LIMITATIONS.md).)*
+*(I also noted KG-Agent ([arXiv:2402.11163](https://arxiv.org/abs/2402.11163)) for future large-graph reasoning — tracked in [LIMITATIONS.md](../LIMITATIONS.md).)*
 
 ---
 
