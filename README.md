@@ -186,4 +186,4 @@ python src/04_eval_harness.py --mode improved --skip-llm
 - `tests/` — `test_graph_risk.py`, `test_orr.py`, and `test_llm_judge.py` (`34` unit tests).
 - `outputs/` — verified JSON summaries (`v2_final_comparison.json`, `qwen35_9b_gpu_v2_final_summary.json`, `metrics_summary.json`, `orr_summary.json`, `sensitivity_sweep.json`, `laptop_benchmark.json`, `qwen38_*_summary.json`, `judge_qwen27b_*_summary.json`, `websearch_semantic_analysis.json`), sample checklists, and charts.
 - `docs/` — `OBSERVATIONS.md`, `METRICS_AND_DECISIONS.md` and `LLM_AS_A_JUDGE.md`.
-- `LIMITATIONS.md`, `PROGRESS.md` — known limits and my progress log.
+- `LIMITATIONS.md` — known limits.
