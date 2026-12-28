@@ -47,7 +47,7 @@ A plain-English guide to how **EdgeSBOM-Triage** pairs fast deterministic rules 
 5. **Priority: 8/10 — Honest Caveat on Self-Preference & Near-Constant Cohen's Kappa ($\kappa$)** `[Personal Opinion]` / `[Verified by Testing]`
    - **Problem identified:** On `Llama-3.2-3B` vs `Qwen3.8-27B-FP8`, the judge shares weights with Model 2 (possible self-preference bias), and on `2` suites where almost every alert favoured Model 2 (`4/5` agreement), Cohen's $\kappa$ collapses to `0.0000` due to the well-known prevalence paradox.
    - **Impact:** Reporting $\kappa = 0.0000$ without context could look like random guessing when actual agreement is `80.0%`, while ignoring self-preference could overstate `Qwen3.8-27B-FP8`'s margin.
-   - **Potential fix:** Report both exact percentage agreement and Cohen's $\kappa$, flag possible self-preference on the `Qwen-27B` self-comparison, and add a non-Qwen third-family judge in the Warwick internship.
+   - **Potential fix:** Report both exact percentage agreement and Cohen's $\kappa$, flag possible self-preference on the `Qwen-27B` self-comparison, and add a non-Qwen third-family judge before production use.
 
 ---
 

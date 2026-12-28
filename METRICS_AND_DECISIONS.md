@@ -65,16 +65,22 @@ Every **No-Graph** run scored **`0/15`** exact field grounding across every test
 
 ---
 
-### C. Hardened `v2_final` Comparison *(Freshly Aligned Runs, `outputs/v2_final_comparison.json`)*
+### C. Hardened `v2_final` Comparison *(Freshly Aligned Runs, `outputs/v2_final_comparison.json` & `outputs/qwen35_9b_gpu_v2_final_summary.json`)*
 
-I re-ran `4` models with split Fix/No-Fix prompts and pre-inference downgrade gating. On all `4` models, `fixed_version_match` was `14/15` because the pre-inference downgrade gate deliberately replaced the bad upstream fix (`node@16.20.2` → `11.0.0`) with a review warning:
+I evaluated `5` offline models with split Fix/No-Fix prompts and pre-inference downgrade gating, alongside `3` frontier cloud models with live web search enabled (no local graph). On all `5` offline models, `fixed_version_match` was `14/15` because the pre-inference downgrade gate deliberately replaced the bad upstream fix (`node@16.20.2` → `11.0.0`) with a review warning:
 
-| Model (`v2_final`) | Grounded Pass | Clean Prose | Online Violations | Unique Mitigations | System & Model-Only ORR | Deterministic Faithfulness |
+| Model (`v2_final`) | Grounded Pass (↑ higher is better) | Clean Prose (↑ higher is better) | Online Violations (↓ lower is better) | Unique Mitigations (↑ higher is better) | System & Model-Only ORR (↑ higher is better) | Deterministic Faithfulness (↑ higher is better) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`Llama-3.2-3B-Instruct` (CPU)** | `12/15` (`13/15` exact assets) | `11/15` (`4` `unacknowledged_no_fix`) | `0` | `97.78%` | **`66.67%`** | **`0.9524`** |
-| **`Qwen3.8-27B-FP8` (GPU)** | `14/15` (`15/15` exact assets) | `11/15` (`4` `unacknowledged_no_fix`, `1` false patch) | `1` | `100.0%` | `60.0%` | `0.9428` |
-| **`Gemma-4-E4B-it` (CPU)** | `14/15` (`15/15` exact assets) | `9/15` (`6` `unacknowledged_no_fix`) | `0` | `93.33%` | `53.33%` | `0.9333` |
-| **`openai/gpt-oss-120b` (GPU)** | `14/15` (`15/15` exact assets) | `12/15` (`3` stray versions) | `7` | `100.0%` | `40.0%` | `0.8952` |
+| **`Qwen3.5-9B` (DGX GPU, offline)** | **`14/15`** | **`12/15`** (`1` unack., `2` false patch) | **`0`** | **`100.0%`** | **`73.33%`** (`11/15`) | **`0.9619`** |
+| **`Llama-3.2-3B-Instruct` (CPU, offline)** | `12/15` (`13/15` exact assets) | `11/15` (`4` `unacknowledged_no_fix`) | **`0`** | `97.78%` | `66.67%` (`10/15`) | `0.9524` |
+| **`Qwen3.8-27B-FP8` (GPU, offline)** | **`14/15`** (`15/15` exact assets) | `11/15` (`4` `unacknowledged_no_fix`, `1` false patch) | `1` | **`100.0%`** | `60.0%` (`9/15`) | `0.9428` |
+| **`Gemma-4-E4B-it` (CPU, offline)** | **`14/15`** (`15/15` exact assets) | `9/15` (`6` `unacknowledged_no_fix`) | **`0`** | `93.33%` | `53.33%` (`8/15`) | `0.9333` |
+| **`openai/gpt-oss-120b` (GPU, offline)** | **`14/15`** (`15/15` exact assets) | **`12/15`** (`3` stray versions) | `7` | **`100.0%`** | `40.0%` (`6/15`) | `0.8952` |
+| **`Gemini Helium-Medium` (Cloud, Web ON, No-Graph)** | `0/15` | `8/15` | **`0`** | **`100.0%`** | `0.0%` (`0/15`) | `0.3714` |
+| **`GPT-6 Luna` (Cloud, Web ON, No-Graph)** | `0/15` | `9/15` | **`0`** | **`100.0%`** | `0.0%` (`0/15`) | `0.2286` |
+| **`Claude Sonnet 5.6 Med` (Cloud, Web ON, No-Graph)** | `0/15` | `7/15` | **`0`** | **`100.0%`** | `0.0%` (`0/15`) | `0.2095` |
+
+<small><b>Brief metric guide:</b> <b>Grounded Pass</b> = exact match on CVE ID, package, installed version, fixed version, and affected machines. <b>Clean Prose</b> = zero wording flaws (no stray versions, no contradictory or unacknowledged "no fix" claims). <b>Online Violations</b> = forbidden internet commands that break air-gap rules. <b>Unique Mitigations</b> = share of non-boilerplate advice steps. <b>ORR</b> = share of checklists passing all four safety and accuracy gates together. <b>Faithfulness</b> = share of `7` checkable facts backed by the local 2-hop graph (`0.0`–`1.0`).</small>
 
 ---
 

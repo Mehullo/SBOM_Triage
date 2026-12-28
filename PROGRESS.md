@@ -1,6 +1,6 @@
 # EdgeSBOM-Triage — 48-Hour Sprint Progress Tracker
 
-**Target:** Ship a clean, verifiable **v1.0 vertical-slice baseline** for my University of Warwick research internship application (5 pinned industrial edge containers via `syft` and `grype`, unit-tested `NetworkX` cyber-physical risk graph, offline Central Processing Unit [CPU] `llama.cpp` Small Language Model [SLM] with 2-hop Graph-Retrieval-Augmented Generation [GraphRAG], Graphics Processing Unit [GPU] and cloud Large Language Model [LLM] comparisons, and deterministic audits).
+**Target:** Ship a clean, verifiable **offline industrial Software Bill of Materials (SBOM) triage prototype** addressing a growing shop-floor security concern (5 pinned industrial edge containers via `syft` and `grype`, unit-tested `NetworkX` cyber-physical risk graph, offline Central Processing Unit [CPU] `llama.cpp` Small Language Model [SLM] with 2-hop Graph-Retrieval-Augmented Generation [GraphRAG], Graphics Processing Unit [GPU] and cloud Large Language Model [LLM] comparisons, and deterministic audits).
 
 ## Equipment Used
 
@@ -46,17 +46,17 @@
 
 ## Priority-Ordered Open Actions
 
-1. **Priority: 10/10 — Finalise 3-page technical report PDF** `[Personal Opinion]`
-   - **Problem identified:** I still need a crisp 3-page PDF report matching my verified v1.0 and `v2_final` numbers for the University of Warwick application.
-   - **Impact:** A reviewing professor can scan my threat model, ablations, model trade-offs, and honest limits in under 5 minutes.
-   - **Potential fix:** Assemble the verified risk table, `v2_final` ORR table, `Claude Sonnet 5.6 Med` web-search findings, and Matplotlib charts into a clean 3-page PDF.
+1. **Priority: 10/10 — Finalise technical report PDF** `[Personal Opinion]`
+   - **Problem identified:** I still need a crisp PDF report matching my verified `v2_final` numbers, frontier web-search comparison, and charts.
+   - **Impact:** An engineering or security reviewer can scan my threat model, ablations, model trade-offs, and production-readiness gaps in under 5 minutes.
+   - **Potential fix:** Assemble the verified risk table, `v2_final` ORR table (including `Qwen3.5-9B` GPU at `11/15`), `Claude Sonnet 5.6 Med` web-search findings, and Matplotlib charts into a clean PDF.
 
-2. **Priority: 9/10 — Fuse offline exploit feeds (KEV & EPSS) and advisory cross-checks in Warwick Week 1** `[Cited Research]` / `[Verified by Testing]`
+2. **Priority: 9/10 — Fuse offline exploit feeds (KEV & EPSS) and advisory cross-checks for production** `[Cited Research]` / `[Verified by Testing]`
    - **Problem identified:** Baseline `R_prop` only matches `CVSS-only` on Known Exploited Vulnerabilities (KEV) (Normalised Discounted Cumulative Gain `NDCG@10 = 0.1776`), and `grype` misses distribution backport fixes (such as `node@16.20.2` → `11.0.0`).
    - **Impact:** Actively exploited bugs can rank behind unexploited hubs, and stale scanner fixes can mislead plant engineers.
-   - **Potential fix:** Add offline Cybersecurity and Infrastructure Security Agency (CISA) KEV, Exploit Prediction Scoring System (EPSS), and upstream advisory cross-checks into `02_graph_risk.py` during Week 1 of the internship.
+   - **Potential fix:** Add offline Cybersecurity and Infrastructure Security Agency (CISA) KEV, Exploit Prediction Scoring System (EPSS), and upstream advisory cross-checks into `02_graph_risk.py` before production deployment.
 
 3. **Priority: 8/10 — Expand sample size (`n > 15`) and multi-annotator OT review** `[Personal Opinion]`
    - **Problem identified:** Current checklist scores use `n = 15` alerts and single-author judge calibration (`n = 20`), which creates wide confidence intervals.
    - **Impact:** Small gaps between models cannot yet be claimed as statistically significant.
-   - **Potential fix:** Scale evaluation to `100+` alerts across `15–20` industrial containers and run blind multi-annotator reviews with Warwick Operational Technology (OT) engineers.
+   - **Potential fix:** Scale evaluation to `100+` alerts across `15–20` industrial containers and run blind multi-annotator reviews with independent Operational Technology (OT) engineers.

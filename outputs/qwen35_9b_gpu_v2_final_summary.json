@@ -1,0 +1,25 @@
+{
+  "model": "Qwen3.5-9B (GPU, v2_final)",
+  "model_id": "Qwen/Qwen3.5-9B (vLLM, DGX B200 GPU)",
+  "pipeline": "v2_final",
+  "count": 15,
+  "schema_valid": 15,
+  "grounded_pass": 14,
+  "prose_clean": 12,
+  "prose_flags": {
+    "unacknowledged_no_fix": 1,
+    "false_patch_claim_on_no_fix": 2
+  },
+  "online_viol": 0,
+  "downgrades_clean": 14,
+  "unique_mit_pct": 100.0,
+  "sys_orr_count": 11,
+  "sys_orr_pct": 73.33,
+  "model_only_orr_count": 11,
+  "model_only_orr_pct": 73.33,
+  "faithfulness": 0.9619,
+  "wall_time_seconds": 15.49,
+  "mean_latency_seconds": 7.489,
+  "p50_latency_seconds": 7.536,
+  "p95_latency_seconds": 8.755
+}

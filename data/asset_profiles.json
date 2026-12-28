@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1",
   "description": "Shop-floor industrial edge asset profiles for EdgeSBOM-Triage v1.0.",
-  "c_phys_methodology": "Baseline asset criticality weights (C_phys) are mapped ordinally from ANSI/ISA-95 (IEC 62264) functional hierarchy levels and illustrative ISA/IEC 62443 Target Security Levels (SL-T), rather than fitted empirically; calibrating continuous weights with SME manufacturing engineers remains an open task for the 10-week Warwick study.",
+  "c_phys_methodology": "Baseline asset criticality weights (C_phys) are mapped ordinally from ANSI/ISA-95 (IEC 62264) functional hierarchy levels and illustrative ISA/IEC 62443 Target Security Levels (SL-T), rather than fitted empirically; calibrating continuous weights with factory manufacturing engineers remains an open task for production readiness.",
   "scoring_hyperparameters": {
     "hop_decay_gamma": 0.85,
     "centrality_alpha": 0.15,

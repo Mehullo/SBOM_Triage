@@ -76,7 +76,7 @@
 
 1. Upgrade `outputs/metrics_summary.json` to report **both median (`p50`) and `p95` latency** (capturing tail spikes instead of hiding behind the mean).
 2. Include the raw **SBOM orphan ratio ($\rho$)** and sparse edge counts from Step 2.
-3. Explicitly list the **3 real flaws caught manually** during the Step 4 audit as open research agenda items for the 10-week Warwick internship.
+3. Explicitly list the **3 real flaws caught manually** during the Step 4 audit as key production-readiness improvements.
 4. **Cross-Check Gate:** Programmatically verify that every number plotted on `outputs/charts/*.png` and written into `README.md` / SOP text matches `outputs/metrics_summary.json` exactly.
 
 ---
@@ -90,7 +90,7 @@ Ensure every document below is updated with the verified **Without Improvements*
 * \[ \] **`outputs/metrics_summary.json`**: Locked metrics containing both `raw_baseline` and `improved` keys (Schema Validity %, Hallucination Rate %, Alert Noise Reduction %, Mean/`p50`/`p95` Latency, Tokens/sec, Peak RAM GB, and SBOM orphan ratio $\rho$).
 * \[ \] **`outputs/charts/alert_triage_shift.png`** & **`outputs/charts/hallucination_comparison.png`**: High-resolution Matplotlib plots verified against JSON metrics.
 * \[ \] **`outputs/sample_checklists/hallucination_audit_log.md`**: Side-by-side manual inspection of 2 FAIL (No-Graph) and 2 PASS (GraphRAG) checklists, plus false positives eliminated by normalization.
-* \[ \] **`LIMITATIONS.md`**: Documented DGX pre-flight/fallback notes, raw vs. normalized verifier traps, tail latency spikes (`p95` vs. mean), SBOM orphan ratio ($\rho$), and the 3 manual flaws framed as Warwick research gaps.
+* \[ \] **`LIMITATIONS.md`**: Documented DGX pre-flight/fallback notes, raw vs. normalized verifier traps, tail latency spikes (`p95` vs. mean), SBOM orphan ratio ($\rho$), and the 3 manual flaws framed as production-readiness gaps.
 * \[ \] **`README.md`**: Updated results table locking in the final verified metrics from `outputs/metrics_summary.json`.
 
 **Final Output Summary:** Once all swarm agents finish, print a concise comparative table in chat showing **Baseline (Without Improvements)** vs. **Hardened (With Improvements)** across latency, hallucination rate, and false positives caught, and confirm all 7 files above are saved.

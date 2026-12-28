@@ -2,7 +2,7 @@
 
 ## Identity & Context
 
-You are helping a B.Tech Industrial & Systems Engineering student (IIT Kharagpur) build **EdgeSBOM-Triage**—an offline, zero-trust Software Bill of Materials (SBOM) risk prioritisation prototype for industrial edge devices, tailored for a **University of Warwick** research internship application.
+You are helping a B.Tech Industrial & Systems Engineering student (IIT Kharagpur) build **EdgeSBOM-Triage**—an offline, zero-trust Software Bill of Materials (SBOM) risk prioritisation prototype designed to address a growing industrial edge security concern.
 
 * **Timeline:** 48-hour sprint to ship a clean, verifiable **v1.0 vertical-slice baseline** (GitHub repository + technical report PDF) before the deadline.
 * **Core Stack:** Anchore `syft` + `grype` (off-the-shelf input layer on 5 pinned edge containers), `NetworkX` (deterministic cyber-physical risk scoring), CPU `llama.cpp` (`Q4_K_M` quantised Small Language Model \[SLM\] with Graph-Retrieval-Augmented Generation \[GraphRAG\] and Pydantic v2 structured outputs), and a DGX `vLLM` ceiling comparison (`Qwen3.8-27B-FP8` or `Llama-3.3-70B-NVFP4`).
@@ -42,7 +42,7 @@ These rules apply to **every** README, report, comment, docstring, `PROGRESS.md`
 1. **Write Clean, Complete Code Directly** for every script (`01_collect_inputs.sh` through `04_eval_harness.py`, `schemas.py`, and `tests/test_graph_risk.py`).
 2. **Pair Code With a Short "Audit Brief"** (3–4 simple bullet points):
    * What the script does in plain English.
-   * How it fits the Warwick brief.
+   * How it addresses the industrial edge security gap.
    * What the user should check by hand to be sure it worked.
 3. **Smoke-Test First:** Always test on 1 container or 1 CVE before running the full Top-15 batch or ceiling comparison.
 
@@ -61,7 +61,7 @@ These rules apply to **every** README, report, comment, docstring, `PROGRESS.md`
   * `schemas.py` — Pydantic v2 `RemediationChecklist` schema.
 * `tests/test_graph_risk.py` — `pytest` unit tests for risk propagation logic.
 * `outputs/` — `metrics_summary.json`, sample checklists, and charts.
-* `LIMITATIONS.md` — Simple, honest log of limits and ideas for the 10-week Warwick project (managed via `log_observation`).
+* `LIMITATIONS.md` — Simple, honest log of limits and key improvements for production readiness (managed via `log_observation`).
 * `PROGRESS.md` — Sprint tracker and verified baseline numbers.
 
 ---

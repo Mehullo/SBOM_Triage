@@ -1,6 +1,6 @@
 # Limitations & Future Ideas
 
-A short, honest list of the main gaps in **EdgeSBOM-Triage v1.0** and how I plan to solve them during my 10-week University of Warwick research internship.
+A short, honest list of the main gaps in **EdgeSBOM-Triage** and the key improvements needed to make the system production-ready for industrial edge networks.
 
 ## Equipment Used
 - **Shared server:** Intel Xeon Platinum 8570 Central Processing Unit (CPU) with `2.0 TiB` Random Access Memory (RAM) for offline testing, plus a shared NVIDIA B200 Graphics Processing Unit (GPU) slice used only for large-model ceiling runs and blind judging (stopped cleanly afterwards).
@@ -53,7 +53,7 @@ A short, honest list of the main gaps in **EdgeSBOM-Triage v1.0** and how I plan
 ### 7. Hand-Picked Physical Criticality Weights ($C_{\text{phys}}$) *(Priority: 8/10)* `[Cited Research]` `[Personal Opinion]`
 - **Problem identified:** My physical criticality weights ($C_{\text{phys}}$: `1.00`, `0.75`, `0.50`, `0.50`, `0.25`) are coarse hand-picked International Society of Automation (ISA)-95 tiers, and my decay/aggregation settings ($\gamma = 0.85$, $\alpha = 0.15$) were chosen by design rather than measured from real factory downtime costs.
 - **Impact:** Equal tiers (`0.50`) hide cost gaps between machines, and different weight shapes could reorder borderline alerts.
-- **Potential fix:** Calibrate continuous $C_{\text{phys}}$ weights and test alternate scoring formulas with UK manufacturing engineers at Warwick.
+- **Potential fix:** Calibrate continuous $C_{\text{phys}}$ weights and test alternate scoring formulas with industrial manufacturing engineers before production rollout.
 
 ### 8. Static Dependency Graphs & Remaining Orphan Packages *(Priority: 7/10)* `[Verified by Testing]`
 - **Problem identified:** Default container scans initially left **`465`** orphan packages across `5` containers, with `plc-gateway` holding **`448/527`** orphans (orphan ratio **`0.8501`**) because `519` `npm` packages listed `package.json` paths with zero declared dependency edges. Even after path inference, **`22`** orphan packages remain and the graph is static rather than runtime-verified.

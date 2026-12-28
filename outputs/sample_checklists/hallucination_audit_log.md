@@ -96,18 +96,18 @@ This audit checks the Step 4 evaluation outputs for **EdgeSBOM-Triage** across t
 
 ---
 
-## 5. Three Real Flaws Caught Manually (Warwick 10-Week Research Gaps)
+## 5. Three Real Flaws Caught Manually (Production-Readiness Gaps)
 
 1. **Prose inside `offline_upgrade_steps` contradicts structured JSON fields.**
    * The deterministic verifier checks exact JSON keys (`cve_id`, `package`, `fixed_version`, `affected_assets`), so GraphRAG scored **15/15 (100.0%)**.
    * Manual reading caught **4 of 8 fix-available rows** (Ranks #4 `brotli-libs`, #10 `libexpat`, #13 `node`, #15 `form-data`) pinning the exact `fixed_version` while also printing *"No upstream fix is currently available"* in the very next step.
    * Rank #3 (`curl`, `NO_FIX_AVAILABLE`) hallucinated *"confirm version 1.2.1"* (installed is `8.5.0-r0`). Ranks #1 (`musl`) and #8 (`nghttp2-libs`) told users to pin the vulnerable installed version, and Ranks #7 (`sqlite-libs`) and #11 (`musl-utils`) said *"latest version"* (unsafe for air-gapped builds).
-   * *Warwick research gap:* Add semantic prose-to-field consistency checks that catch contradictions and invented version strings inside free-text remediation steps.
+   * *Production gap:* Add semantic prose-to-field consistency checks that catch contradictions and invented version strings inside free-text remediation steps.
 
 2. **High SBOM orphan ratio in `plc-gateway` ($\rho = 0.8501$) and cross-ecosystem advisory noise.**
    * `plc-gateway` (`nodered/node-red:3.1.9`) has **448 of 527 orphan nodes** ($\rho = 0.8501$, `trust_status: sparse_unknown`). The conservative fallback (`d_eff=1`) pulls all Top-15 alerts onto `plc-gateway` (driving Top-15 mean $C_{\text{phys}}$ to `1.000`). The other four containers have low orphan ratios: `mqtt-broker` (`0.0476`), `vision-defect-ai` (`0.0262`), `shopfloor-hmi` (`0.0101`), and `ts-historian` (`0.0072`).
    * In addition, `CVE-2026-111497` flags both `brotli-libs@1.0.9-r14` (`apk`) and `node@16.20.2` (`generic`) with `fixed_version: "11.0.0"`, which would tell an engineer to *downgrade* Node.js 16 to 11.
-   * *Warwick research gap:* Combine multi-source SBOM enrichment (package-manager graphs + binary reachability) with version-order sanity checks to catch advisory mismatches before scoring.
+   * *Production gap:* Combine multi-source SBOM enrichment (package-manager graphs + binary reachability) with version-order sanity checks to catch advisory mismatches before scoring.
 
 3. **Run provenance and metadata drift in evaluation artefacts.**
    * Every row in `outputs/checklists_graphrag_llama32_3b.jsonl` carries a stale wrapper label (`"model_key": "gemma4"`, `"model_name": "Gemma-4-E4B-it-Q4_K_M (text-only)"`), even though `outputs/model_reports/llama32_3b_summary.json` records `Llama-3.2-3B-Instruct-Q4_K_M`.
