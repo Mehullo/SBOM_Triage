@@ -1,9 +1,9 @@
 # Limitations & Future Ideas
 
-A short, honest list of the main gaps in **EdgeSBOM-Triage** and the key improvements needed to make the system production-ready for industrial edge networks.
+A short list of the main gaps in **EdgeSBOM-Triage** and the key improvements needed to make the system production-ready for industrial edge networks.
 
 ## Equipment Used
-- **Shared server:** Intel Xeon Platinum 8570 Central Processing Unit (CPU) with `2.0 TiB` Random Access Memory (RAM) for offline testing, plus a shared NVIDIA B200 Graphics Processing Unit (GPU) slice used only for large-model ceiling runs and blind judging (stopped cleanly afterwards).
+- **Shared server:** Intel Xeon Platinum 8570 Central Processing Unit (CPU) with `2.0 TiB` Random Access Memory (RAM) for offline testing, plus a shared NVIDIA B200 Graphics Processing Unit (GPU) slice used only for large-model ceiling runs and LLM-as-a-judge scoring (stopped cleanly afterwards).
 - **Consumer laptop:** AMD Ryzen 7 7840HS (`15.29 GB` RAM) and NVIDIA RTX 4050 (`6,141 MiB` Video RAM [VRAM]) for realistic shop-floor speed checks.
 - **Software stack:** Offline Python environment running `llama.cpp` (4-bit quantised models), Anchore `syft`, `grype`, and `NetworkX`.
 

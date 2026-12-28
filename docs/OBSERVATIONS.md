@@ -1,9 +1,9 @@
 # Observations & Key Decisions
 
-A crisp, first-person record of the verified findings and design choices behind **EdgeSBOM-Triage v1.0**.
+My notes on the main findings and design choices in **EdgeSBOM-Triage v1.0**.
 
 ## Equipment Used
-- **Shared server:** Intel Xeon Platinum 8570 Central Processing Unit (CPU) with `2.0 TiB` Random Access Memory (RAM) for offline testing, plus a shared NVIDIA B200 Graphics Processing Unit (GPU) slice used only for large-model ceiling runs and blind judging (stopped cleanly afterwards).
+- **Shared server:** Intel Xeon Platinum 8570 Central Processing Unit (CPU) with `2.0 TiB` Random Access Memory (RAM) for offline testing, plus a shared NVIDIA B200 Graphics Processing Unit (GPU) slice used only for large-model ceiling runs and LLM-as-a-judge scoring (stopped cleanly afterwards).
 - **Consumer laptop:** AMD Ryzen 7 7840HS (`15.29 GB` RAM) and NVIDIA RTX 4050 (`6,141 MiB` Video RAM [VRAM]) for realistic shop-floor speed checks.
 - **Software stack:** Offline Python environment running `llama.cpp` (4-bit quantised models), Anchore `syft`, `grype`, and `NetworkX`.
 
@@ -14,7 +14,7 @@ A crisp, first-person record of the verified findings and design choices behind 
 - **`[Cited Research]`** — drawn from published papers or industry standards.
 - **`[Personal Opinion]`** — my own engineering judgement, scoping choice, or future plan.
 
-*Note: All Graph-Retrieval-Augmented Generation (GraphRAG) models tested across v1.0 and `v2_final` achieved `100%` (`15/15`) JavaScript Object Notation (JSON) schema validity under grammar enforcement; the points below focus on real differentiators (grounding, prose obedience, air-gap safety, speed, memory, and judge agreement).*
+*Note: All Graph-Retrieval-Augmented Generation (GraphRAG) models tested across v1.0 and `v2_final` achieved `100%` (`15/15`) JavaScript Object Notation (JSON) schema validity under grammar enforcement; the points below cover where the models differ (grounding, prose obedience, air-gap safety, speed, memory, and judge agreement).*
 
 ---
 
@@ -54,12 +54,12 @@ A crisp, first-person record of the verified findings and design choices behind 
 | **Qwen3.8-27B-FP8** | DGX GPU | **15/15** | **15/15** | 11.107 | ~33.8 GB VRAM |
 | **openai/gpt-oss-120b** (`max_tokens=2048`) | DGX GPU | **15/15** | 14/15 raw (15/15 sem.) | 32.252 (`72.04 s` wall) | ~66.23 GiB VRAM |
 
-### 5. Blind Position-Swapped LLM-as-a-Judge: `Qwen3.8-27B-FP8` Hits `90.0%` Human Agreement *(Priority: 9/10)* `[Verified by Testing]` `[Cited Research]`
+### 5. Position-Swapped LLM-as-a-Judge: `Qwen3.8-27B-FP8` Hits `90.0%` Human Agreement *(Priority: 9/10)* `[Verified by Testing]` `[Cited Research]`
 - **Problem identified:** Regex checks cannot measure soft operational usefulness, yet single-pass LLM judging suffers severe order bias, and `openai/gpt-oss-120b` as a judge agreed with my manual labels on only **`8/15` (`53.3%`)** alerts with **`18/45` (`40.0%`)** position-swap washouts (including `8/15 = 53.3%` on `Llama-3B-v2` vs `Gemma-4-v2`, confirming Zheng et al., *MT-Bench*, NeurIPS 2023).
 - **Impact:** An uncalibrated or single-pass judge turns rankings into noise and misses factual flaws (such as a dropped `shopfloor-hmi` asset or stray `1.2.1` version).
 - **Potential fix:** Keep two-order **MT-Bench** position swapping mandatory, use `Qwen/Qwen3.8-27B-FP8` as the sole default Stage 2 judge behind Stage 1 deterministic gates, and always report raw human agreement alongside Cohen's Kappa ($\kappa$) plus a self-preference note when a model judges its own checklists.
-- **Methodology:** I parallelised `src/05_llm_judge_gptoss.py` (`--workers 30`, cutting a 30-call suite from `~18 min` to `<2 min`), calibrated `Qwen/Qwen3.8-27B-FP8` against 20 hand-scored alerts across 4 worksheets, and ran blind position-swapped comparisons across v1, v2, and `v2_final` (`outputs/judge_qwen27b_*_summary.json`).
-- **Results:** Switching to `Qwen/Qwen3.8-27B-FP8` lifted human agreement from `53.3%` (`8/15`) to **`90.0%` (`18/20`)** and cut washouts from `40.0%` (`18/45`) to **`15.6%` (`7/45`)**, catching both earlier factual misses. Blind win rates: on v1/v2, `Qwen-27B` beat `Llama-3B` **`14–0`**, `Qwen-9B` beat `Llama-3B` **`13–1`**, `gpt-oss-120b` beat `Qwen-9B` **`12–1`**, and `Gemma-4-v2` beat `Llama-3B-v2` **`9–1`**; on `v2_final`, `Gemma-4` beat `Llama-3B` **`11–2`** and `gpt-oss-120b` **`8–4`**, while `Llama-3B` edged `gpt-oss-120b` **`6–5`**.
+- **Methodology:** I parallelised `src/05_llm_judge_gptoss.py` (`--workers 30`, cutting a 30-call suite from `~18 min` to `<2 min`), calibrated `Qwen/Qwen3.8-27B-FP8` against 20 hand-scored alerts across 4 worksheets, and ran position-swapped LLM-as-a-judge comparisons across v1, v2, and `v2_final` (`outputs/judge_qwen27b_*_summary.json`).
+- **Results:** Switching to `Qwen/Qwen3.8-27B-FP8` lifted human agreement from `53.3%` (`8/15`) to **`90.0%` (`18/20`)** and cut washouts from `40.0%` (`18/45`) to **`15.6%` (`7/45`)**, catching both earlier factual misses. LLM-as-a-judge win rates: on v1/v2, `Qwen-27B` beat `Llama-3B` **`14–0`**, `Qwen-9B` beat `Llama-3B` **`13–1`**, `gpt-oss-120b` beat `Qwen-9B` **`12–1`**, and `Gemma-4-v2` beat `Llama-3B-v2` **`9–1`**; on `v2_final`, `Gemma-4` beat `Llama-3B` **`11–2`** and `gpt-oss-120b` **`8–4`**, while `Llama-3B` edged `gpt-oss-120b` **`6–5`**.
 
 ### 6. Web-Search Cloud LLMs Add Real Fixes & Root Causes (`Claude Sonnet 5.6 Med`) *(Priority: 9/10)* `[Verified by Testing]` `[Cited Research]`
 - **Problem identified:** Early offline `Llama-3.2-3B` checklists gave generic package-level impact text with `0/15` CVE-specific root causes (Recall-Oriented Understudy for Gisting Evaluation [ROUGE-L] `0.136–0.172` against `Claude Sonnet 5.6 Med`; TruLens RAG Triad Answer Relevance `6/10`, Datta et al., TruEra 2023) and missed upstream fixes on `7/15` `NO_FIX_AVAILABLE` rows.

@@ -3,8 +3,8 @@ set -euo pipefail
 
 # Clean gpt-oss-120b runner (FlashInfer kernels are now cached -> fast boot):
 #   Step A: Top-15 GraphRAG (max_tokens=2048, concurrent=8)
-#   Step B: Blind judge (NO self-judging) Llama-3.2-3B vs Qwen3.8-27B-FP8
-#   Step C: Blind judge (NO self-judging) Llama-3.2-3B vs Qwen3.5-9B-Q4_K_M
+#   Step B: LLM-as-a-judge (NO self-judging) Llama-3.2-3B vs Qwen3.8-27B-FP8
+#   Step C: LLM-as-a-judge (NO self-judging) Llama-3.2-3B vs Qwen3.5-9B-Q4_K_M
 # Stops only my own PID on exit — never touches any other GPU process.
 
 PORT=8004
@@ -67,7 +67,7 @@ if [ "${READY}" -ne 1 ]; then
 fi
 
 echo "=== STEP A: gpt-oss-120b TOP-15 GRAPHRAG (max_tokens=2048, concurrent=8) ==="
-python src/rerun_gptoss_v2.py
+python experiments/rerun_gptoss_v2.py
 
 echo "=== STEP B: JUDGE (max_tokens=2048) — Llama-3.2-3B vs Qwen3.8-27B-FP8 ==="
 python src/05_llm_judge_gptoss.py \

@@ -1,6 +1,6 @@
 # Key Metrics & Design Decisions
 
-A plain-English summary of my verified results and design choices in **EdgeSBOM-Triage v1.0**.
+A summary of my verified results and design choices in **EdgeSBOM-Triage v1.0**.
 
 * **Equipment Used:** I ran offline processor (CPU) baselines on a remote server with dual Intel Xeon Platinum 8570 chips (zero graphics memory used) and ran larger comparison models on a shared NVIDIA B200 graphics card slice (using roughly `33.8 GB` of graphics memory, then stopped cleanly). I also ran edge speed checks on a consumer laptop with a Ryzen 7 7840HS processor, `15.29 GB` of memory, and an RTX 4050 graphics card (`6 GB` video memory).
 * **AI-Use Disclosure:** I used the help of AI to document my chain of thoughts in a clean manner and to write syntax of not commonly used code. The architectural decisions were up to me.
@@ -9,7 +9,7 @@ A plain-English summary of my verified results and design choices in **EdgeSBOM-
   * `[Cited Research]` — Taken from a published paper or public security standard.
   * `[Personal Opinion]` — My own engineering judgement or priority call.
 
-> **One-time note on format checks:** Every completed model run below produced `100%` valid JavaScript Object Notation (JSON) matching my `8`-field schema and `0` forbidden online commands on the v1 runs, so I do not repeat those tied columns below. I focus only on the metrics that actually separate models: exact grounding, clean prose, latency, memory use, judge win rates, and human agreement.
+> **Note on format checks:** Every completed model run below produced `100%` valid JavaScript Object Notation (JSON) matching my `8`-field schema and `0` forbidden online commands on the v1 runs, so I do not repeat those tied columns below. I only show the metrics where the models differ: exact grounding, clean prose, latency, memory use, judge win rates, and human agreement.
 
 ---
 
@@ -36,7 +36,7 @@ Evaluated on `5` pinned industrial edge containers (`outputs/prioritized_risks.j
 
 ---
 
-### B. Model Comparison — Real Differentiators Only *(Top-15 Alerts)*
+### B. Model Comparison — Where the Models Differ *(Top-15 Alerts)*
 
 Every **No-Graph** run scored **`0/15`** exact field grounding across every tested model (`Llama-3.2-3B`, `Qwen3.8-27B-FP8`, `GPT-6 Luna` web OFF/ON, `Gemini Helium-Medium` web ON, and `Claude Sonnet 5.6 Med` web ON).
 
@@ -139,11 +139,11 @@ Tested on `Qwen3.8-27B-FP8` (`server_max_model_len=8192`) by varying `MAX_CONTEX
    - **Methodology:** I implemented the 4-gate ORR scorer in `src/04_eval_harness.py` (`13/13` unit tests in `tests/test_orr.py`) and re-ran `4` models under `v2_final` (`outputs/v2_final_comparison.json`).
    - **Results:** `Llama-3.2-3B-Instruct` rose from `6/15` clean prose and `51.1%` unique mitigations to **`11/15`** clean prose, **`97.78%`** unique mitigations, and **`66.67%`** ORR (`0.9524` faithfulness), while all `4` `v2_final` models blocked the `11.0.0` downgrade.
 
-3. **Priority: 9.5/10 — Hybrid Two-Stage Evaluation (Rules + Blind LLM-as-a-Judge + Human Check)** `[Cited Research]` / `[Verified by Testing]`
+3. **Priority: 9.5/10 — Hybrid Two-Stage Evaluation (Rules + LLM-as-a-Judge + Human Check)** `[Cited Research]` / `[Verified by Testing]`
    - **Problem identified:** Deterministic rules catch exact syntax and version errors, but cannot score whether free-text advice is vague, generic, or subtly unsafe in new phrasing.
    - **Impact:** Without a semantic second stage calibrated against human judgement, weak boilerplate checklists can look equal to strong ones.
-   - **Potential fix:** Keep Stage 1 deterministic rules as a fail-closed filter, then run Stage 2 blind position-swapped pairwise judging (`src/05_llm_judge_gptoss.py`) using **MT-Bench** (Zheng et al., 2023), **G-Eval** (Liu et al., 2023), **FActScore / RAGAS** (Min et al., 2023; Es et al., 2024), and a `5`-alert human calibration worksheet.
-   - **Methodology:** I switched from `openai/gpt-oss-120b` to **`Qwen/Qwen3.8-27B-FP8`** as my sole default judge (`6/6` unit tests in `tests/test_llm_judge.py`; full details in [LLM_AS_A_JUDGE.md](file:///c:/Mehul/SBOM%20Triage/LLM_AS_A_JUDGE.md)).
+   - **Potential fix:** Keep Stage 1 deterministic rules as a fail-closed filter, then run Stage 2 position-swapped pairwise LLM-as-a-judge scoring (`src/05_llm_judge_gptoss.py`) using **MT-Bench** (Zheng et al., 2023), **G-Eval** (Liu et al., 2023), **FActScore / RAGAS** (Min et al., 2023; Es et al., 2024), and a `5`-alert human calibration worksheet.
+   - **Methodology:** I switched from `openai/gpt-oss-120b` to **`Qwen/Qwen3.8-27B-FP8`** as my sole default judge (`6/6` unit tests in `tests/test_llm_judge.py`; full details in [LLM_AS_A_JUDGE.md](LLM_AS_A_JUDGE.md)).
    - **Results:** Human agreement jumped from **`8/15` (`53.3%`)** to **`18/20` (`90.0%`)**, and position-bias washouts dropped from **`18/45` (`40.0%`)** to **`7/45` (`15.6%`)** on the same `3` suites.
 
 4. **Priority: 9/10 — Strict Package Normalisation & Downgrade Guardrail** `[Verified by Testing]`

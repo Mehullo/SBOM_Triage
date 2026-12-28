@@ -4,7 +4,7 @@ set -euo pipefail
 # Launches Qwen/Qwen3.8-27B-FP8 once on port 8005 (offline, CUDA graphs,
 # --max-num-seqs 32, --gpu-memory-utilization 0.85, --enable-prefix-caching,
 # --language-model-only, enable_thinking=False) and re-runs the three remaining
-# pairwise blind position-swapped judge suites (--workers 30).
+# pairwise position-swapped LLM-as-a-judge suites (--workers 30).
 # Stops only my own PID on exit.
 
 PORT=8005

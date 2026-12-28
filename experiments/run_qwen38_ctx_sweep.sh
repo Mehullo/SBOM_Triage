@@ -87,7 +87,7 @@ def load_mod(name, rel):
 
 m03 = load_mod("m03", "src/03_graphrag_slm.py")
 eh = load_mod("eh", "src/04_eval_harness.py")
-rq = load_mod("rq", "src/run_qwen38_ceiling.py")
+rq = load_mod("rq", "experiments/run_qwen38_ceiling.py")
 
 prioritized = json.loads((repo / "outputs/prioritized_risks.json").read_text(encoding="utf-8"))
 top15 = prioritized["top_15_risks"][:15]

@@ -1,4 +1,4 @@
-"""Unit tests for the blind position-swapped Large Language Model (LLM)-as-a-Judge script."""
+"""Unit tests for the position-swapped Large Language Model (LLM)-as-a-Judge script."""
 
 from __future__ import annotations
 

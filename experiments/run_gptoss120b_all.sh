@@ -3,8 +3,8 @@ set -euo pipefail
 
 # Combined stripped-down openai/gpt-oss-120b runner (port 8004, max-num-seqs=8):
 #   1) Top-15 GraphRAG checklist generation (4 concurrent requests)
-#   2) Blind position-swapped LLM-as-a-Judge: Llama-3.2-3B vs Qwen3.8-27B-FP8
-#   3) Blind position-swapped LLM-as-a-Judge: Llama-3.2-3B vs Qwen3.5-9B-Q4_K_M
+#   2) Position-swapped LLM-as-a-Judge: Llama-3.2-3B vs Qwen3.8-27B-FP8
+#   3) Position-swapped LLM-as-a-Judge: Llama-3.2-3B vs Qwen3.5-9B-Q4_K_M
 # Stops only my own PID on exit — never touches any other GPU process.
 
 MIN_FREE_MIB=67584  # ~66 GB free required for 61 GB gpt-oss-120b + KV cache

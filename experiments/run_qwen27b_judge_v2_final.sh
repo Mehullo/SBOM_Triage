@@ -91,4 +91,4 @@ python src/05_llm_judge_gptoss.py \
   --summary-output outputs/judge_qwen27b_v2_final_gemma4_vs_gptoss120b_summary.json \
   --human-sheet outputs/judge_human_check_v2_final_gemma4_vs_gptoss120b.md --limit 15
 
-echo "[ALL DONE] All 3 v2_final Qwen3.8-27B-FP8 blind judge suites finished!"
+echo "[ALL DONE] All 3 v2_final Qwen3.8-27B-FP8 LLM-as-a-judge suites finished!"

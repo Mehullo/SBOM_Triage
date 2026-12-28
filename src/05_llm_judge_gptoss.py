@@ -1,4 +1,4 @@
-"""Step 5 (Stage 2 Gate): Blind Position-Swapped Pairwise Large Language Model (LLM)-as-a-Judge.
+"""Step 5 (Stage 2 Gate): Position-Swapped Pairwise Large Language Model (LLM)-as-a-Judge.
 
 Evaluates two sets of RemediationChecklist outputs using `Qwen/Qwen3.8-27B-FP8`
 (served locally via vLLM, zero external internet calls) after my deterministic
@@ -83,7 +83,7 @@ Return ONLY a valid JSON object matching this exact schema (no extra prose):
 
 
 class JudgeVerdict(BaseModel):
-    """Strict output schema for one blind pairwise judge comparison."""
+    """Strict output schema for one pairwise LLM judge comparison."""
 
     reasoning_steps: str = Field(
         default="",
@@ -339,7 +339,7 @@ def write_human_check_sheet(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Blind position-swapped Qwen3.8-27B-FP8 LLM-as-a-Judge.")
+    parser = argparse.ArgumentParser(description="Position-swapped Qwen3.8-27B-FP8 LLM-as-a-Judge.")
     parser.add_argument("--base-url", default="http://127.0.0.1:8005/v1")
     parser.add_argument("--model-id", default="Qwen/Qwen3.8-27B-FP8")
     parser.add_argument("--model1", type=Path, default=REPO_ROOT / "outputs/checklists_graphrag_llama32_3b.jsonl")

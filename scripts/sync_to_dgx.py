@@ -21,7 +21,7 @@ import requests
 from dotenv import load_dotenv
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-ALLOWED_SYNC_DIRS = ("src", "scripts", "tests", "data")
+ALLOWED_SYNC_DIRS = ("src", "experiments", "scripts", "tests", "data")
 ALLOWED_ROOT_FILES = ("requirements.txt", "README.md", "PROGRESS.md", "LIMITATIONS.md")
 SKIP_SUFFIXES = (".db", ".sqlite", ".sqlite3", ".gguf", ".zip", ".gz", ".pyc", ".log")
 SKIP_NAMES = (".env", ".DS_Store", "Thumbs.db")

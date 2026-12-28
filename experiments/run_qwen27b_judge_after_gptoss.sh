@@ -4,7 +4,7 @@ set -euo pipefail
 # Waits cleanly for any active gpt-oss-120b job (PID 1810858) to finish and free VRAM,
 # then launches Qwen/Qwen3.8-27B-FP8 with CUDA graphs (--max-num-seqs 32,
 # --gpu-memory-utilization 0.85, --enable-prefix-caching, --language-model-only,
-# enable_thinking=False) and runs parallel blind position-swapped judging
+# enable_thinking=False) and runs parallel position-swapped LLM-as-a-judge scoring
 # (--workers 30) on Qwen3.5-9B-Q4_K_M vs openai/gpt-oss-120b.
 # Stops only my own PID on exit — never touches any other GPU process.
 
@@ -70,7 +70,7 @@ if [ "${READY}" -ne 1 ]; then
   exit 1
 fi
 
-echo "=== CROSS-FAMILY BLIND JUDGE (workers=30): Qwen3.5-9B-Q4_K_M vs openai/gpt-oss-120b ==="
+echo "=== CROSS-FAMILY LLM-AS-A-JUDGE (workers=30): Qwen3.5-9B-Q4_K_M vs openai/gpt-oss-120b ==="
 python src/05_llm_judge_gptoss.py \
   --base-url "http://127.0.0.1:${PORT}/v1" \
   --model-id "Qwen/Qwen3.8-27B-FP8" \

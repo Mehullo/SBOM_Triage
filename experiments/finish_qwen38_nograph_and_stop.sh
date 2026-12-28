@@ -35,7 +35,7 @@ def load_mod(name, rel):
     spec.loader.exec_module(m)
     return m
 
-rq = load_mod("rq", "src/run_qwen38_ceiling.py")
+rq = load_mod("rq", "experiments/run_qwen38_ceiling.py")
 eh = load_mod("eh", "src/04_eval_harness.py")
 
 out_path = repo / "outputs/checklists_qwen38_27b_nograph.jsonl"

@@ -20,7 +20,7 @@
 
 ## Current Status
 
-- **Current Phase:** Day 2, Hours 15–16 — All v1.0 Experiments, `v2_final` Pipeline Regenerations, `34/34` Unit Tests, Blind Judge Suites, and Documentation Polish Complete `[Verified by Testing]`
+- **Current Phase:** Day 2, Hours 15–16 — All v1.0 Experiments, `v2_final` Pipeline Regenerations, `34/34` Unit Tests, LLM-as-a-Judge Suites, and Documentation Polish Complete `[Verified by Testing]`
 - **Blockers:** None
 
 ---
@@ -39,7 +39,7 @@
 | **Day 2 (H 12–13)** | No-Graph baseline, hardened Operator-Ready Rate (ORR) & prose audit, downgrade check, consumer laptop benchmark, charts | **Done** | `src/04_eval_harness.py`, `src/compute_orr.py`, `outputs/v2_final_comparison.json`, `outputs/laptop_benchmark.json`, `outputs/charts/*.png` | `v2_final` System ORR: `Llama-3.2-3B` **`10/15` (`66.67%`)**, `Qwen3.8-27B-FP8` `9/15` (`60.0%`), `Gemma-4-E4B` `8/15` (`53.33%`), `gpt-oss-120b` `6/15` (`40.0%`, `7` online-command violations); Laptop RTX 4050 (`n = 3`): **`4.871 s`** (`5.5×` faster than laptop CPU `26.908 s`) |
 | **Day 2 (H 13–14)** | Server GPU **`Qwen3.8-27B-FP8`** + **`openai/gpt-oss-120b`** ceiling runs | **Done** | `outputs/qwen38_27b_summary.json`, `outputs/gptoss120b_summary_v2.json` | `Qwen3.8-27B-FP8`: `15/15` clean prose, `11.107 s`, `~33.8 GB` GPU memory (`No-Graph`: `0/15`). `gpt-oss-120b` (`max_tokens=2048`, `8` workers): `15/15` exact, `14/15` clean prose, `72.04 s` wall time. Without the downgrade gate, all 5 scales (`3B → 120B`) blindly pinned `node@16.20.2` → `11.0.0` |
 | **Day 2 (H 14)** | **`k = 3 → 5`** context-window sweep (`MAX_CONTEXT_ASSETS`, `LLM_CONTEXT_LEN`) | **Done** | `outputs/qwen38_ctx_sweep_summary.json` | Invariant **`15/15`** exact grounding and clean prose across `k=3` (`918.2` tokens, `11.441 s`), `k=4` (`923.1`, `11.169 s`), `k=5` (`923.1`, `11.183 s`) |
-| **Day 2 (H 14–15)** | Parallel blind position-swapped LLM-as-a-Judge (`Qwen3.8-27B-FP8`) + human calibration | **Done** | `src/05_llm_judge_gptoss.py`, `LLM_AS_A_JUDGE.md`, `outputs/judge_qwen27b_*_summary.json` | `Qwen/Qwen3.8-27B-FP8` default judge: **`18/20` (`90.0%`)** human agreement. `v2_final` wins: `Gemma-4-E4B` **`11–2`** vs `Llama-3.2-3B`, `Gemma-4-E4B` **`8–4`** vs `gpt-oss-120b`, `Llama-3.2-3B` **`6–5`** vs `gpt-oss-120b`. v1 wins: `Qwen-27B` **`14–0`** vs `Llama-3B`, `Qwen-9B` **`13–1`** vs `Llama-3B`, `gpt-oss-120b` **`12–1`** vs `Qwen-9B` |
+| **Day 2 (H 14–15)** | Parallel position-swapped LLM-as-a-Judge (`Qwen3.8-27B-FP8`) + human calibration | **Done** | `src/05_llm_judge_gptoss.py`, `LLM_AS_A_JUDGE.md`, `outputs/judge_qwen27b_*_summary.json` | `Qwen/Qwen3.8-27B-FP8` default judge: **`18/20` (`90.0%`)** human agreement. `v2_final` wins: `Gemma-4-E4B` **`11–2`** vs `Llama-3.2-3B`, `Gemma-4-E4B` **`8–4`** vs `gpt-oss-120b`, `Llama-3.2-3B` **`6–5`** vs `gpt-oss-120b`. v1 wins: `Qwen-27B` **`14–0`** vs `Llama-3B`, `Qwen-9B` **`13–1`** vs `Llama-3B`, `gpt-oss-120b` **`12–1`** vs `Qwen-9B` |
 | **Day 2 (H 15–16)** | Polish `README.md`, `LIMITATIONS.md`, `OBSERVATIONS.md`, `METRICS_AND_DECISIONS.md`, `LLM_AS_A_JUDGE.md`, and `PROGRESS.md` | **Done** | Root markdown docs | First-person singular, British English, priority scores, evidence labels, refreshed `outputs/*.json` numbers |
 
 ---
@@ -59,4 +59,4 @@
 3. **Priority: 8/10 — Expand sample size (`n > 15`) and multi-annotator OT review** `[Personal Opinion]`
    - **Problem identified:** Current checklist scores use `n = 15` alerts and single-author judge calibration (`n = 20`), which creates wide confidence intervals.
    - **Impact:** Small gaps between models cannot yet be claimed as statistically significant.
-   - **Potential fix:** Scale evaluation to `100+` alerts across `15–20` industrial containers and run blind multi-annotator reviews with independent Operational Technology (OT) engineers.
+   - **Potential fix:** Scale evaluation to `100+` alerts across `15–20` industrial containers and run multi-annotator human judge reviews with independent Operational Technology (OT) engineers.

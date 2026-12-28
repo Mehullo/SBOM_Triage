@@ -1,6 +1,7 @@
 # Secrets & Environment
 .env
 AGENTS.md
+.agents/
 .venv/
 venv/
 __pycache__/
@@ -31,3 +32,9 @@ Thumbs.db
 Things to do.txt
 outputs/smoke_charts/
 
+
+# Local working notes
+notes/
+EdgeSBOM_Triage_Report.docx
+docs/SBOM_Risk_Triage_Guide.pdf
+Things to do.txt

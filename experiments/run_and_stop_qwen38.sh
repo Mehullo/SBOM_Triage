@@ -20,6 +20,6 @@ cleanup_our_vllm() {
 
 trap cleanup_our_vllm EXIT
 
-python src/run_qwen38_ceiling.py --limit 15 --mode both
+python experiments/run_qwen38_ceiling.py --limit 15 --mode both
 RC=$?
 exit "${RC}"
